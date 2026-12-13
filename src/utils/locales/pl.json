@@ -53,7 +53,15 @@
     "adminPanel": "Panel Administratora",
     "themeLight": "Jasny",
     "themeDark": "Ciemny",
-    "themeAuto": "Auto"
+    "themeAuto": "Auto",
+    "about": "O mnie",
+    "demo": "Zarządzanie demo",
+    "main": "Nawigacja główna",
+    "homeLabel": "Artur Ścibor — strona główna",
+    "language": "Język",
+    "theme": "Motyw",
+    "menuOpen": "Otwórz menu",
+    "menuClose": "Zamknij menu"
   },
   "tools": {
     "progressLabel": "Poziom umiejętności",

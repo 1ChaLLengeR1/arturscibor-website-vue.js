@@ -15,6 +15,8 @@
   --color-on-primary: #1f242d;
 
   --shadow-card: 0 12px 36px 0 #1f242e1a;
+  // Wysokość nagłówka strony — do wyliczania wysokości sekcji na pełny ekran.
+  --header-height: 5.5rem;
   --font-sans: "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
@@ -27,4 +29,10 @@
   --color-text-muted: #1f242dad;
   --color-text-faint: #1f242d59;
   --color-accent-text: #0f7bc2;
+}
+
+@media (max-width: 1199px) {
+  :root {
+    --header-height: 4.125rem;
+  }
 }

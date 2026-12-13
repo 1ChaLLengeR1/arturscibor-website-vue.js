@@ -24,7 +24,7 @@
 <script>
 import { ref, computed } from "vue";
 import { useStore } from "vuex";
-import Header from "./components/Header/Default/Nav.vue";
+import Header from "./components/shared/site-header/SiteHeader.vue";
 import Footer from "./components/util/Footer.vue";
 import AdminHeader from "./components/Header/Admin/Nav.vue";
 import LoadingSpinner from "./components/util/LoadingSpinner.vue";

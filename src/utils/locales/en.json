@@ -53,7 +53,15 @@
     "adminPanel": "Admin Panel",
     "themeLight": "Light",
     "themeDark": "Dark",
-    "themeAuto": "Auto"
+    "themeAuto": "Auto",
+    "about": "About me",
+    "demo": "Demo panel",
+    "main": "Main navigation",
+    "homeLabel": "Artur Ścibor — home page",
+    "language": "Language",
+    "theme": "Theme",
+    "menuOpen": "Open menu",
+    "menuClose": "Close menu"
   },
   "tools": {
     "progressLabel": "Skill level",

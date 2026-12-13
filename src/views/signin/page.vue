@@ -26,8 +26,7 @@ if (store.getters["auth/isLoggedIn"]) {
   align-items: center;
   justify-content: space-between;
   gap: 4rem;
-  // Wysokość okna minus nagłówek (5rem).
-  min-height: calc(100vh - 5rem);
+  min-height: calc(100vh - var(--header-height));
   padding: 4rem clamp(1.25rem, 8.33vw, 10rem);
   color: var(--color-text);
   background: var(--color-page);
