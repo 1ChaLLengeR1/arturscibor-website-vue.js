@@ -32,7 +32,7 @@ import { useI18n } from "vue-i18n";
 import type { ContactResponseData } from "@/api/contact/types";
 import TextButton from "@/components/ui/text-button/TextButton.vue";
 import type { SupportedLocale } from "@/utils/i18n";
-import { formatMessageDate, initials } from "../../_lib/format-message-date";
+import { formatMessageDate, initials } from "@/utils/messages";
 
 /** Figma: „Ostatnie wiadomości". Dla konta demo backend maskuje nadawcę i temat. */
 defineProps<{ messages: ContactResponseData[] }>();

@@ -6,8 +6,11 @@ import back from "@/assets/icons/back.svg";
 import book from "@/assets/icons/book.svg";
 import briefcase from "@/assets/icons/briefcase.svg";
 import checkSmall from "@/assets/icons/check-small.svg";
+import chevronDown from "@/assets/icons/chevron-down.svg";
 import chevronLeft from "@/assets/icons/chevron-left.svg";
 import chevronRight from "@/assets/icons/chevron-right.svg";
+import clock from "@/assets/icons/clock.svg";
+import close from "@/assets/icons/close.svg";
 import cloud from "@/assets/icons/cloud.svg";
 import code from "@/assets/icons/code.svg";
 import dashboard from "@/assets/icons/dashboard.svg";
@@ -25,9 +28,14 @@ import lock from "@/assets/icons/lock.svg";
 import logout from "@/assets/icons/logout.svg";
 import mail from "@/assets/icons/mail.svg";
 import menu from "@/assets/icons/menu.svg";
+import openNew from "@/assets/icons/open-new.svg";
 import pen from "@/assets/icons/pen.svg";
+import phone from "@/assets/icons/phone.svg";
+import search from "@/assets/icons/search.svg";
 import send from "@/assets/icons/send.svg";
+import trash from "@/assets/icons/trash.svg";
 import server from "@/assets/icons/server.svg";
+import upload from "@/assets/icons/upload.svg";
 import user from "@/assets/icons/user.svg";
 import wrench from "@/assets/icons/wrench.svg";
 
@@ -78,6 +86,14 @@ export const ICONS = {
   archive: { url: archive, box: 20, x: 0.833, y: 1.667, width: 18.333, height: 16.667 },
   back: { url: back, box: 20, x: 3.333, y: 3.333, width: 13.333, height: 13.333 },
   logout: { url: logout, box: 20, x: 1.667, y: 1.667, width: 16.667, height: 16.667 },
+  phone: { url: phone, box: 16, x: 0.741, y: 0.667, width: 14.593, height: 14.619 },
+  clock: { url: clock, box: 16, x: 0.667, y: 0.667, width: 14.667, height: 14.667 },
+  "chevron-down": { url: chevronDown, box: 18, x: 3.75, y: 6, width: 10.5, height: 6 },
+  upload: { url: upload, box: 22, x: 1.833, y: 1.833, width: 18.333, height: 18.333 },
+  search: { url: search, box: 16, x: 1.333, y: 1.333, width: 13.333, height: 13.333 },
+  trash: { url: trash, box: 16, x: 1.333, y: 0.667, width: 13.333, height: 14.667 },
+  "open-new": { url: openNew, box: 18, x: 1.5, y: 1.5, width: 15, height: 15 },
+  close: { url: close, box: 18, x: 3.75, y: 3.75, width: 10.5, height: 10.5 },
 } satisfies Record<string, IconDefinition>;
 
 export type IconName = keyof typeof ICONS;

@@ -33,7 +33,7 @@ import Footer from "./components/shared/site-footer/SiteFooter.vue";
 import AdminShell from "./components/shared/admin-shell/AdminShell.vue";
 import LoadingSpinner from "./components/util/LoadingSpinner.vue";
 import Notification from "./components/util/Notification.vue";
-import ConfirmDialog from "./components/util/ConfirmDialog.vue";
+import ConfirmDialog from "./components/shared/confirm-dialog/ConfirmDialog.vue";
 export default {
   components: {
     Header,

@@ -260,24 +260,6 @@
       "confirmDeleteTool": "Are you sure you want to delete the tool \"{name}\"?",
       "confirmRemoveImage": "Are you sure you want to remove this tool's image?"
     },
-    "contact": {
-      "title": "Messages",
-      "empty": "No messages",
-      "view": "View",
-      "delete": "Delete",
-      "read": "Read",
-      "unread": "Unread",
-      "detailTitle": "Message details",
-      "name": "Full name",
-      "email": "E-mail",
-      "phone": "Phone",
-      "subject": "Subject",
-      "description": "Message",
-      "sentAt": "Sent",
-      "close": "Close",
-      "noSubject": "(no subject)",
-      "confirmDelete": "Are you sure you want to delete the message from \"{name}\"?"
-    },
     "projects": {
       "addProjectTitle": "Add project",
       "name": "Name",
@@ -378,6 +360,92 @@
       "files": {
         "title": "File storage"
       }
+    },
+    "messages": {
+      "subtitle": "Messages sent through the contact form",
+      "listLabel": "Message list",
+      "filter": {
+        "label": "Message filter",
+        "all": "All",
+        "unread": "Unread",
+        "read": "Read"
+      },
+      "status": {
+        "unread": "Unread",
+        "read": "Read"
+      },
+      "noSubject": "(no subject)",
+      "noSender": "Unknown sender",
+      "loading": "Loading messages…",
+      "empty": "No messages.",
+      "emptyFiltered": "No messages in this view.",
+      "placeholder": "Select a message from the list to read it.",
+      "delete": "Delete",
+      "back": "Back to the list",
+      "confirmDelete": "Are you sure you want to delete the message from “{name}”?",
+      "today": "today",
+      "yesterday": "yesterday"
+    },
+    "files": {
+      "subtitle": "Storage for all files used on the site",
+      "upload": {
+        "title": "Add files",
+        "directory": "Directory",
+        "type": "File type",
+        "label": "Files to upload",
+        "dropTitle": "Drag files here or click to choose",
+        "hint": "{formats}, up to {size} MB.",
+        "busy": "Uploading files…",
+        "locked": "The demo account cannot add files."
+      },
+      "list": {
+        "title": "File list",
+        "total": "Total: {count}",
+        "loading": "Loading files…",
+        "empty": "No files match the criteria."
+      },
+      "filters": {
+        "name": "File name",
+        "namePlaceholder": "Search by name",
+        "directory": "Directory",
+        "type": "File type",
+        "status": "Status",
+        "all": "All",
+        "submit": "Filter"
+      },
+      "columns": {
+        "file": "File",
+        "directory": "Directory",
+        "type": "Type",
+        "size": "Size",
+        "added": "Added",
+        "status": "Status",
+        "actions": "Actions"
+      },
+      "types": {
+        "photo": "Photo",
+        "video": "Video",
+        "document": "Document"
+      },
+      "statuses": {
+        "pending": "Pending",
+        "completed": "Uploaded",
+        "failed": "Failed",
+        "confirmed": "Confirmed"
+      },
+      "actions": {
+        "preview": "Preview file {name}",
+        "delete": "Delete file {name}",
+        "deleteLocked": "The demo account cannot delete files"
+      },
+      "pagination": {
+        "label": "File list pages",
+        "range": "{from}–{to} of {total}",
+        "page": "Page {page} of {pages}",
+        "previous": "Previous page",
+        "next": "Next page"
+      },
+      "confirmDelete": "Are you sure you want to delete the file “{name}”? This cannot be undone."
     }
   },
   "notification": {
@@ -426,5 +494,13 @@
     "next": "Next photo",
     "hint": "Click an arrow or a photo to rotate",
     "goTo": "Show photo {number}"
+  },
+  "filePreview": {
+    "openNew": "Open in a new tab",
+    "close": "Close preview",
+    "previous": "Previous file",
+    "next": "Next file",
+    "openDocument": "Open document",
+    "unavailable": "This file is not available for preview."
   }
 }

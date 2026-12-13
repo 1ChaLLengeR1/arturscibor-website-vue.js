@@ -260,24 +260,6 @@
       "confirmDeleteTool": "Czy na pewno chcesz usunąć narzędzie „{name}”?",
       "confirmRemoveImage": "Czy na pewno chcesz usunąć obrazek tego narzędzia?"
     },
-    "contact": {
-      "title": "Wiadomości",
-      "empty": "Brak wiadomości",
-      "view": "Zobacz",
-      "delete": "Usuń",
-      "read": "Przeczytane",
-      "unread": "Nieprzeczytane",
-      "detailTitle": "Szczegóły wiadomości",
-      "name": "Imię i nazwisko",
-      "email": "E-mail",
-      "phone": "Telefon",
-      "subject": "Temat",
-      "description": "Wiadomość",
-      "sentAt": "Wysłano",
-      "close": "Zamknij",
-      "noSubject": "(bez tematu)",
-      "confirmDelete": "Czy na pewno chcesz usunąć wiadomość od „{name}”?"
-    },
     "projects": {
       "addProjectTitle": "Dodaj projekt",
       "name": "Nazwa",
@@ -378,6 +360,92 @@
       "files": {
         "title": "Magazyn plików"
       }
+    },
+    "messages": {
+      "subtitle": "Wiadomości wysłane przez formularz kontaktowy",
+      "listLabel": "Lista wiadomości",
+      "filter": {
+        "label": "Filtr wiadomości",
+        "all": "Wszystkie",
+        "unread": "Nieprzeczytane",
+        "read": "Przeczytane"
+      },
+      "status": {
+        "unread": "Nieprzeczytana",
+        "read": "Przeczytana"
+      },
+      "noSubject": "(bez tematu)",
+      "noSender": "Nieznany nadawca",
+      "loading": "Wczytywanie wiadomości…",
+      "empty": "Brak wiadomości.",
+      "emptyFiltered": "Brak wiadomości w tym widoku.",
+      "placeholder": "Wybierz wiadomość z listy, aby ją przeczytać.",
+      "delete": "Usuń",
+      "back": "Wróć do listy",
+      "confirmDelete": "Czy na pewno chcesz usunąć wiadomość od „{name}”?",
+      "today": "dziś",
+      "yesterday": "wczoraj"
+    },
+    "files": {
+      "subtitle": "Magazyn wszystkich plików używanych na stronie",
+      "upload": {
+        "title": "Dodaj pliki",
+        "directory": "Katalog",
+        "type": "Typ pliku",
+        "label": "Pliki do wysłania",
+        "dropTitle": "Przeciągnij pliki tutaj lub kliknij, aby wybrać",
+        "hint": "{formats}, do {size} MB.",
+        "busy": "Trwa wysyłanie plików…",
+        "locked": "Konto demo nie może dodawać plików."
+      },
+      "list": {
+        "title": "Lista plików",
+        "total": "Suma: {count}",
+        "loading": "Wczytywanie plików…",
+        "empty": "Brak plików spełniających kryteria."
+      },
+      "filters": {
+        "name": "Nazwa pliku",
+        "namePlaceholder": "Szukaj po nazwie",
+        "directory": "Katalog",
+        "type": "Typ pliku",
+        "status": "Status",
+        "all": "Wszystkie",
+        "submit": "Filtruj"
+      },
+      "columns": {
+        "file": "Plik",
+        "directory": "Katalog",
+        "type": "Typ",
+        "size": "Rozmiar",
+        "added": "Dodano",
+        "status": "Status",
+        "actions": "Akcje"
+      },
+      "types": {
+        "photo": "Zdjęcie",
+        "video": "Wideo",
+        "document": "Dokument"
+      },
+      "statuses": {
+        "pending": "Oczekujący",
+        "completed": "Wgrany",
+        "failed": "Błąd",
+        "confirmed": "Potwierdzony"
+      },
+      "actions": {
+        "preview": "Podgląd pliku {name}",
+        "delete": "Usuń plik {name}",
+        "deleteLocked": "Konto demo nie może usuwać plików"
+      },
+      "pagination": {
+        "label": "Strony listy plików",
+        "range": "{from}–{to} z {total}",
+        "page": "Strona {page} z {pages}",
+        "previous": "Poprzednia strona",
+        "next": "Następna strona"
+      },
+      "confirmDelete": "Czy na pewno chcesz usunąć plik „{name}”? Tej operacji nie można cofnąć."
     }
   },
   "notification": {
@@ -426,5 +494,13 @@
     "next": "Następne zdjęcie",
     "hint": "Kliknij strzałkę lub zdjęcie, aby obrócić",
     "goTo": "Pokaż zdjęcie {number}"
+  },
+  "filePreview": {
+    "openNew": "Otwórz w nowej karcie",
+    "close": "Zamknij podgląd",
+    "previous": "Poprzedni plik",
+    "next": "Następny plik",
+    "openDocument": "Otwórz dokument",
+    "unavailable": "Ten plik nie jest dostępny do podglądu."
   }
 }

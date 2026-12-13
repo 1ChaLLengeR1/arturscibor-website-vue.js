@@ -45,7 +45,7 @@ import HeroPhoto from "./HeroPhoto.vue";
 import HeroSocials from "./HeroSocials.vue";
 
 const props = defineProps<{ aboutMe: AboutMeResponseData | null }>();
-const emit = defineEmits<{ "download-cv": [] }>();
+const emit = defineEmits<{ (e: "download-cv"): void }>();
 
 const { t } = useI18n();
 

@@ -5,6 +5,7 @@
     :class="[`chip--${variant}`, `chip--${size}`, { 'chip--uppercase': uppercase }]"
     :type="as === 'button' ? 'button' : undefined"
   >
+    <span v-if="dot" class="chip__dot" aria-hidden="true"></span>
     <AppIcon v-if="icon" :name="icon" />
     <slot />
   </component>
@@ -25,16 +26,19 @@ withDefaults(
      * bg — wypełnienie `bg` (na karcie `raised`);
      * bordered — `bg` z ramką;
      * outline — sama ramka;
-     * tint — akcent (poziom, wyróżnienia).
+     * tint — akcent (poziom, wyróżnienia);
+     * muted — ramka i przygaszony tekst (status nieaktywny).
      */
-    variant?: "surface" | "bg" | "bordered" | "outline" | "tint";
+    variant?: "surface" | "bg" | "bordered" | "outline" | "tint" | "muted";
     size?: "sm" | "md";
     uppercase?: boolean;
     /** Ikona przed etykietą. */
     icon?: IconName;
+    /** Kropka statusu przed etykietą. */
+    dot?: boolean;
     as?: "span" | "li" | "button";
   }>(),
-  { variant: "surface", size: "sm", uppercase: false, as: "span" }
+  { variant: "surface", size: "sm", uppercase: false, dot: false, as: "span" }
 );
 </script>
 
@@ -88,6 +92,24 @@ withDefaults(
     color: var(--color-accent-text);
     background: var(--color-primary-tint);
   }
+
+  &--muted {
+    color: var(--color-text-muted);
+    background: transparent;
+    border-color: var(--color-border);
+  }
+}
+
+.chip__dot {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  background: var(--color-primary);
+  border-radius: 50%;
+}
+
+.chip--muted .chip__dot {
+  background: var(--color-text-faint);
 }
 
 button.chip {

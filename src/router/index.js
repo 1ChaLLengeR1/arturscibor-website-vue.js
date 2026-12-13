@@ -16,7 +16,7 @@ import AdminFiles from "../views/admin/files/page.vue";
 import AdminHome from "../views/admin/AdminHome.vue";
 import AdminTools from "../views/admin/AdminTools.vue";
 import AdminProjects from "../views/admin/AdminProjects.vue";
-import AdminContact from '../views/admin/AdminContact.vue'
+import AdminMessages from "../views/admin/messages/page.vue";
 import AdminWork from "../views/admin/AdminWork.vue";
 
 const router = createRouter({
@@ -93,7 +93,7 @@ const router = createRouter({
     {
       name: 'admincontact',
       path: "/admin-messages",
-      component: AdminContact,
+      component: AdminMessages,
       meta: {auth: true}
     },
     {

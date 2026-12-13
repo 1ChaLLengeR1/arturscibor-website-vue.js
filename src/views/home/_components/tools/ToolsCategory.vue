@@ -55,7 +55,7 @@ defineProps<{
   /** Id rozwiniętego narzędzia (w całej sekcji otwarte jest najwyżej jedno). */
   openId: string | null;
 }>();
-const emit = defineEmits<{ toggle: [id: string] }>();
+const emit = defineEmits<{ (e: "toggle", id: string): void }>();
 
 const { t } = useI18n();
 

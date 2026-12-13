@@ -25,12 +25,15 @@
   --shadow-glow: 0 8px 36px 0 #3eaff766;
   --shadow-photo: 0 10px 24px 0 #00000029;
   --shadow-photo-lg: 0 24px 48px 0 #00000047;
+  --shadow-dialog: 0 24px 64px 0 #00000059;
 
   // Nakładka na zdjęciu (opis projektu po najechaniu) — w obu motywach ciemna,
   // bo leży na zdjęciu, nie na tle strony. W Figmie to prymitywy ink/900, white, blue/500.
   --gradient-cover: linear-gradient(to bottom, #1f242d40, #1f242de0 45%, #1f242df7);
   --color-on-cover: #ffffff;
   --color-on-cover-accent: #3eaff7;
+  // Przyciemnienie strony pod oknem i wysuwanym menu — w obu motywach ciemne (ink/900, 60%).
+  --color-backdrop: #1f242d99;
   // Szerokość treści: na bardzo szerokich ekranach treść przestaje się rozciągać
   // i jest wyśrodkowana. 100rem = 1600 px treści z makiety (1920 − 2 × 160).
   --content-max: 100rem;

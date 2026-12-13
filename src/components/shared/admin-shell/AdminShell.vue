@@ -324,7 +324,7 @@ $drawer: 1099px;
     inset: 0;
     z-index: 100;
     display: block;
-    background: #1f242d99;
+    background: var(--color-backdrop);
   }
 
   .shell__content {

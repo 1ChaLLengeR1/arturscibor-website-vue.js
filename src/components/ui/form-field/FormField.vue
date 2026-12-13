@@ -1,10 +1,30 @@
 <template>
-  <div class="field">
+  <div class="field" :class="{ 'field--dense': dense }">
     <label class="field__label" :for="id">{{ label }}</label>
-    <div class="field__control" :class="{ 'field__control--multiline': multiline }">
+    <div
+      class="field__control"
+      :class="{ 'field__control--multiline': multiline, 'field__control--select': options }"
+    >
       <AppIcon v-if="icon" class="field__icon" :name="icon" />
+      <template v-if="options">
+        <select
+          :id="id"
+          class="field__input"
+          :name="name"
+          :value="modelValue"
+          :required="required"
+          :disabled="disabled"
+          @change="emit('update:modelValue', ($event.target as HTMLSelectElement).value)"
+        >
+          <option v-for="option in options" :key="option.value" :value="option.value">
+            {{ option.label }}
+          </option>
+        </select>
+        <AppIcon class="field__chevron" name="chevron-down" />
+      </template>
       <component
         :is="multiline ? 'textarea' : 'input'"
+        v-else
         :id="id"
         class="field__input"
         v-bind="multiline ? { rows } : { type }"
@@ -26,8 +46,12 @@
 <script setup lang="ts">
 import AppIcon from "../app-icon/AppIcon.vue";
 import type { IconName } from "../app-icon/icons";
+import type { FieldOption } from "./types";
 
-/** Pole formularza z etykietą: jednowierszowe albo (`multiline`) wielowierszowe. */
+/**
+ * Pole formularza z etykietą: jednowierszowe, wielowierszowe (`multiline`)
+ * albo lista wyboru (`options`).
+ */
 withDefaults(
   defineProps<{
     id: string;
@@ -36,9 +60,13 @@ withDefaults(
     /** Ikona przed tekstem (tylko pole jednowierszowe). */
     icon?: IconName;
     name?: string;
-    type?: "text" | "password" | "email" | "tel";
+    type?: "text" | "password" | "email" | "tel" | "search";
     multiline?: boolean;
     rows?: number;
+    /** Podanie opcji zamienia pole w listę wyboru. */
+    options?: FieldOption[];
+    /** Niższe pole z promieniem 10 px — formularze i filtry panelu. */
+    dense?: boolean;
     placeholder?: string;
     autocomplete?: string;
     /** Wartość techniczna (login, hasło): bez autokorekty i wielkiej litery na telefonie. */
@@ -47,19 +75,35 @@ withDefaults(
     maxlength?: number;
     disabled?: boolean;
   }>(),
-  { type: "text", multiline: false, rows: 6, raw: false, required: false, disabled: false }
+  {
+    type: "text",
+    multiline: false,
+    rows: 6,
+    dense: false,
+    raw: false,
+    required: false,
+    disabled: false,
+  }
 );
 
-const emit = defineEmits<{ "update:modelValue": [value: string] }>();
+const emit = defineEmits<{ (e: "update:modelValue", value: string): void }>();
 </script>
 
 <style lang="scss" scoped>
 .field {
+  --field-padding-block: 1rem;
+  --field-radius: 12px;
+
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
   width: 100%;
   min-width: 0;
+
+  &--dense {
+    --field-padding-block: 0.875rem;
+    --field-radius: 10px;
+  }
 }
 
 .field__label {
@@ -68,18 +112,24 @@ const emit = defineEmits<{ "update:modelValue": [value: string] }>();
 }
 
 .field__control {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 0.75rem;
   padding: 0 1rem;
   background: var(--color-bg);
   border: 1px solid var(--color-border);
-  border-radius: 12px;
+  border-radius: var(--field-radius);
   transition: border-color 0.15s, box-shadow 0.15s;
 
   &:focus-within {
     border-color: var(--color-primary);
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 25%, transparent);
+  }
+
+  // Lista wyboru zajmuje całe pole, żeby kliknięcie w dowolne miejsce (także strzałkę) ją otwierało.
+  &--select {
+    padding: 0;
   }
 }
 
@@ -90,7 +140,7 @@ const emit = defineEmits<{ "update:modelValue": [value: string] }>();
 .field__input {
   flex: 1;
   min-width: 0;
-  padding: 1rem 0;
+  padding: var(--field-padding-block) 0;
   color: var(--color-text);
   background: transparent;
   font: inherit;
@@ -108,11 +158,40 @@ const emit = defineEmits<{ "update:modelValue": [value: string] }>();
     box-shadow: 0 0 0 100px var(--color-bg) inset;
     caret-color: var(--color-text);
   }
+
+  // Własny przycisk czyszczenia przeglądarki nie pasuje do pola — tekst kasuje się klawiaturą.
+  &::-webkit-search-cancel-button {
+    display: none;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
 }
 
 textarea.field__input {
   min-height: 10.5rem;
   line-height: 1.5;
   resize: vertical;
+}
+
+select.field__input {
+  padding-inline: 1rem 2.75rem;
+  border-radius: var(--field-radius);
+  cursor: pointer;
+  appearance: none;
+
+  // Rozwinięta lista jest rysowana przez system — bez tego w ciemnym motywie byłaby biała.
+  option {
+    color: var(--color-text);
+    background: var(--color-page);
+  }
+}
+
+.field__chevron {
+  position: absolute;
+  right: 1rem;
+  pointer-events: none;
 }
 </style>

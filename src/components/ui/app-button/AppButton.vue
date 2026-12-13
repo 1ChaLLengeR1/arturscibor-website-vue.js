@@ -2,7 +2,7 @@
   <component
     :is="to ? 'router-link' : href ? 'a' : 'button'"
     class="button"
-    :class="[`button--${variant}`, { 'button--block': block }]"
+    :class="[`button--${variant}`, `button--${size}`, { 'button--block': block }]"
     v-bind="
       to
         ? { to }
@@ -29,6 +29,8 @@ import type { IconName } from "../app-icon/icons";
 withDefaults(
   defineProps<{
     variant?: "primary" | "secondary";
+    /** sm — przyciski panelu (mniejsze odstępy, promień 10 px). */
+    size?: "md" | "sm";
     /** Ikona po prawej stronie etykiety (z `iconStart` — po lewej). */
     icon?: IconName;
     iconStart?: boolean;
@@ -40,7 +42,7 @@ withDefaults(
     type?: "button" | "submit";
     disabled?: boolean;
   }>(),
-  { variant: "primary", type: "button", disabled: false, block: false, iconStart: false }
+  { variant: "primary", size: "md", type: "button", disabled: false, block: false, iconStart: false }
 );
 </script>
 
@@ -69,6 +71,13 @@ withDefaults(
   &:disabled {
     cursor: not-allowed;
     opacity: 0.5;
+  }
+
+  &--sm {
+    gap: 0.625rem;
+    padding: 0.75rem 1.125rem;
+    font-size: 0.9375rem;
+    border-radius: 10px;
   }
 
   &--block {

@@ -43,7 +43,7 @@ import { CONTACT_LINKS } from "../../_lib/contact-links";
 import ContactForm from "./ContactForm.vue";
 import ContactLink from "./ContactLink.vue";
 
-const emit = defineEmits<{ "download-cv": [] }>();
+const emit = defineEmits<{ (e: "download-cv"): void }>();
 
 const { t } = useI18n();
 </script>

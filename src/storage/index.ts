@@ -4,6 +4,7 @@ import auth from "./auth/index";
 import contact from "./contact/index";
 import cv from "./cv/index";
 import dashboard from "./dashboard/index";
+import files from "./files/index";
 import projects from "./projects/index";
 import tools from "./tools/index";
 import util from "./util/index";
@@ -20,6 +21,7 @@ const store = createStore({
     projects,
     contact,
     dashboard,
+    files,
   },
 });
 

@@ -28,14 +28,14 @@ const actions: ActionTree<ContactState, RootState> = {
     commit("setCollection", result.data ?? []);
   },
 
-  async apiDeleteContact({ commit, dispatch }, contactId: string) {
+  async apiDeleteContact({ commit }, contactId: string) {
     const result = await deleteContact(contactId);
     if (result.status === "ERROR") {
       notifyError(commit, result.data.message);
       return;
     }
+    commit("removeContact", contactId);
     notifySuccess(commit, "Usunięto wiadomość.");
-    await dispatch("apiGetContactCollection");
   },
 
   /**

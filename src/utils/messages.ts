@@ -1,4 +1,4 @@
-import type { SupportedLocale } from "@/utils/i18n";
+import type { SupportedLocale } from "./i18n";
 
 /** Np. „dziś, 23:40", „wczoraj, 9:05" albo „12.12.2026". Etykiety dni podaje wywołujący (i18n). */
 export function formatMessageDate(
@@ -17,6 +17,16 @@ export function formatMessageDate(
   if (days === 0) return `${labels.today}, ${time}`;
   if (days === 1) return `${labels.yesterday}, ${time}`;
   return date.toLocaleDateString(locale, { day: "2-digit", month: "2-digit", year: "numeric" });
+}
+
+/** Pełna data z godziną, np. „9 grudnia 2026, 23:40". */
+export function formatMessageDateLong(iso: string, locale: SupportedLocale): string {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return "";
+
+  const day = date.toLocaleDateString(locale, { day: "numeric", month: "long", year: "numeric" });
+  const time = date.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" });
+  return `${day}, ${time}`;
 }
 
 /** Inicjały do awatara: pierwsze litery dwóch pierwszych słów. */

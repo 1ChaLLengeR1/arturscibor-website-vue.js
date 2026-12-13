@@ -64,7 +64,7 @@ const props = defineProps<{
   /** Ostatnie stanowisko na osi — bez linii w dół. */
   last: boolean;
 }>();
-const emit = defineEmits<{ toggle: [] }>();
+const emit = defineEmits<{ (e: "toggle"): void }>();
 
 const { t, locale } = useI18n();
 
