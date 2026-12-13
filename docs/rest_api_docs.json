@@ -808,6 +808,24 @@
             }
           },
           {
+            "name": "attached",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "true = tylko podpięte do treści, false = bez połączenia",
+              "title": "Attached"
+            },
+            "description": "true = tylko podpięte do treści, false = bez połączenia"
+          },
+          {
             "name": "limit",
             "in": "query",
             "required": false,
@@ -880,7 +898,7 @@
         "tags": [
           "Admin/File"
         ],
-        "summary": "[Admin] Usuń plik",
+        "summary": "[Admin] Usuń plik (tylko niepodpięty)",
         "operationId": "api_admin_delete_file_api_v1_admin_file__file_id__delete_delete",
         "security": [
           {
@@ -921,6 +939,16 @@
           },
           "404": {
             "description": "Plik nie znaleziony",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Plik jest podpięty do treści — najpierw go odłącz",
             "content": {
               "application/json": {
                 "schema": {
@@ -2797,8 +2825,20 @@
         "tags": [
           "CV"
         ],
-        "summary": "[Public] Download the current CV file",
+        "summary": "[Public] Download the CV file in the given language (falls back to the default one)",
         "operationId": "api_get_cv_api_v1_cv_get",
+        "parameters": [
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "pl",
+              "title": "Lang"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -2827,8 +2867,64 @@
                 }
               }
             }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
           }
         }
+      }
+    },
+    "/api/v1/admin/cv/collection": {
+      "get": {
+        "tags": [
+          "Admin/CV"
+        ],
+        "summary": "[Admin/Guest] All CV language versions",
+        "operationId": "api_admin_collection_cv_api_v1_admin_cv_collection_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_list_CurriculumVitaeResponseData__NoneType_"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "JWTAuthenticationMiddleware": []
+          }
+        ]
       }
     },
     "/api/v1/admin/cv/upload": {
@@ -2836,7 +2932,7 @@
         "tags": [
           "Admin/CV"
         ],
-        "summary": "[Admin] Replace the current CV",
+        "summary": "[Admin] Replace the CV in the given language",
         "operationId": "api_admin_upload_cv_api_v1_admin_cv_upload_put",
         "requestBody": {
           "content": {
@@ -2889,6 +2985,16 @@
               }
             }
           },
+          "409": {
+            "description": "File is already attached elsewhere",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
           "500": {
             "description": "Unexpected server error",
             "content": {
@@ -2915,6 +3021,87 @@
             "JWTAuthenticationMiddleware": []
           }
         ]
+      }
+    },
+    "/api/v1/admin/cv/{lang}/delete": {
+      "delete": {
+        "tags": [
+          "Admin/CV"
+        ],
+        "summary": "[Admin] Detach and delete the CV file in the given language",
+        "operationId": "api_admin_delete_cv_api_v1_admin_cv__lang__delete_delete",
+        "security": [
+          {
+            "JWTAuthenticationMiddleware": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "lang",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "enum": [
+                "pl",
+                "en"
+              ],
+              "type": "string",
+              "title": "Lang"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_CurriculumVitaeResponseData_NoneType_"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "CV not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/api/v1/projects/collection": {
@@ -4645,6 +4832,42 @@
         ],
         "title": "ApiResponse[list[ContactResponseData], NoneType]"
       },
+      "ApiResponse_list_CurriculumVitaeResponseData__NoneType_": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "default": "SUCCESS"
+          },
+          "status_code": {
+            "type": "integer",
+            "title": "Status Code"
+          },
+          "data": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/CurriculumVitaeResponseData"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Data"
+          },
+          "additional": {
+            "type": "null",
+            "title": "Additional"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status_code"
+        ],
+        "title": "ApiResponse[list[CurriculumVitaeResponseData], NoneType]"
+      },
       "ApiResponse_list_ProjectResponseData__NoneType_": {
         "properties": {
           "status": {
@@ -4941,6 +5164,10 @@
             "type": "string",
             "title": "Id"
           },
+          "lang": {
+            "type": "string",
+            "title": "Lang"
+          },
           "file_id": {
             "anyOf": [
               {
@@ -4963,6 +5190,39 @@
             ],
             "title": "Url"
           },
+          "original_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Original Name"
+          },
+          "size": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Size"
+          },
+          "mime_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mime Type"
+          },
           "created_at": {
             "type": "string",
             "format": "date-time",
@@ -4977,8 +5237,12 @@
         "type": "object",
         "required": [
           "id",
+          "lang",
           "file_id",
           "url",
+          "original_name",
+          "size",
+          "mime_type",
           "created_at",
           "updated_at"
         ],
@@ -4989,6 +5253,15 @@
           "file_id": {
             "type": "string",
             "title": "File Id"
+          },
+          "lang": {
+            "type": "string",
+            "enum": [
+              "pl",
+              "en"
+            ],
+            "title": "Lang",
+            "default": "pl"
           }
         },
         "type": "object",
@@ -5318,6 +5591,17 @@
             "type": "string",
             "format": "date-time",
             "title": "Updated At"
+          },
+          "attached_to": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Attached To"
           }
         },
         "type": "object",

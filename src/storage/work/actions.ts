@@ -26,7 +26,7 @@ const actions: ActionTree<WorkState, RootState> = {
   async apiGetWorkCollection({ commit }, lang?: string) {
     const result = await getWorkCollection(lang);
     if (result.status === "ERROR") {
-      notifyError(commit, result.data.message);
+      notifyError(commit, result.data);
       return;
     }
     commit("setLang", lang ?? null);
@@ -36,10 +36,10 @@ const actions: ActionTree<WorkState, RootState> = {
   async apiCreateWork({ commit, dispatch, state }, payload: WorkCreatePayload) {
     const result = await createWork(payload);
     if (result.status === "ERROR") {
-      notifyError(commit, result.data.message);
+      notifyError(commit, result.data);
       return;
     }
-    notifySuccess(commit, "Dodano firmę.");
+    notifySuccess(commit, "notify.success.companyAdded");
     await dispatch("apiGetWorkCollection", state.lang ?? undefined);
   },
 
@@ -49,20 +49,20 @@ const actions: ActionTree<WorkState, RootState> = {
   ) {
     const result = await updateWork(workId, payload);
     if (result.status === "ERROR") {
-      notifyError(commit, result.data.message);
+      notifyError(commit, result.data);
       return;
     }
-    notifySuccess(commit, "Zapisano zmiany.");
+    notifySuccess(commit, "notify.success.saved");
     await dispatch("apiGetWorkCollection", state.lang ?? undefined);
   },
 
   async apiDeleteWork({ commit, dispatch, state }, workId: string) {
     const result = await deleteWork(workId);
     if (result.status === "ERROR") {
-      notifyError(commit, result.data.message);
+      notifyError(commit, result.data);
       return;
     }
-    notifySuccess(commit, "Usunięto firmę.");
+    notifySuccess(commit, "notify.success.companyDeleted");
     await dispatch("apiGetWorkCollection", state.lang ?? undefined);
   },
 
@@ -72,10 +72,10 @@ const actions: ActionTree<WorkState, RootState> = {
   ) {
     const result = await attachWorkLogo(workId, payload);
     if (result.status === "ERROR") {
-      notifyError(commit, result.data.message);
+      notifyError(commit, result.data);
       return;
     }
-    notifySuccess(commit, "Zaktualizowano logo.");
+    notifySuccess(commit, "notify.success.logoUpdated");
     await dispatch("apiGetWorkCollection", state.lang ?? undefined);
   },
 
@@ -92,20 +92,20 @@ const actions: ActionTree<WorkState, RootState> = {
 
     const result = await attachWorkLogo(workId, { file_id: fileId });
     if (result.status === "ERROR") {
-      notifyError(commit, result.data.message);
+      notifyError(commit, result.data);
       return;
     }
-    notifySuccess(commit, "Zaktualizowano logo.");
+    notifySuccess(commit, "notify.success.logoUpdated");
     await dispatch("apiGetWorkCollection", state.lang ?? undefined);
   },
 
   async apiRemoveWorkLogo({ commit, dispatch, state }, workId: string) {
     const result = await removeWorkLogo(workId);
     if (result.status === "ERROR") {
-      notifyError(commit, result.data.message);
+      notifyError(commit, result.data);
       return;
     }
-    notifySuccess(commit, "Usunięto logo.");
+    notifySuccess(commit, "notify.success.logoDeleted");
     await dispatch("apiGetWorkCollection", state.lang ?? undefined);
   },
 
@@ -115,10 +115,10 @@ const actions: ActionTree<WorkState, RootState> = {
   ) {
     const result = await createWorkItem(workId, payload);
     if (result.status === "ERROR") {
-      notifyError(commit, result.data.message);
+      notifyError(commit, result.data);
       return;
     }
-    notifySuccess(commit, "Dodano stanowisko.");
+    notifySuccess(commit, "notify.success.positionAdded");
     await dispatch("apiGetWorkCollection", state.lang ?? undefined);
   },
 
@@ -132,10 +132,10 @@ const actions: ActionTree<WorkState, RootState> = {
   ) {
     const result = await updateWorkItem(workId, itemId, payload);
     if (result.status === "ERROR") {
-      notifyError(commit, result.data.message);
+      notifyError(commit, result.data);
       return;
     }
-    notifySuccess(commit, "Zapisano zmiany.");
+    notifySuccess(commit, "notify.success.saved");
     await dispatch("apiGetWorkCollection", state.lang ?? undefined);
   },
 
@@ -145,10 +145,10 @@ const actions: ActionTree<WorkState, RootState> = {
   ) {
     const result = await deleteWorkItem(workId, itemId);
     if (result.status === "ERROR") {
-      notifyError(commit, result.data.message);
+      notifyError(commit, result.data);
       return;
     }
-    notifySuccess(commit, "Usunięto stanowisko.");
+    notifySuccess(commit, "notify.success.positionDeleted");
     await dispatch("apiGetWorkCollection", state.lang ?? undefined);
   },
 };

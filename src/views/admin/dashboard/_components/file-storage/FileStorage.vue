@@ -1,9 +1,8 @@
 <template>
-  <section class="storage">
-    <header class="storage__header">
-      <h2 class="storage__title">{{ t("admin.dashboard.files.title") }}</h2>
+  <AppCard :title="t('admin.dashboard.files.title')">
+    <template #badge>
       <AppChip variant="tint">{{ files.total }}</AppChip>
-    </header>
+    </template>
 
     <ul class="storage__list">
       <li v-for="group in groups" :key="group.key" class="storage__item">
@@ -14,13 +13,14 @@
         <span class="storage__count">{{ group.count }}</span>
       </li>
     </ul>
-  </section>
+  </AppCard>
 </template>
 
 <script setup lang="ts">
 import { computed } from "vue";
 import { useI18n } from "vue-i18n";
 import type { DashboardFilesData } from "@/api/dashboard/types";
+import AppCard from "@/components/ui/app-card/AppCard.vue";
 import AppChip from "@/components/ui/app-chip/AppChip.vue";
 
 /** Najdłuższy pasek zajmuje tyle procent toru (w makiecie nie dochodzi do końca). */
@@ -39,26 +39,6 @@ const groups = computed(() => {
 </script>
 
 <style lang="scss" scoped>
-.storage {
-  min-width: 0;
-  background: var(--color-page);
-  border: 1px solid var(--color-border);
-  border-radius: 16px;
-}
-
-.storage__header {
-  display: flex;
-  align-items: center;
-  gap: 0.875rem;
-  padding: 1.375rem clamp(1.25rem, 2vw, 2rem);
-}
-
-.storage__title {
-  font-size: 1.375rem;
-  font-weight: 700;
-  line-height: 1.2;
-}
-
 .storage__list {
   list-style: none;
 }
@@ -67,9 +47,13 @@ const groups = computed(() => {
   display: flex;
   align-items: center;
   gap: 0.875rem;
-  padding: 0.75rem clamp(1.25rem, 2vw, 2rem);
+  padding: 0.75rem var(--card-gutter);
   font-size: 0.9375rem;
-  border-top: 1px solid var(--color-border);
+
+  // Pierwszy wiersz oddziela już linia nagłówka karty.
+  & + & {
+    border-top: 1px solid var(--color-border);
+  }
 }
 
 .storage__name {

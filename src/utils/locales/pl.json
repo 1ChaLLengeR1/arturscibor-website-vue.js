@@ -311,8 +311,7 @@
       "fullAccess": "Pełny dostęp",
       "backToSite": "Wróć na stronę",
       "logout": "Wyloguj się",
-      "demo": "Tryb demo · tylko podgląd",
-      "comingSoon": "Ten widok czeka na przepisanie według makiety."
+      "demo": "Tryb demo · tylko podgląd"
     },
     "dashboard": {
       "subtitle": "Podgląd treści portfolio w jednym miejscu",
@@ -430,13 +429,13 @@
       "statuses": {
         "pending": "Oczekujący",
         "completed": "Wgrany",
-        "failed": "Błąd",
-        "confirmed": "Potwierdzony"
+        "failed": "Błąd"
       },
       "actions": {
         "preview": "Podgląd pliku {name}",
         "delete": "Usuń plik {name}",
-        "deleteLocked": "Konto demo nie może usuwać plików"
+        "deleteLocked": "Konto demo nie może usuwać plików",
+        "deleteAttached": "Plik jest podpięty w sekcji „{section}” — najpierw go tam odłącz"
       },
       "pagination": {
         "label": "Strony listy plików",
@@ -445,7 +444,53 @@
         "previous": "Poprzednia strona",
         "next": "Następna strona"
       },
-      "confirmDelete": "Czy na pewno chcesz usunąć plik „{name}”? Tej operacji nie można cofnąć."
+      "confirmDelete": "Czy na pewno chcesz usunąć plik „{name}”? Tej operacji nie można cofnąć.",
+      "connections": {
+        "attached": "Podpięty",
+        "unattached": "Brak połączenia"
+      },
+      "sections": {
+        "projects": "Projekty",
+        "tools": "Narzędzia",
+        "aboutme": "O mnie",
+        "work": "Doświadczenie",
+        "cv": "CV"
+      },
+      "attachedTo": "Podpięty w sekcji: {section}"
+    },
+    "cv": {
+      "subtitle": "Plik pobierany przyciskiem „Pobierz CV” na stronie",
+      "languages": {
+        "pl": "Polski",
+        "en": "Angielski"
+      },
+      "current": {
+        "title": "Aktualne CV",
+        "subtitle": "Jeden plik na język — nowy zastępuje poprzedni",
+        "empty": "Brak pliku",
+        "unnamed": "Plik CV",
+        "emptyHint": "wgraj plik poniżej, żeby przycisk „Pobierz CV” działał",
+        "emptyFallback": "odwiedzający dostają na razie wersję polską",
+        "updated": "zaktualizowano {date}",
+        "preview": "Podgląd",
+        "download": "Pobierz",
+        "delete": "Usuń CV — {language}",
+        "deleteLocked": "Konto demo nie może usuwać CV"
+      },
+      "upload": {
+        "title": "Wgraj nowe CV",
+        "language": "Wersja językowa",
+        "label": "Plik CV",
+        "dropTitle": "Przeciągnij plik tutaj lub kliknij, aby wybrać",
+        "hint": "PDF, do {size} MB. Maksymalnie 1 plik.",
+        "selected": "{size} · kliknij, aby wybrać inny plik",
+        "busy": "Trwa wysyłanie pliku…",
+        "locked": "Konto demo nie może wgrywać CV.",
+        "clear": "Wyczyść",
+        "submit": "Wgraj CV",
+        "replace": "Zastąp CV"
+      },
+      "confirmDelete": "Czy na pewno chcesz usunąć CV w wersji „{language}”? Plik zostanie skasowany, a tej operacji nie można cofnąć."
     }
   },
   "notification": {
@@ -502,5 +547,55 @@
     "next": "Następny plik",
     "openDocument": "Otwórz dokument",
     "unavailable": "Ten plik nie jest dostępny do podglądu."
+  },
+  "notify": {
+    "success": {
+      "messageSent": "Wiadomość wysłana.",
+      "messageDeleted": "Usunięto wiadomość.",
+      "saved": "Zapisano zmiany.",
+      "orderSaved": "Zapisano kolejność.",
+      "photoAdded": "Dodano zdjęcie.",
+      "photoDeleted": "Usunięto zdjęcie.",
+      "photoOrderSaved": "Zapisano kolejność zdjęć.",
+      "cardAdded": "Dodano kartę.",
+      "cardDeleted": "Usunięto kartę.",
+      "fileAdded": "Dodano plik.",
+      "filesAdded": "Dodano pliki: {count}.",
+      "fileDeleted": "Usunięto plik.",
+      "projectAdded": "Dodano projekt.",
+      "projectDeleted": "Usunięto projekt.",
+      "toolAdded": "Dodano narzędzie.",
+      "toolDeleted": "Usunięto narzędzie.",
+      "companyAdded": "Dodano firmę.",
+      "companyDeleted": "Usunięto firmę.",
+      "logoUpdated": "Zaktualizowano logo.",
+      "logoDeleted": "Usunięto logo.",
+      "positionAdded": "Dodano stanowisko.",
+      "positionDeleted": "Usunięto stanowisko.",
+      "cvUpdated": "Zaktualizowano CV.",
+      "cvDeleted": "Usunięto CV."
+    },
+    "errors": {
+      "GuestReadOnly": "Konto demo działa tylko w trybie podglądu. Zmiany może zapisywać wyłącznie administrator.",
+      "NetworkError": "Nie udało się połączyć z serwerem.",
+      "UnexpectedError": "Serwer zwrócił odpowiedź w nieprawidłowym formacie.",
+      "NotFound": "Nie znaleziono żądanego elementu.",
+      "AlreadyAttached": "Ten plik jest już podpięty w innym miejscu.",
+      "FileAttached": "Plik jest podpięty do treści strony. Odłącz go w jego sekcji, a potem usuń.",
+      "SlugTaken": "Ten adres (slug) jest już zajęty.",
+      "CvFileMissingOnDisk": "Plik CV nie istnieje na serwerze. Wgraj go ponownie.",
+      "MissingOnDisk": "Plik nie istnieje na serwerze. Wgraj go ponownie.",
+      "FileTooLarge": "Plik jest za duży.",
+      "InvalidExtension": "Niedozwolone rozszerzenie pliku.",
+      "InvalidMimeType": "Niedozwolony format pliku.",
+      "MimeTypeMismatch": "Zawartość pliku nie zgadza się z jego rozszerzeniem.",
+      "SizeMismatch": "Plik nie został przesłany w całości. Spróbuj ponownie.",
+      "InvalidFileType": "Niedozwolony typ pliku.",
+      "InvalidDirectory": "Niedozwolony katalog docelowy.",
+      "DiskError": "Serwer nie mógł zapisać pliku.",
+      "uploadInit": "Nie udało się rozpocząć wysyłania pliku.",
+      "loginFailed": "Nie udało się zalogować.",
+      "loginInvalid": "Nieprawidłowy login lub hasło."
+    }
   }
 }

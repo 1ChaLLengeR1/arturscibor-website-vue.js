@@ -33,9 +33,9 @@
       class="filters__select"
       dense
       :label="t('admin.files.filters.status')"
-      :options="statusOptions"
-      :model-value="filters.status"
-      @update:model-value="filters.status = $event as FileFilters['status']"
+      :options="connectionOptions"
+      :model-value="filters.connection"
+      @update:model-value="filters.connection = $event as FileFilters['connection']"
     />
     <AppButton class="filters__submit" size="sm" type="submit">
       {{ t("admin.files.filters.submit") }}
@@ -52,7 +52,7 @@ import type { FieldOption } from "@/components/ui/form-field/types";
 import {
   emptyFilters,
   FILE_DIRECTORIES,
-  FILE_STATUSES,
+  FILE_CONNECTIONS,
   FILE_TYPES,
   type FileFilters,
 } from "../../_lib/file-options";
@@ -74,8 +74,8 @@ const directoryOptions = computed(() =>
 const typeOptions = computed(() =>
   withAll(FILE_TYPES.map((value) => ({ value, label: t(`admin.files.types.${value}`) })))
 );
-const statusOptions = computed(() =>
-  withAll(FILE_STATUSES.map((value) => ({ value, label: t(`admin.files.statuses.${value}`) })))
+const connectionOptions = computed(() =>
+  withAll(FILE_CONNECTIONS.map((value) => ({ value, label: t(`admin.files.connections.${value}`) })))
 );
 </script>
 

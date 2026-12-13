@@ -21,7 +21,7 @@ const actions: ActionTree<FilesState, RootState> = {
     commit("setLoading", false);
 
     if (result.status === "ERROR" || !result.data) {
-      if (result.status === "ERROR") notifyError(commit, result.data.message);
+      if (result.status === "ERROR") notifyError(commit, result.data);
       return false;
     }
     commit("setCollection", result.data);
@@ -45,7 +45,11 @@ const actions: ActionTree<FilesState, RootState> = {
     commit("setUploading", false);
 
     if (uploaded > 0) {
-      notifySuccess(commit, uploaded === 1 ? "Dodano plik." : `Dodano pliki: ${uploaded}.`);
+      notifySuccess(
+        commit,
+        uploaded === 1 ? "notify.success.fileAdded" : "notify.success.filesAdded",
+        { count: uploaded }
+      );
     }
     return uploaded;
   },
@@ -54,10 +58,10 @@ const actions: ActionTree<FilesState, RootState> = {
   async apiDeleteFile({ commit }, fileId: string): Promise<boolean> {
     const result = await deleteFile(fileId);
     if (result.status === "ERROR") {
-      notifyError(commit, result.data.message);
+      notifyError(commit, result.data);
       return false;
     }
-    notifySuccess(commit, "Usunięto plik.");
+    notifySuccess(commit, "notify.success.fileDeleted");
     return true;
   },
 };

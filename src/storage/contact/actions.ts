@@ -12,17 +12,17 @@ const actions: ActionTree<ContactState, RootState> = {
   async apiCreateContact({ commit }, payload: ContactCreatePayload): Promise<boolean> {
     const result = await createContact(payload);
     if (result.status === "ERROR") {
-      notifyError(commit, result.data.message);
+      notifyError(commit, result.data);
       return false;
     }
-    notifySuccess(commit, "Wiadomość wysłana.");
+    notifySuccess(commit, "notify.success.messageSent");
     return true;
   },
 
   async apiGetContactCollection({ commit }, query?: ContactCollectionQuery) {
     const result = await getContactCollection(query);
     if (result.status === "ERROR") {
-      notifyError(commit, result.data.message);
+      notifyError(commit, result.data);
       return;
     }
     commit("setCollection", result.data ?? []);
@@ -31,11 +31,11 @@ const actions: ActionTree<ContactState, RootState> = {
   async apiDeleteContact({ commit }, contactId: string) {
     const result = await deleteContact(contactId);
     if (result.status === "ERROR") {
-      notifyError(commit, result.data.message);
+      notifyError(commit, result.data);
       return;
     }
     commit("removeContact", contactId);
-    notifySuccess(commit, "Usunięto wiadomość.");
+    notifySuccess(commit, "notify.success.messageDeleted");
   },
 
   /**
@@ -48,7 +48,7 @@ const actions: ActionTree<ContactState, RootState> = {
   ): Promise<boolean> {
     const result = await markContactRead(contactId, { is_read: isRead });
     if (result.status === "ERROR" || !result.data) {
-      if (result.status === "ERROR") notifyError(commit, result.data.message);
+      if (result.status === "ERROR") notifyError(commit, result.data);
       return false;
     }
     commit("replaceContact", result.data);

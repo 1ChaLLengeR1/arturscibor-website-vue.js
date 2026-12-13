@@ -311,8 +311,7 @@
       "fullAccess": "Full access",
       "backToSite": "Back to site",
       "logout": "Sign out",
-      "demo": "Demo mode · read only",
-      "comingSoon": "This view is waiting to be rebuilt from the mockup."
+      "demo": "Demo mode · read only"
     },
     "dashboard": {
       "subtitle": "Portfolio content at a glance",
@@ -430,13 +429,13 @@
       "statuses": {
         "pending": "Pending",
         "completed": "Uploaded",
-        "failed": "Failed",
-        "confirmed": "Confirmed"
+        "failed": "Failed"
       },
       "actions": {
         "preview": "Preview file {name}",
         "delete": "Delete file {name}",
-        "deleteLocked": "The demo account cannot delete files"
+        "deleteLocked": "The demo account cannot delete files",
+        "deleteAttached": "The file is attached in “{section}” — detach it there first"
       },
       "pagination": {
         "label": "File list pages",
@@ -445,7 +444,53 @@
         "previous": "Previous page",
         "next": "Next page"
       },
-      "confirmDelete": "Are you sure you want to delete the file “{name}”? This cannot be undone."
+      "confirmDelete": "Are you sure you want to delete the file “{name}”? This cannot be undone.",
+      "connections": {
+        "attached": "Attached",
+        "unattached": "Not attached"
+      },
+      "sections": {
+        "projects": "Projects",
+        "tools": "Tools",
+        "aboutme": "About me",
+        "work": "Experience",
+        "cv": "CV"
+      },
+      "attachedTo": "Attached in section: {section}"
+    },
+    "cv": {
+      "subtitle": "The file downloaded with the “Download CV” button on the site",
+      "languages": {
+        "pl": "Polish",
+        "en": "English"
+      },
+      "current": {
+        "title": "Current CV",
+        "subtitle": "One file per language — a new one replaces the previous",
+        "empty": "No file",
+        "unnamed": "CV file",
+        "emptyHint": "upload a file below to make the “Download CV” button work",
+        "emptyFallback": "visitors get the Polish version for now",
+        "updated": "updated {date}",
+        "preview": "Preview",
+        "download": "Download",
+        "delete": "Delete CV — {language}",
+        "deleteLocked": "The demo account cannot delete the CV"
+      },
+      "upload": {
+        "title": "Upload a new CV",
+        "language": "Language version",
+        "label": "CV file",
+        "dropTitle": "Drag a file here or click to choose",
+        "hint": "PDF, up to {size} MB. 1 file maximum.",
+        "selected": "{size} · click to choose another file",
+        "busy": "Uploading the file…",
+        "locked": "The demo account cannot upload a CV.",
+        "clear": "Clear",
+        "submit": "Upload CV",
+        "replace": "Replace CV"
+      },
+      "confirmDelete": "Are you sure you want to delete the “{language}” CV? The file will be removed and this cannot be undone."
     }
   },
   "notification": {
@@ -502,5 +547,55 @@
     "next": "Next file",
     "openDocument": "Open document",
     "unavailable": "This file is not available for preview."
+  },
+  "notify": {
+    "success": {
+      "messageSent": "Message sent.",
+      "messageDeleted": "Message deleted.",
+      "saved": "Changes saved.",
+      "orderSaved": "Order saved.",
+      "photoAdded": "Photo added.",
+      "photoDeleted": "Photo deleted.",
+      "photoOrderSaved": "Photo order saved.",
+      "cardAdded": "Card added.",
+      "cardDeleted": "Card deleted.",
+      "fileAdded": "File added.",
+      "filesAdded": "Files added: {count}.",
+      "fileDeleted": "File deleted.",
+      "projectAdded": "Project added.",
+      "projectDeleted": "Project deleted.",
+      "toolAdded": "Tool added.",
+      "toolDeleted": "Tool deleted.",
+      "companyAdded": "Company added.",
+      "companyDeleted": "Company deleted.",
+      "logoUpdated": "Logo updated.",
+      "logoDeleted": "Logo deleted.",
+      "positionAdded": "Position added.",
+      "positionDeleted": "Position deleted.",
+      "cvUpdated": "CV updated.",
+      "cvDeleted": "CV deleted."
+    },
+    "errors": {
+      "GuestReadOnly": "The demo account is view-only. Only the administrator can save changes.",
+      "NetworkError": "Could not connect to the server.",
+      "UnexpectedError": "The server returned a response in an invalid format.",
+      "NotFound": "The requested item was not found.",
+      "AlreadyAttached": "This file is already attached somewhere else.",
+      "FileAttached": "The file is attached to site content. Detach it in its section, then delete it.",
+      "SlugTaken": "This address (slug) is already taken.",
+      "CvFileMissingOnDisk": "The CV file is missing on the server. Upload it again.",
+      "MissingOnDisk": "The file is missing on the server. Upload it again.",
+      "FileTooLarge": "The file is too large.",
+      "InvalidExtension": "This file extension is not allowed.",
+      "InvalidMimeType": "This file format is not allowed.",
+      "MimeTypeMismatch": "The file content does not match its extension.",
+      "SizeMismatch": "The file was not uploaded completely. Try again.",
+      "InvalidFileType": "This file type is not allowed.",
+      "InvalidDirectory": "This target directory is not allowed.",
+      "DiskError": "The server could not save the file.",
+      "uploadInit": "Could not start the file upload.",
+      "loginFailed": "Could not sign in.",
+      "loginInvalid": "Invalid login or password."
+    }
   }
 }

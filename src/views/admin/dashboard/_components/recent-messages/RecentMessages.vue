@@ -1,11 +1,10 @@
 <template>
-  <section class="messages">
-    <header class="messages__header">
-      <h2 class="messages__title">{{ t("admin.dashboard.messages.title") }}</h2>
+  <AppCard :title="t('admin.dashboard.messages.title')">
+    <template #aside>
       <TextButton class="messages__all" :to="{ name: 'admincontact' }">
         {{ t("admin.dashboard.messages.all") }}
       </TextButton>
-    </header>
+    </template>
 
     <ul v-if="messages.length" class="messages__list">
       <li v-for="message in messages" :key="message.id" class="messages__item">
@@ -24,12 +23,13 @@
       </li>
     </ul>
     <p v-else class="messages__empty">{{ t("admin.dashboard.messages.empty") }}</p>
-  </section>
+  </AppCard>
 </template>
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 import type { ContactResponseData } from "@/api/contact/types";
+import AppCard from "@/components/ui/app-card/AppCard.vue";
 import TextButton from "@/components/ui/text-button/TextButton.vue";
 import type { SupportedLocale } from "@/utils/i18n";
 import { formatMessageDate, initials } from "@/utils/messages";
@@ -48,28 +48,6 @@ function dateOf(iso: string): string {
 </script>
 
 <style lang="scss" scoped>
-.messages {
-  min-width: 0;
-  background: var(--color-page);
-  border: 1px solid var(--color-border);
-  border-radius: 16px;
-  box-shadow: var(--shadow-card-sm);
-}
-
-.messages__header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 1.375rem clamp(1.25rem, 2vw, 2rem);
-}
-
-.messages__title {
-  font-size: 1.375rem;
-  font-weight: 700;
-  line-height: 1.2;
-}
-
 .messages__all {
   font-size: 0.875rem;
 }
@@ -82,8 +60,12 @@ function dateOf(iso: string): string {
   display: flex;
   align-items: center;
   gap: 0.875rem;
-  padding: 1rem clamp(1.25rem, 2vw, 2rem);
-  border-top: 1px solid var(--color-border);
+  padding: 1rem var(--card-gutter);
+
+  // Pierwszy wiersz oddziela już linia nagłówka karty.
+  & + & {
+    border-top: 1px solid var(--color-border);
+  }
 }
 
 .messages__avatar {
@@ -140,8 +122,7 @@ function dateOf(iso: string): string {
 }
 
 .messages__empty {
-  padding: 1.25rem clamp(1.25rem, 2vw, 2rem);
+  padding: 1.25rem var(--card-gutter);
   color: var(--color-text-muted);
-  border-top: 1px solid var(--color-border);
 }
 </style>

@@ -24,7 +24,7 @@ const actions: ActionTree<AboutMeState, RootState> = {
   async apiGetAboutMe({ commit }, lang?: string) {
     const result = await getAboutMe(lang);
     if (result.status === "ERROR") {
-      notifyError(commit, result.data.message);
+      notifyError(commit, result.data);
       return;
     }
     commit("setLang", lang ?? null);
@@ -34,30 +34,30 @@ const actions: ActionTree<AboutMeState, RootState> = {
   async apiUpdateAboutMe({ commit }, payload: AboutMeUpdatePayload) {
     const result = await updateAboutMe(payload);
     if (result.status === "ERROR") {
-      notifyError(commit, result.data.message);
+      notifyError(commit, result.data);
       return;
     }
-    notifySuccess(commit, "Zapisano zmiany.");
+    notifySuccess(commit, "notify.success.saved");
     commit("setAboutMe", result.data);
   },
 
   async apiAttachAboutMeImage({ commit }, payload: AboutMeImageAttachPayload) {
     const result = await attachAboutMeImage(payload);
     if (result.status === "ERROR") {
-      notifyError(commit, result.data.message);
+      notifyError(commit, result.data);
       return;
     }
-    notifySuccess(commit, "Dodano zdjęcie.");
+    notifySuccess(commit, "notify.success.photoAdded");
     commit("setAboutMe", result.data);
   },
 
   async apiDetachAboutMeImage({ commit }, fileId: string) {
     const result = await detachAboutMeImage(fileId);
     if (result.status === "ERROR") {
-      notifyError(commit, result.data.message);
+      notifyError(commit, result.data);
       return;
     }
-    notifySuccess(commit, "Usunięto zdjęcie.");
+    notifySuccess(commit, "notify.success.photoDeleted");
     commit("setAboutMe", result.data);
   },
 
@@ -71,18 +71,18 @@ const actions: ActionTree<AboutMeState, RootState> = {
 
     const attachResult = await attachAboutMeImage({ file_id: fileId });
     if (attachResult.status === "ERROR") {
-      notifyError(commit, attachResult.data.message);
+      notifyError(commit, attachResult.data);
       return;
     }
 
-    notifySuccess(commit, "Dodano zdjęcie.");
+    notifySuccess(commit, "notify.success.photoAdded");
     commit("setAboutMe", attachResult.data);
   },
 
   async apiGetAboutMeCards({ commit }, lang?: string) {
     const result = await getAboutMeCardCollection(lang);
     if (result.status === "ERROR") {
-      notifyError(commit, result.data.message);
+      notifyError(commit, result.data);
       return;
     }
     commit("setCardsLang", lang ?? null);
@@ -92,10 +92,10 @@ const actions: ActionTree<AboutMeState, RootState> = {
   async apiCreateAboutMeCard({ commit, dispatch }, payload: AboutMeCardCreatePayload) {
     const result = await createAboutMeCard(payload);
     if (result.status === "ERROR") {
-      notifyError(commit, result.data.message);
+      notifyError(commit, result.data);
       return;
     }
-    notifySuccess(commit, "Dodano kartę.");
+    notifySuccess(commit, "notify.success.cardAdded");
     await dispatch("refreshCards");
   },
 
@@ -105,20 +105,20 @@ const actions: ActionTree<AboutMeState, RootState> = {
   ) {
     const result = await updateAboutMeCard(cardId, payload);
     if (result.status === "ERROR") {
-      notifyError(commit, result.data.message);
+      notifyError(commit, result.data);
       return;
     }
-    notifySuccess(commit, "Zapisano zmiany.");
+    notifySuccess(commit, "notify.success.saved");
     await dispatch("refreshCards");
   },
 
   async apiDeleteAboutMeCard({ commit, dispatch }, cardId: string) {
     const result = await deleteAboutMeCard(cardId);
     if (result.status === "ERROR") {
-      notifyError(commit, result.data.message);
+      notifyError(commit, result.data);
       return;
     }
-    notifySuccess(commit, "Usunięto kartę.");
+    notifySuccess(commit, "notify.success.cardDeleted");
     await dispatch("refreshCards");
   },
 
@@ -138,9 +138,9 @@ const actions: ActionTree<AboutMeState, RootState> = {
     );
     const failed = results.find((result) => result.status === "ERROR");
     if (failed && failed.status === "ERROR") {
-      notifyError(commit, failed.data.message);
+      notifyError(commit, failed.data);
     } else {
-      notifySuccess(commit, "Zapisano kolejność.");
+      notifySuccess(commit, "notify.success.orderSaved");
     }
     await dispatch("refreshCards");
   },

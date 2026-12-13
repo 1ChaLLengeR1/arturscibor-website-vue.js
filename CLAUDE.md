@@ -90,7 +90,7 @@ src/
 - Komponenty **nie wołają `fetch`** — wywołania są w `src/api/`, a komponent używa akcji Vuex albo composable z `_lib/`.
 - Funkcje API zwracają `ApiResult` (`status: "SUCCESS" | "ERROR"`) i nie rzucają wyjątków — zawsze sprawdzić `status`.
 - Typy w `api/**/types.ts` odwzorowują schematy backendu; źródłem prawdy jest `docs/rest_api_docs.json` (eksport Swaggera). Zmiana na backendzie = odświeżenie tego pliku i typów.
-- Akcje Vuex: prefiks `api*`, błąd przez `notifyError`, sukces przez `notifySuccess` (`storage/common/notify.ts`).
+- Akcje Vuex: prefiks `api*`, błąd przez `notifyError(commit, result.data)`, sukces przez `notifySuccess(commit, "notify.success.<klucz>")` (`storage/common/notify.ts`). Komunikaty są tłumaczone: sukces to klucz i18n, błąd z API jest mapowany po `key_type_error` na `notify.errors.<klucz>` (nieznany klucz pokazuje opis z backendu) — bez tekstów wpisanych w akcjach.
 - Role: `admin` i `guest`. Gość (konto demo) widzi panel tylko do podglądu — warstwa API nie wysyła jego zapisów i zwraca komunikat trybu podglądu; prawdziwym zabezpieczeniem jest backend (403).
 
 ## i18n

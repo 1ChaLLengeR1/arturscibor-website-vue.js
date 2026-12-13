@@ -27,8 +27,8 @@
         {{ formatFileDate(file.created_at, language) }}
       </time>
       <span class="table__cell" role="cell">
-        <AppChip :variant="file.status === 'confirmed' ? 'tint' : 'muted'">
-          {{ statusLabel(file.status) }}
+        <AppChip :variant="isAttached(file) ? 'tint' : 'muted'" :title="statusHint(file)">
+          {{ statusLabel(file) }}
         </AppChip>
       </span>
       <div class="table__actions" role="cell">
@@ -43,13 +43,9 @@
         <IconButton
           variant="square"
           size="sm"
-          :icon="locked ? 'lock' : 'trash'"
-          :label="
-            locked
-              ? t('admin.files.actions.deleteLocked')
-              : t('admin.files.actions.delete', { name: file.original_name })
-          "
-          :disabled="locked"
+          :icon="locked || isAttached(file) ? 'lock' : 'trash'"
+          :label="deleteLabel(file)"
+          :disabled="locked || isAttached(file)"
           @click="emit('delete', file)"
         />
       </div>
@@ -68,22 +64,25 @@ import type { FileItemData } from "@/api/common/file/types";
 import AppChip from "@/components/ui/app-chip/AppChip.vue";
 import AppIcon from "@/components/ui/app-icon/AppIcon.vue";
 import IconButton from "@/components/ui/icon-button/IconButton.vue";
+import { formatFileSize } from "@/utils/files";
 import type { SupportedLocale } from "@/utils/i18n";
-import { isKnownStatus, isKnownType } from "../../_lib/file-options";
-import { formatFileDate, formatFileSize, shortStoredName } from "../../_lib/format-file";
+import { isAttached, isKnownStatus, isKnownType, isUploadComplete } from "../../_lib/file-options";
+import { formatFileDate, shortStoredName } from "../../_lib/format-file";
 
 /**
  * Figma: „Nagłówki kolumn" + wiersze listy plików. Na wąskiej karcie tabela zamienia się
- * w listę kafelków (bez nagłówków kolumn). `locked` (konto demo) blokuje usuwanie.
+ * w listę kafelków (bez nagłówków kolumn). „Status" mówi, czy plik jest podpięty do treści;
+ * podpiętego nie da się usunąć (trzeba go odłączyć w jego sekcji). `locked` (konto demo)
+ * blokuje usuwanie w ogóle.
  */
-defineProps<{ files: FileItemData[]; loading: boolean; locked: boolean }>();
+const props = defineProps<{ files: FileItemData[]; loading: boolean; locked: boolean }>();
 
 const emit = defineEmits<{
   (e: "preview", file: FileItemData): void;
   (e: "delete", file: FileItemData): void;
 }>();
 
-const { t, locale } = useI18n();
+const { t, te, locale } = useI18n();
 const language = computed(() => locale.value as SupportedLocale);
 
 function storedLine(file: FileItemData): string {
@@ -95,8 +94,28 @@ function typeLabel(fileType: string): string {
   return isKnownType(fileType) ? t(`admin.files.types.${fileType}`) : fileType;
 }
 
-function statusLabel(status: string): string {
-  return isKnownStatus(status) ? t(`admin.files.statuses.${status}`) : status;
+/** Nazwa sekcji panelu, do której plik jest podpięty (nieznaną pokazujemy surowo). */
+function sectionLabel(file: FileItemData): string {
+  const section = file.attached_to ?? "";
+  const key = `admin.files.sections.${section}`;
+  return te(key) ? t(key) : section;
+}
+
+/** Podpięty / brak połączenia; plik z niedokończonym wgrywaniem pokazuje status wgrywania. */
+function statusLabel(file: FileItemData): string {
+  if (isAttached(file)) return t("admin.files.connections.attached");
+  if (isUploadComplete(file)) return t("admin.files.connections.unattached");
+  return isKnownStatus(file.status) ? t(`admin.files.statuses.${file.status}`) : file.status;
+}
+
+function statusHint(file: FileItemData): string | undefined {
+  return isAttached(file) ? t("admin.files.attachedTo", { section: sectionLabel(file) }) : undefined;
+}
+
+function deleteLabel(file: FileItemData): string {
+  if (props.locked) return t("admin.files.actions.deleteLocked");
+  if (isAttached(file)) return t("admin.files.actions.deleteAttached", { section: sectionLabel(file) });
+  return t("admin.files.actions.delete", { name: file.original_name });
 }
 </script>
 

@@ -128,7 +128,7 @@ export default {
     };
 
     const uploadCvFile = (file) => {
-      store.dispatch("cv/apiUploadCv", file);
+      store.dispatch("cv/apiUploadCv", { file, lang: "pl" });
     };
 
     return {

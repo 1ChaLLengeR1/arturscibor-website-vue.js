@@ -45,6 +45,6 @@ const tools = computed<ToolResponseData[]>(() => store.getters["tools/collection
 useSectionSpy(SITE_NAV_LINKS.flatMap((link) => (link.hash ? [link.hash] : [])));
 
 function downloadCv(): void {
-  store.dispatch("cv/apiDownloadCv");
+  store.dispatch("cv/apiDownloadCv", locale.value);
 }
 </script>

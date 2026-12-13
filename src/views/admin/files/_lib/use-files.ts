@@ -3,10 +3,11 @@ import { useI18n } from "vue-i18n";
 import { useStore } from "vuex";
 import type { FileItemData, FileType, FileDirectory } from "@/api/common/file/types";
 import { requestConfirm } from "@/utils/confirm";
+import { formatFileSize } from "@/utils/files";
 import type { SupportedLocale } from "@/utils/i18n";
 import { resolveFileUrl } from "@/utils/url";
 import { emptyFilters, PAGE_SIZE, type FileFilters } from "./file-options";
-import { formatFileDate, formatFileSize, previewKind } from "./format-file";
+import { formatFileDate, previewKind } from "./format-file";
 
 /**
  * Stan widoku plików: strona listy z filtrami, wysyłanie, usuwanie po potwierdzeniu
@@ -33,7 +34,7 @@ export function useFiles() {
       original_name: filters.name.trim() || undefined,
       directory: filters.directory || undefined,
       file_type: filters.type || undefined,
-      status: filters.status || undefined,
+      attached: filters.connection ? filters.connection === "attached" : undefined,
       limit: PAGE_SIZE,
       offset: nextOffset,
     });

@@ -1,5 +1,5 @@
 import { url_backend } from "@/app";
-import type { CvDownloadResult } from "./types";
+import type { CvDownloadResult, CvLanguage } from "./types";
 
 function errorResult(keyTypeError: string, message: string): CvDownloadResult {
   return {
@@ -21,12 +21,16 @@ function fileNameFromHeaders(headers: Headers): string | null {
   return match ? match[1] : null;
 }
 
-/** GET /cv zwraca surowy plik na sukces, a JSON ApiErrorResponse na błąd — nie da się tego przepuścić przez apiGet. */
-export async function getCv(): Promise<CvDownloadResult> {
+/**
+ * GET /cv zwraca surowy plik na sukces, a JSON ApiErrorResponse na błąd — nie da się tego
+ * przepuścić przez apiGet. Gdy w danym języku nie ma pliku, backend oddaje CV polskie.
+ */
+export async function getCv(lang?: CvLanguage): Promise<CvDownloadResult> {
   let response: Response | undefined;
   try {
-    const url = new URL("/api/v1/cv", url_backend).toString();
-    response = await fetch(url, { method: "GET" });
+    const url = new URL("/api/v1/cv", url_backend);
+    if (lang) url.searchParams.set("lang", lang);
+    response = await fetch(url.toString(), { method: "GET" });
 
     if (!response.ok) {
       return await response.json();

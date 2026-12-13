@@ -22,23 +22,20 @@ export async function uploadFileHandshake(
     mime_type: file.type || null,
   });
   if (initResult.status === "ERROR" || !initResult.data) {
-    notifyError(
-      commit,
-      initResult.status === "ERROR" ? initResult.data.message : "Nie udało się zainicjować uploadu."
-    );
+    notifyError(commit, initResult.status === "ERROR" ? initResult.data : "notify.errors.uploadInit");
     return null;
   }
 
   const fileId = initResult.data.file_id;
   const uploadResult = await uploadFileBytes(fileId, file);
   if (uploadResult.status === "ERROR") {
-    notifyError(commit, uploadResult.data.message);
+    notifyError(commit, uploadResult.data);
     return null;
   }
 
   const confirmResult = await confirmFile(fileId);
   if (confirmResult.status === "ERROR") {
-    notifyError(commit, confirmResult.data.message);
+    notifyError(commit, confirmResult.data);
     return null;
   }
 

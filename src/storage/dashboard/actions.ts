@@ -21,7 +21,7 @@ const actions: ActionTree<DashboardState, RootState> = {
     pending = getDashboard()
       .then((result) => {
         if (result.status === "ERROR") {
-          if (!silent) notifyError(commit, result.data.message);
+          if (!silent) notifyError(commit, result.data);
           return false;
         }
         commit("setDashboard", result.data);

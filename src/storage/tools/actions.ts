@@ -21,7 +21,7 @@ const actions: ActionTree<ToolsState, RootState> = {
   async apiGetToolsCollection({ commit }, lang?: string) {
     const result = await getToolsCollection(lang);
     if (result.status === "ERROR") {
-      notifyError(commit, result.data.message);
+      notifyError(commit, result.data);
       return;
     }
     commit("setLang", lang ?? null);
@@ -31,10 +31,10 @@ const actions: ActionTree<ToolsState, RootState> = {
   async apiCreateTool({ commit, dispatch, state }, payload: ToolCreatePayload) {
     const result = await createTool(payload);
     if (result.status === "ERROR") {
-      notifyError(commit, result.data.message);
+      notifyError(commit, result.data);
       return;
     }
-    notifySuccess(commit, "Dodano narzędzie.");
+    notifySuccess(commit, "notify.success.toolAdded");
     await dispatch("apiGetToolsCollection", state.lang ?? undefined);
   },
 
@@ -44,20 +44,20 @@ const actions: ActionTree<ToolsState, RootState> = {
   ) {
     const result = await updateTool(toolId, payload);
     if (result.status === "ERROR") {
-      notifyError(commit, result.data.message);
+      notifyError(commit, result.data);
       return;
     }
-    notifySuccess(commit, "Zapisano zmiany.");
+    notifySuccess(commit, "notify.success.saved");
     await dispatch("apiGetToolsCollection", state.lang ?? undefined);
   },
 
   async apiDeleteTool({ commit, dispatch, state }, toolId: string) {
     const result = await deleteTool(toolId);
     if (result.status === "ERROR") {
-      notifyError(commit, result.data.message);
+      notifyError(commit, result.data);
       return;
     }
-    notifySuccess(commit, "Usunięto narzędzie.");
+    notifySuccess(commit, "notify.success.toolDeleted");
     await dispatch("apiGetToolsCollection", state.lang ?? undefined);
   },
 
@@ -67,10 +67,10 @@ const actions: ActionTree<ToolsState, RootState> = {
   ) {
     const result = await attachToolImage(toolId, payload);
     if (result.status === "ERROR") {
-      notifyError(commit, result.data.message);
+      notifyError(commit, result.data);
       return;
     }
-    notifySuccess(commit, "Dodano zdjęcie.");
+    notifySuccess(commit, "notify.success.photoAdded");
     await dispatch("apiGetToolsCollection", state.lang ?? undefined);
   },
 
@@ -87,10 +87,10 @@ const actions: ActionTree<ToolsState, RootState> = {
 
     const result = await attachToolImage(toolId, { file_id: fileId });
     if (result.status === "ERROR") {
-      notifyError(commit, result.data.message);
+      notifyError(commit, result.data);
       return;
     }
-    notifySuccess(commit, "Dodano zdjęcie.");
+    notifySuccess(commit, "notify.success.photoAdded");
     await dispatch("apiGetToolsCollection", state.lang ?? undefined);
   },
 
@@ -100,10 +100,10 @@ const actions: ActionTree<ToolsState, RootState> = {
   ) {
     const result = await detachToolImage(toolId, fileId);
     if (result.status === "ERROR") {
-      notifyError(commit, result.data.message);
+      notifyError(commit, result.data);
       return;
     }
-    notifySuccess(commit, "Usunięto zdjęcie.");
+    notifySuccess(commit, "notify.success.photoDeleted");
     await dispatch("apiGetToolsCollection", state.lang ?? undefined);
   },
 };

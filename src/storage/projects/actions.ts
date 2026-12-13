@@ -22,7 +22,7 @@ const actions: ActionTree<ProjectsState, RootState> = {
   async apiGetProjectsCollection({ commit }, lang?: string) {
     const result = await getProjectsCollection(lang);
     if (result.status === "ERROR") {
-      notifyError(commit, result.data.message);
+      notifyError(commit, result.data);
       return;
     }
     commit("setLang", lang ?? null);
@@ -32,7 +32,7 @@ const actions: ActionTree<ProjectsState, RootState> = {
   async apiGetProject({ commit }, { projectId, lang }: { projectId: string; lang?: string }) {
     const result = await getProject(projectId, lang);
     if (result.status === "ERROR") {
-      notifyError(commit, result.data.message);
+      notifyError(commit, result.data);
       return;
     }
     commit("setProject", result.data);
@@ -41,10 +41,10 @@ const actions: ActionTree<ProjectsState, RootState> = {
   async apiCreateProject({ commit, dispatch, state }, payload: ProjectCreatePayload) {
     const result = await createProject(payload);
     if (result.status === "ERROR") {
-      notifyError(commit, result.data.message);
+      notifyError(commit, result.data);
       return;
     }
-    notifySuccess(commit, "Dodano projekt.");
+    notifySuccess(commit, "notify.success.projectAdded");
     await dispatch("apiGetProjectsCollection", state.lang ?? undefined);
   },
 
@@ -54,20 +54,20 @@ const actions: ActionTree<ProjectsState, RootState> = {
   ) {
     const result = await updateProject(projectId, payload);
     if (result.status === "ERROR") {
-      notifyError(commit, result.data.message);
+      notifyError(commit, result.data);
       return;
     }
-    notifySuccess(commit, "Zapisano zmiany.");
+    notifySuccess(commit, "notify.success.saved");
     await dispatch("apiGetProjectsCollection", state.lang ?? undefined);
   },
 
   async apiDeleteProject({ commit, dispatch, state }, projectId: string) {
     const result = await deleteProject(projectId);
     if (result.status === "ERROR") {
-      notifyError(commit, result.data.message);
+      notifyError(commit, result.data);
       return;
     }
-    notifySuccess(commit, "Usunięto projekt.");
+    notifySuccess(commit, "notify.success.projectDeleted");
     await dispatch("apiGetProjectsCollection", state.lang ?? undefined);
   },
 
@@ -77,10 +77,10 @@ const actions: ActionTree<ProjectsState, RootState> = {
   ) {
     const result = await attachProjectImage(projectId, payload);
     if (result.status === "ERROR") {
-      notifyError(commit, result.data.message);
+      notifyError(commit, result.data);
       return;
     }
-    notifySuccess(commit, "Dodano zdjęcie.");
+    notifySuccess(commit, "notify.success.photoAdded");
     await dispatch("apiGetProjectsCollection", state.lang ?? undefined);
   },
 
@@ -97,10 +97,10 @@ const actions: ActionTree<ProjectsState, RootState> = {
 
     const result = await attachProjectImage(projectId, { file_id: fileId });
     if (result.status === "ERROR") {
-      notifyError(commit, result.data.message);
+      notifyError(commit, result.data);
       return;
     }
-    notifySuccess(commit, "Dodano zdjęcie.");
+    notifySuccess(commit, "notify.success.photoAdded");
     await dispatch("apiGetProjectsCollection", state.lang ?? undefined);
   },
 
@@ -110,10 +110,10 @@ const actions: ActionTree<ProjectsState, RootState> = {
   ) {
     const result = await detachProjectImage(projectId, fileId);
     if (result.status === "ERROR") {
-      notifyError(commit, result.data.message);
+      notifyError(commit, result.data);
       return;
     }
-    notifySuccess(commit, "Usunięto zdjęcie.");
+    notifySuccess(commit, "notify.success.photoDeleted");
     await dispatch("apiGetProjectsCollection", state.lang ?? undefined);
   },
 
@@ -127,10 +127,10 @@ const actions: ActionTree<ProjectsState, RootState> = {
   ) {
     const result = await reorderProjectImages(projectId, { file_ids: fileIds });
     if (result.status === "ERROR") {
-      notifyError(commit, result.data.message);
+      notifyError(commit, result.data);
       return;
     }
-    notifySuccess(commit, "Zapisano kolejność zdjęć.");
+    notifySuccess(commit, "notify.success.photoOrderSaved");
     await dispatch("apiGetProjectsCollection", state.lang ?? undefined);
   },
 };

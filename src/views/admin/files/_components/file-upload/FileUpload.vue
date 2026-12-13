@@ -45,12 +45,12 @@ import AppCard from "@/components/ui/app-card/AppCard.vue";
 import FileDropzone from "@/components/ui/file-dropzone/FileDropzone.vue";
 import FormField from "@/components/ui/form-field/FormField.vue";
 import type { FieldOption } from "@/components/ui/form-field/types";
+import { MAX_FILE_SIZE_MB } from "@/utils/files";
 import {
   acceptFor,
   FILE_DIRECTORIES,
   FILE_TYPES,
   formatsLabel,
-  MAX_FILE_SIZE_MB,
 } from "../../_lib/file-options";
 
 /**

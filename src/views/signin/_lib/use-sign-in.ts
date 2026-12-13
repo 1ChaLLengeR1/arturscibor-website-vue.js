@@ -26,10 +26,11 @@ export function useSignIn() {
     pending.value = false;
 
     if (result.status === "ERROR" || !result.data) {
-      notifyError(
-        store.commit,
-        result.status === "ERROR" ? result.data.message : "Nie udało się zalogować."
-      );
+      // Backend zgłasza złe dane logowania jako „NotFound" — ogólne „nie znaleziono" by tu myliło.
+      const failed = result.status === "ERROR" ? result.data : null;
+      if (!failed) notifyError(store.commit, "notify.errors.loginFailed");
+      else if (failed.key_type_error === "NotFound") notifyError(store.commit, "notify.errors.loginInvalid");
+      else notifyError(store.commit, failed);
       return;
     }
 

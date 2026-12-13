@@ -1,11 +1,13 @@
 import type { ApiResult } from "../types";
 
-/** `docs/rest_api_docs.json` jest tu przestarzały — backend ma też "document" (PDF, CV). */
 export type FileType = "photo" | "video" | "document";
 
 export type FileDirectory = "aboutme" | "cv" | "projects" | "tools" | "work";
 
 export type FileStatus = "pending" | "completed" | "failed" | "confirmed";
+
+/** Sekcja treści, do której plik jest podpięty (`attached_to` z listy plików). */
+export type FileAttachment = "projects" | "tools" | "aboutme" | "work" | "cv";
 
 export interface FileItemData {
   id: string;
@@ -19,6 +21,8 @@ export interface FileItemData {
   status: string;
   created_at: string;
   updated_at: string;
+  /** Wypełnia lista plików; `null` = plik leży w magazynie bez połączenia. */
+  attached_to?: string | null;
 }
 
 export interface PaginationData {
@@ -38,6 +42,8 @@ export interface FileCollectionQuery {
   file_type?: FileType;
   status?: FileStatus;
   original_name?: string;
+  /** true = tylko podpięte do treści, false = tylko bez połączenia. */
+  attached?: boolean;
   limit?: number;
   offset?: number;
   [key: string]: string | number | boolean | undefined | null;
