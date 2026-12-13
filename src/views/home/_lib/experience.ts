@@ -47,8 +47,3 @@ export function spanDuration(span: CompanySpan, locale: SupportedLocale): string
 export function spanRange(span: CompanySpan, locale: SupportedLocale, presentLabel: string): string {
   return formatDateRange(span.dateFrom, span.dateTo, locale, presentLabel);
 }
-
-/** Forma liczby mnogiej dla klucza tłumaczenia (`one` / `few` / `many` / `other`). */
-export function pluralForm(count: number, locale: SupportedLocale): Intl.LDMLPluralRule {
-  return new Intl.PluralRules(locale).select(count);
-}

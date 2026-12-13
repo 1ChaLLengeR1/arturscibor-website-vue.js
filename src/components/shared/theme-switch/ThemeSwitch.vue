@@ -62,7 +62,7 @@ const { t } = useI18n();
   &--active:hover {
     color: var(--color-accent-text);
     background: var(--color-raised);
-    box-shadow: 0 1px 3px 0 #1f242e1f;
+    box-shadow: var(--shadow-control);
   }
 }
 

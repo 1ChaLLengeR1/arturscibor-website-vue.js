@@ -1,5 +1,5 @@
 <template>
-  <header class="heading">
+  <header class="heading" :class="{ 'heading--compact': compact }">
     <p class="heading__eyebrow">{{ eyebrow }}</p>
     <h2 class="heading__title">{{ title }}</h2>
     <p v-if="lead" class="heading__lead">{{ lead }}</p>
@@ -7,11 +7,13 @@
 </template>
 
 <script setup lang="ts">
-/** Nagłówek sekcji strony głównej: nadtytuł, tytuł i opcjonalne zdanie wprowadzające. */
+/** Nagłówek sekcji: nadtytuł, tytuł i opcjonalne zdanie wprowadzające. */
 defineProps<{
   eyebrow: string;
   title: string;
   lead?: string;
+  /** Mniejszy tytuł — sekcje pomocnicze (np. „Pozostałe projekty"). */
+  compact?: boolean;
 }>();
 </script>
 
@@ -20,6 +22,15 @@ defineProps<{
   display: flex;
   flex-direction: column;
   gap: 1rem;
+}
+
+.heading--compact {
+  gap: 0.75rem;
+
+  .heading__title {
+    font-size: clamp(1.75rem, 1.3rem + 1.2vw, 2.5rem);
+    letter-spacing: 0;
+  }
 }
 
 .heading__eyebrow {

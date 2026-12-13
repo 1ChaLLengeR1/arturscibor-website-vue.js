@@ -1,12 +1,19 @@
 <template>
   <component
-    :is="to ? 'router-link' : 'button'"
+    :is="to ? 'router-link' : href ? 'a' : 'button'"
     class="button"
-    :class="`button--${variant}`"
-    v-bind="to ? { to } : { type, disabled }"
+    :class="[`button--${variant}`, { 'button--block': block }]"
+    v-bind="
+      to
+        ? { to }
+        : href
+          ? { href, target: '_blank', rel: 'noopener noreferrer' }
+          : { type, disabled }
+    "
   >
+    <AppIcon v-if="icon && iconStart" :name="icon" />
     <slot />
-    <AppIcon v-if="icon" :name="icon" />
+    <AppIcon v-if="icon && !iconStart" :name="icon" />
   </component>
 </template>
 
@@ -15,17 +22,25 @@ import type { RouteLocationRaw } from "vue-router";
 import AppIcon from "../app-icon/AppIcon.vue";
 import type { IconName } from "../app-icon/icons";
 
-/** Figma: „Button / Primary" i „Button / Secondary". Z `to` renderuje się jako link. */
+/**
+ * Figma: „Button / Primary" i „Button / Secondary".
+ * Z `to` renderuje się jako link wewnętrzny, z `href` — jako link zewnętrzny w nowej karcie.
+ */
 withDefaults(
   defineProps<{
     variant?: "primary" | "secondary";
-    /** Ikona po prawej stronie etykiety. */
+    /** Ikona po prawej stronie etykiety (z `iconStart` — po lewej). */
     icon?: IconName;
+    iconStart?: boolean;
     to?: RouteLocationRaw;
+    /** Adres zewnętrzny (otwierany w nowej karcie). */
+    href?: string;
+    /** Rozciąga przycisk na całą szerokość rodzica. */
+    block?: boolean;
     type?: "button" | "submit";
     disabled?: boolean;
   }>(),
-  { variant: "primary", type: "button", disabled: false }
+  { variant: "primary", type: "button", disabled: false, block: false, iconStart: false }
 );
 </script>
 
@@ -54,6 +69,11 @@ withDefaults(
   &:disabled {
     cursor: not-allowed;
     opacity: 0.5;
+  }
+
+  &--block {
+    display: flex;
+    width: 100%;
   }
 
   &--primary {

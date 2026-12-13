@@ -19,7 +19,7 @@ export const HOME_ROUTE = "pass";
  */
 export const SITE_NAV_LINKS: SiteNavLink[] = [
   { labelKey: "nav.work", routeName: HOME_ROUTE, hash: "#experience" },
-  { labelKey: "nav.projects", routeName: "projects" },
+  { labelKey: "nav.projects", routeName: HOME_ROUTE, hash: "#projects" },
   { labelKey: "nav.tools", routeName: "tools" },
   { labelKey: "nav.about", routeName: "home" },
   { labelKey: "nav.contact", routeName: "contact" },

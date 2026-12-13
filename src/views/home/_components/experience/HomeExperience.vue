@@ -103,7 +103,8 @@ function duration(company: WorkResponseData): string {
 .experience__tab {
   display: flex;
   flex-shrink: 0;
-  align-items: center;
+  // Linia bazowa, nie środek: mniejszy tekst czasu nie „wisi" wtedy nad nazwą firmy.
+  align-items: baseline;
   gap: 0.625rem;
   padding: 0.75rem 1.5rem;
   color: var(--color-text);

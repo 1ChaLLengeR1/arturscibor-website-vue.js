@@ -3,11 +3,10 @@ import { createRouter, createWebHistory } from "vue-router";
 //DefaultPanel
 import Home from "../views/home/page.vue";
 import Tools from "../views/Tools.vue";
-import Projects from "../views/Projects.vue";
 import Contact from "../views/Contact.vue";
 import SignIn from "../views/signin/page.vue";
 import Page404 from "../views/Page404.vue";
-import SingleProject from "../views/SingleProject.vue"
+import Project from "../views/project/page.vue";
 
 //Vuex
 import store from "../storage";
@@ -46,7 +45,8 @@ const router = createRouter({
     {
       name: "projects",
       path: "/projects",
-      component: Projects,
+      // Lista projektów jest sekcją strony głównej; stary adres i linki po nazwie dalej działają.
+      redirect: { name: "pass", hash: "#projects" },
     },
     {
       name: "contact",
@@ -61,7 +61,7 @@ const router = createRouter({
     {
       name: "singleproject",
       path: '/projects/project/:id',
-      component: SingleProject
+      component: Project
     },
     {
       name: "adminhome",

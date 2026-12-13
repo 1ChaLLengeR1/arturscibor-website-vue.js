@@ -27,29 +27,31 @@
       :disabled="pending"
     />
 
-    <button type="submit" class="card__button card__button--primary" :disabled="!canSubmit">
+    <AppButton block type="submit" :disabled="!canSubmit">
       {{ t("signin.submit") }}
-    </button>
+    </AppButton>
 
     <div class="card__separator" role="separator">
       <span>{{ t("signin.or") }}</span>
     </div>
 
-    <button
-      type="button"
-      class="card__button card__button--ghost"
+    <AppButton
+      block
+      variant="secondary"
+      icon="eye"
+      icon-start
       :disabled="pending"
       @click="signInAsGuest"
     >
-      <span class="card__eye" aria-hidden="true"></span>
       {{ t("signin.guest") }}
-    </button>
+    </AppButton>
 
     <p class="card__note">{{ t("signin.demoNote") }}</p>
   </form>
 </template>
 
 <script setup lang="ts">
+import AppButton from "@/components/ui/app-button/AppButton.vue";
 import { useI18n } from "vue-i18n";
 import { useSignIn } from "../../_lib/use-sign-in";
 import SignInField from "./SignInField.vue";
@@ -89,51 +91,6 @@ const { login, password, pending, canSubmit, signIn, signInAsGuest } = useSignIn
   font-size: 1rem;
 }
 
-.card__button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.625rem;
-  width: 100%;
-  padding: 1.125rem 1rem;
-  font: inherit;
-  font-size: 1.0625rem;
-  font-weight: 500;
-  line-height: 1.2;
-  border-radius: 12px;
-  cursor: pointer;
-  transition: filter 0.15s, background-color 0.15s, border-color 0.15s, opacity 0.15s;
-
-  &:focus-visible {
-    outline: 2px solid var(--color-primary);
-    outline-offset: 2px;
-  }
-
-  &:disabled {
-    cursor: not-allowed;
-    opacity: 0.5;
-  }
-
-  &--primary {
-    color: var(--color-on-primary);
-    background: var(--color-primary);
-
-    &:hover:not(:disabled) {
-      filter: brightness(1.08);
-    }
-  }
-
-  &--ghost {
-    color: var(--color-text);
-    background: transparent;
-    border: 1px solid var(--color-text-faint);
-
-    &:hover:not(:disabled) {
-      border-color: var(--color-text-muted);
-      background: color-mix(in srgb, var(--color-text) 6%, transparent);
-    }
-  }
-}
 
 .card__separator {
   display: flex;
@@ -152,14 +109,6 @@ const { login, password, pending, canSubmit, signIn, signInAsGuest } = useSignIn
   }
 }
 
-// Ikona z Figmy jako maska — kształt z pliku, kolor tekstu przycisku.
-.card__eye {
-  flex-shrink: 0;
-  width: 20px;
-  height: 20px;
-  background: currentColor;
-  mask: url("@/assets/icons/eye.svg") 0.833px 3.333px / 18.333px 13.333px no-repeat;
-}
 
 .card__note {
   width: 100%;

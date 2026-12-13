@@ -23,6 +23,11 @@
         "many": "{count} stanowisk",
         "other": "{count} stanowiska"
       }
+    },
+    "projects": {
+      "eyebrow": "Projekty",
+      "title": "Wybrane projekty",
+      "lead": "Komercyjne projekty, nad którymi pracowałem."
     }
   },
   "footer": {
@@ -83,20 +88,21 @@
     }
   },
   "projects": {
-    "readMore": "Zobacz projekt",
-    "github": "Kod źródłowy",
-    "live": "Zobacz na żywo",
-    "completedAt": "Ukończono",
-    "startedAt": "Rozpoczęto",
-    "duration": "Czas trwania: {duration}",
-    "durationOngoing": "W trakcie: {duration}",
-    "supportBadge": "W ciągłym wsparciu",
-    "backLink": "Wróć do projektów",
     "level": {
       "beginner": "Początkujący",
       "intermediate": "Średniozaawansowany",
       "advanced": "Zaawansowany",
       "expert": "Ekspercki"
+    },
+    "type": {
+      "commercial": "Projekt komercyjny",
+      "personal": "Projekt własny",
+      "open_source": "Open source"
+    },
+    "card": {
+      "about": "O projekcie",
+      "open": "Zobacz projekt: {name}",
+      "moreTechnologies": "i {count} więcej"
     }
   },
   "contact": {
@@ -110,9 +116,6 @@
   },
   "work": {
     "present": "obecnie",
-    "showMore": "więcej",
-    "showLess": "mniej",
-    "skillsMore": "i ponad {count} umiejętności",
     "employmentType": {
       "full_time": "Pełny etat",
       "part_time": "Część etatu",
@@ -257,5 +260,47 @@
     "close": "Zamknij powiadomienie",
     "guestTitle": "Tryb podglądu",
     "guestText": "Panel administracyjny jest przeznaczony dla administratora. Konto demo pozwala wszystko obejrzeć, ale zmiany nie są zapisywane."
+  },
+  "project": {
+    "back": "Wróć do projektów",
+    "about": "O projekcie",
+    "role": "Moja rola",
+    "technologies": "Technologie",
+    "support": "W ciągłym wsparciu",
+    "live": "Zobacz na żywo",
+    "source": "Kod źródłowy",
+    "notFound": "Nie znaleziono takiego projektu.",
+    "gallery": "Zdjęcia projektu {name}",
+    "imageAlt": "{name} — zdjęcie {number}",
+    "facts": {
+      "start": "Start",
+      "end": "Koniec",
+      "duration": "Czas trwania",
+      "durationShort": "Czas"
+    },
+    "duration": {
+      "years": {
+        "one": "{count} rok",
+        "few": "{count} lata",
+        "many": "{count} lat",
+        "other": "{count} roku"
+      },
+      "months": {
+        "one": "{count} miesiąc",
+        "few": "{count} miesiące",
+        "many": "{count} miesięcy",
+        "other": "{count} miesiąca"
+      }
+    },
+    "more": {
+      "eyebrow": "Zobacz też",
+      "title": "Pozostałe projekty"
+    }
+  },
+  "gallery": {
+    "previous": "Poprzednie zdjęcie",
+    "next": "Następne zdjęcie",
+    "hint": "Kliknij strzałkę lub zdjęcie, aby obrócić",
+    "goTo": "Pokaż zdjęcie {number}"
   }
 }

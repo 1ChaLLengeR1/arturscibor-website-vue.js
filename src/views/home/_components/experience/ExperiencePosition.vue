@@ -15,27 +15,22 @@
       <div class="position__body">
         <MarkdownContent v-if="bodyHtml" :id="bodyId" :html="bodyHtml" />
 
-        <button
+        <TextButton
           v-if="collapsed.truncated"
-          type="button"
           class="position__toggle"
           :aria-expanded="expanded"
           :aria-controls="bodyId"
           @click="emit('toggle')"
         >
           {{ t(expanded ? "home.experience.showLess" : "home.experience.showMore") }}
-        </button>
+        </TextButton>
 
         <ul v-if="visibleSkills.length" class="position__skills">
-          <li v-for="skill in visibleSkills" :key="skill" class="position__chip">{{ skill }}</li>
+          <AppChip v-for="skill in visibleSkills" :key="skill" as="li">{{ skill }}</AppChip>
           <li v-if="hiddenSkills > 0">
-            <button
-              type="button"
-              class="position__chip position__chip--more"
-              @click="emit('toggle')"
-            >
+            <AppChip as="button" variant="outline" @click="emit('toggle')">
               {{ t("home.experience.skillsMore", { count: hiddenSkills }) }}
-            </button>
+            </AppChip>
           </li>
         </ul>
       </div>
@@ -47,7 +42,9 @@
 import { computed } from "vue";
 import { useI18n } from "vue-i18n";
 import type { WorkItemResponseData } from "@/api/work/types";
+import AppChip from "@/components/ui/app-chip/AppChip.vue";
 import MarkdownContent from "@/components/ui/markdown-content/MarkdownContent.vue";
+import TextButton from "@/components/ui/text-button/TextButton.vue";
 import { renderMarkdown } from "@/utils/markdown";
 import {
   formatDateRange,
@@ -213,24 +210,9 @@ $stack: 899px;
   }
 }
 
+
 .position__toggle {
-  color: var(--color-accent-text);
-  background: transparent;
-  font: inherit;
   font-size: 0.9375rem;
-  font-weight: 500;
-  border-radius: 4px;
-  cursor: pointer;
-
-  &:hover {
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--color-primary);
-    outline-offset: 3px;
-  }
 }
 
 .position__skills {
@@ -240,33 +222,4 @@ $stack: 899px;
   list-style: none;
 }
 
-.position__chip {
-  display: block;
-  padding: 0.375rem 0.75rem;
-  color: var(--color-text);
-  background: var(--color-surface);
-  font: inherit;
-  font-size: 0.8125rem;
-  font-weight: 500;
-  line-height: 1.2;
-  white-space: nowrap;
-  border: 1px solid transparent;
-  border-radius: 999px;
-
-  &--more {
-    background: transparent;
-    border-color: var(--color-text-faint);
-    cursor: pointer;
-    transition: border-color 0.15s;
-
-    &:hover {
-      border-color: var(--color-text-muted);
-    }
-
-    &:focus-visible {
-      outline: 2px solid var(--color-primary);
-      outline-offset: 2px;
-    }
-  }
-}
 </style>

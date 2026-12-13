@@ -7,11 +7,16 @@ import { LOCALE_STORAGE_KEY, SUPPORTED_LOCALES, type SupportedLocale } from "@/u
  * Akcje Vuex zależne od języka (przyjmują `lang`) — treści z backendu są tłumaczone
  * po stronie API, więc po zmianie języka trzeba je pobrać ponownie dla bieżącej trasy.
  */
+const HOME_ACTIONS = [
+  "aboutme/apiGetAboutMe",
+  "work/apiGetWorkCollection",
+  "projects/apiGetProjectsCollection",
+];
+
 const LANG_REFRESH_ACTIONS: Record<string, string[]> = {
-  pass: ["aboutme/apiGetAboutMe", "work/apiGetWorkCollection"],
-  home: ["aboutme/apiGetAboutMe", "work/apiGetWorkCollection"],
+  pass: HOME_ACTIONS,
+  home: HOME_ACTIONS,
   tools: ["tools/apiGetToolsCollection"],
-  projects: ["projects/apiGetProjectsCollection"],
 };
 
 export function useLocaleSwitch() {

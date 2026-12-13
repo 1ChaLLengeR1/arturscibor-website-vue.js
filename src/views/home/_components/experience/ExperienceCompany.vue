@@ -32,11 +32,11 @@
 import { computed, ref } from "vue";
 import { useI18n } from "vue-i18n";
 import type { WorkResponseData } from "@/api/work/types";
+import { pluralForm } from "@/utils/plural";
 import { resolveFileUrl } from "@/utils/url";
 import type { SupportedLocale } from "@/utils/workDuration";
 import {
   companySpan,
-  pluralForm,
   sortPositions,
   spanDuration,
   spanRange,

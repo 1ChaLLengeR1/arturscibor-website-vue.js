@@ -74,6 +74,8 @@ src/
 - Wąskie propsy — tylko to, czego komponent potrzebuje do renderu. Komponent z `_components/` nie sięga sam po dane innej podstrony.
 - Semantyczny HTML i dostępność: `<button>` dla akcji, `<a>`/`<router-link>` dla nawigacji, `label` powiązany z polem, widoczny `:focus-visible`, `aria-*` tam, gdzie sam markup nie wystarcza.
 - Responsywność w komponencie (media queries / `clamp()`), bez nasłuchiwania `resize` w JS do przełączania układu.
+- **Najpierw `components/ui/`.** Przycisk, chip, ikona, link-akcja, galeria zdjęć, treść z markdownu mają już wspólne komponenty (`app-button`, `icon-button`, `text-button`, `app-chip`, `app-icon`, `photo-gallery`, `markdown-content`). Nie stylować własnego `<button>` ani pigułki w komponencie podstrony — brakujący wariant dopisać do komponentu wspólnego. Własny markup zostaje tylko dla kontrolek jednorazowych (zakładki, przełącznik motywu).
+- Dopóki Vuetify jest w projekcie, jego globalne klasy (`text-button`, `text-h1`, `d-flex`…) kolidują z naszymi — nazwy klas sprawdzać pod tym kątem.
 
 ## Style i motywy
 

@@ -23,6 +23,11 @@
         "many": "{count} positions",
         "other": "{count} positions"
       }
+    },
+    "projects": {
+      "eyebrow": "Projects",
+      "title": "Selected projects",
+      "lead": "Commercial projects I have worked on."
     }
   },
   "footer": {
@@ -83,20 +88,21 @@
     }
   },
   "projects": {
-    "readMore": "View project",
-    "github": "Source code",
-    "live": "Live demo",
-    "completedAt": "Completed",
-    "startedAt": "Started",
-    "duration": "Duration: {duration}",
-    "durationOngoing": "Ongoing: {duration}",
-    "supportBadge": "Actively supported",
-    "backLink": "Back to projects",
     "level": {
       "beginner": "Beginner",
       "intermediate": "Intermediate",
       "advanced": "Advanced",
       "expert": "Expert"
+    },
+    "type": {
+      "commercial": "Commercial project",
+      "personal": "Personal project",
+      "open_source": "Open source"
+    },
+    "card": {
+      "about": "About the project",
+      "open": "View project: {name}",
+      "moreTechnologies": "and {count} more"
     }
   },
   "contact": {
@@ -110,9 +116,6 @@
   },
   "work": {
     "present": "present",
-    "showMore": "more",
-    "showLess": "less",
-    "skillsMore": "and {count} more skills",
     "employmentType": {
       "full_time": "Full-time",
       "part_time": "Part-time",
@@ -257,5 +260,47 @@
     "close": "Close notification",
     "guestTitle": "Preview mode",
     "guestText": "The admin panel is intended for the administrator. The demo account lets you look around, but changes are not saved."
+  },
+  "project": {
+    "back": "Back to projects",
+    "about": "About the project",
+    "role": "My role",
+    "technologies": "Technologies",
+    "support": "Actively supported",
+    "live": "Live demo",
+    "source": "Source code",
+    "notFound": "No such project was found.",
+    "gallery": "Photos of the {name} project",
+    "imageAlt": "{name} — photo {number}",
+    "facts": {
+      "start": "Start",
+      "end": "End",
+      "duration": "Duration",
+      "durationShort": "Time"
+    },
+    "duration": {
+      "years": {
+        "one": "{count} year",
+        "few": "{count} years",
+        "many": "{count} years",
+        "other": "{count} years"
+      },
+      "months": {
+        "one": "{count} month",
+        "few": "{count} months",
+        "many": "{count} months",
+        "other": "{count} months"
+      }
+    },
+    "more": {
+      "eyebrow": "See also",
+      "title": "Other projects"
+    }
+  },
+  "gallery": {
+    "previous": "Previous photo",
+    "next": "Next photo",
+    "hint": "Click an arrow or a photo to rotate",
+    "goTo": "Show photo {number}"
   }
 }

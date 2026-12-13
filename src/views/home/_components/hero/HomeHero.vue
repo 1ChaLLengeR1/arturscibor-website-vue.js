@@ -24,7 +24,7 @@
         <AppButton icon="download" @click="emit('download-cv')">
           {{ t("home.downloadCv") }}
         </AppButton>
-        <AppButton variant="secondary" icon="arrow-right" :to="{ name: 'projects' }">
+        <AppButton variant="secondary" icon="arrow-right" :to="{ name: 'pass', hash: '#projects' }">
           {{ t("home.hero.seeProjects") }}
         </AppButton>
       </div>

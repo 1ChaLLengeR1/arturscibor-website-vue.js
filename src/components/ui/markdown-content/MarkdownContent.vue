@@ -1,5 +1,5 @@
 <template>
-  <div class="markdown" v-html="html"></div>
+  <div class="markdown" :class="`markdown--${size}`" v-html="html"></div>
 </template>
 
 <script setup lang="ts">
@@ -8,7 +8,14 @@
  * z `renderMarkdown` (utils/markdown.ts) — sam niczego nie parsuje.
  * Nagłówki (`#`…`######`) renderują się jako etykiety grup (np. BACKEND).
  */
-defineProps<{ html: string }>();
+withDefaults(
+  defineProps<{
+    html: string;
+    /** md — opis w karcie (stanowisko); lg — treść artykułu (podstrona projektu). */
+    size?: "md" | "lg";
+  }>(),
+  { size: "md" }
+);
 </script>
 
 <style lang="scss" scoped>
@@ -75,6 +82,22 @@ defineProps<{ html: string }>();
     background: var(--color-surface);
     border-radius: 4px;
     font-size: 0.9em;
+  }
+
+  // Artykuł: większy akapit, wyciszone listy, luźniejsze odstępy.
+  &--lg {
+    gap: 1.25rem;
+    font-size: clamp(1rem, 0.9rem + 0.3vw, 1.125rem);
+    line-height: 1.65;
+
+    :deep(p) {
+      font-size: clamp(1.0625rem, 0.95rem + 0.4vw, 1.25rem);
+    }
+
+    :deep(ul),
+    :deep(ol) {
+      color: var(--color-text-muted);
+    }
   }
 }
 </style>
