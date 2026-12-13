@@ -9,7 +9,7 @@ import {
 import { getToolsCollection } from "../../api/tools/get";
 import type {
   ToolCreatePayload,
-  ToolImageAttachPayload,
+  ToolResponseData,
   ToolUpdatePayload,
 } from "../../api/tools/types";
 import { uploadFileHandshake } from "../common/fileUpload";
@@ -28,83 +28,112 @@ const actions: ActionTree<ToolsState, RootState> = {
     commit("setCollection", result.data ?? []);
   },
 
-  async apiCreateTool({ commit, dispatch, state }, payload: ToolCreatePayload) {
+  /**
+   * Jedno narzędzie w podanych językach (lista zwraca treści tylko w jednym języku naraz).
+   * Nie zmienia store'u. `null`, gdy któregoś języka nie udało się pobrać.
+   */
+  async apiGetToolTranslations(
+    { commit },
+    { toolId, langs }: { toolId: string; langs: string[] }
+  ): Promise<Record<string, ToolResponseData | null> | null> {
+    const results = await Promise.all(langs.map((lang) => getToolsCollection(lang)));
+    const translations: Record<string, ToolResponseData | null> = {};
+    for (const [index, result] of results.entries()) {
+      if (result.status === "ERROR") {
+        notifyError(commit, result.data);
+        return null;
+      }
+      translations[langs[index]] = result.data?.find((tool) => tool.id === toolId) ?? null;
+    }
+    return translations;
+  },
+
+  /** Zwraca utworzone narzędzie (potrzebne do dopięcia logo) albo `null`. */
+  async apiCreateTool(
+    { commit, dispatch, state },
+    payload: ToolCreatePayload
+  ): Promise<ToolResponseData | null> {
     const result = await createTool(payload);
-    if (result.status === "ERROR") {
-      notifyError(commit, result.data);
-      return;
+    if (result.status === "ERROR" || !result.data) {
+      if (result.status === "ERROR") notifyError(commit, result.data);
+      return null;
     }
     notifySuccess(commit, "notify.success.toolAdded");
     await dispatch("apiGetToolsCollection", state.lang ?? undefined);
+    return result.data;
   },
 
+  /**
+   * Zapisuje narzędzie — po jednym zapytaniu na język treści (backend aktualizuje tłumaczenie
+   * wskazane przez `language_code`). Zwraca true, gdy zapisały się wszystkie.
+   */
   async apiUpdateTool(
     { commit, dispatch, state },
-    { toolId, payload }: { toolId: string; payload: ToolUpdatePayload }
-  ) {
-    const result = await updateTool(toolId, payload);
-    if (result.status === "ERROR") {
-      notifyError(commit, result.data);
-      return;
+    { toolId, payloads }: { toolId: string; payloads: ToolUpdatePayload[] }
+  ): Promise<boolean> {
+    for (const payload of payloads) {
+      const result = await updateTool(toolId, payload);
+      if (result.status === "ERROR") {
+        notifyError(commit, result.data);
+        return false;
+      }
     }
     notifySuccess(commit, "notify.success.saved");
     await dispatch("apiGetToolsCollection", state.lang ?? undefined);
+    return true;
   },
 
-  async apiDeleteTool({ commit, dispatch, state }, toolId: string) {
+  async apiDeleteTool({ commit, dispatch, state }, toolId: string): Promise<boolean> {
     const result = await deleteTool(toolId);
     if (result.status === "ERROR") {
       notifyError(commit, result.data);
-      return;
+      return false;
     }
     notifySuccess(commit, "notify.success.toolDeleted");
     await dispatch("apiGetToolsCollection", state.lang ?? undefined);
+    return true;
   },
 
-  async apiAttachToolImage(
+  /**
+   * Ustawia logo narzędzia: handshake uploadu (init -> upload -> confirm), dopięcie nowego
+   * obrazka i dopiero potem odpięcie dotychczasowych — przy błędzie stare logo zostaje.
+   */
+  async apiSetToolLogo(
     { commit, dispatch, state },
-    { toolId, payload }: { toolId: string; payload: ToolImageAttachPayload }
-  ) {
-    const result = await attachToolImage(toolId, payload);
-    if (result.status === "ERROR") {
-      notifyError(commit, result.data);
-      return;
-    }
-    notifySuccess(commit, "notify.success.photoAdded");
-    await dispatch("apiGetToolsCollection", state.lang ?? undefined);
-  },
-
-  /** Handshake uploadu (init -> upload -> confirm) + dopięcie obrazka do narzędzia. */
-  async apiUploadToolImage(
-    { commit, dispatch, state },
-    { toolId, file }: { toolId: string; file: File }
-  ) {
+    { toolId, file, replacedFileIds }: { toolId: string; file: File; replacedFileIds: string[] }
+  ): Promise<boolean> {
     const fileId = await uploadFileHandshake(commit, file, {
       directory: "tools",
       file_type: "photo",
     });
-    if (!fileId) return;
+    if (!fileId) return false;
 
-    const result = await attachToolImage(toolId, { file_id: fileId });
-    if (result.status === "ERROR") {
-      notifyError(commit, result.data);
-      return;
+    const attached = await attachToolImage(toolId, { file_id: fileId });
+    if (attached.status === "ERROR") {
+      notifyError(commit, attached.data);
+      return false;
     }
-    notifySuccess(commit, "notify.success.photoAdded");
+    for (const replacedId of replacedFileIds) {
+      const detached = await detachToolImage(toolId, replacedId);
+      if (detached.status === "ERROR") notifyError(commit, detached.data);
+    }
+    notifySuccess(commit, "notify.success.logoUpdated");
     await dispatch("apiGetToolsCollection", state.lang ?? undefined);
+    return true;
   },
 
   async apiDetachToolImage(
     { commit, dispatch, state },
     { toolId, fileId }: { toolId: string; fileId: string }
-  ) {
+  ): Promise<boolean> {
     const result = await detachToolImage(toolId, fileId);
     if (result.status === "ERROR") {
       notifyError(commit, result.data);
-      return;
+      return false;
     }
-    notifySuccess(commit, "notify.success.photoDeleted");
+    notifySuccess(commit, "notify.success.logoDeleted");
     await dispatch("apiGetToolsCollection", state.lang ?? undefined);
+    return true;
   },
 };
 

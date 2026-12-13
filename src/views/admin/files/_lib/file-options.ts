@@ -11,27 +11,6 @@ export const FILE_CONNECTIONS: FileConnection[] = ["attached", "unattached"];
 /** Liczba wierszy na stronie listy (makieta: „1–8 z 37"). */
 export const PAGE_SIZE = 8;
 
-// Odwzorowuje backend (`database/psql/models/file.py`: ALLOWED_EXTENSIONS) — to on ostatecznie
-// przyjmuje albo odrzuca plik. Limit rozmiaru: `MAX_FILE_SIZE_MB` w `utils/files.ts`.
-export const FILE_EXTENSIONS: Record<FileType, string[]> = {
-  photo: ["jpg", "jpeg", "png", "webp"],
-  video: ["mp4", "mov", "avi", "mkv", "webm", "m4v"],
-  document: ["pdf"],
-};
-
-/** Wartość atrybutu `accept` pola pliku dla danego typu. */
-export function acceptFor(type: FileType): string {
-  return FILE_EXTENSIONS[type].map((extension) => `.${extension}`).join(",");
-}
-
-/** Lista formatów do podpowiedzi, np. „JPG, PNG, WEBP" (bez dublującego się JPEG). */
-export function formatsLabel(type: FileType): string {
-  return FILE_EXTENSIONS[type]
-    .filter((extension) => extension !== "jpeg")
-    .map((extension) => extension.toUpperCase())
-    .join(", ");
-}
-
 /** Filtry listy; pusty tekst = „wszystkie". */
 export interface FileFilters {
   name: string;

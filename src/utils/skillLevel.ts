@@ -13,6 +13,12 @@ export const SKILL_LEVEL_BANDS: SkillLevelBand[] = [
   { min: 90, max: 100, labelKey: "tools.skillLevel.expert" },
 ];
 
+/** Poziom 1–5 (liczba wypełnionych kropek) z postępu 0–100; `null` bez postępu. */
+export function skillLevel(progress: number | null | undefined): number | null {
+  const band = getSkillLevelBand(progress);
+  return band ? SKILL_LEVEL_BANDS.indexOf(band) + 1 : null;
+}
+
 export function getSkillLevelBand(progress: number | null | undefined): SkillLevelBand | null {
   if (progress === null || progress === undefined || Number.isNaN(progress)) return null;
   return (

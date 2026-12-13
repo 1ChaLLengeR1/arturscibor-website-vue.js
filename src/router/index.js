@@ -14,8 +14,8 @@ import AdminDashboard from "../views/admin/dashboard/page.vue";
 import AdminCv from "../views/admin/cv/page.vue";
 import AdminFiles from "../views/admin/files/page.vue";
 import AdminHome from "../views/admin/AdminHome.vue";
-import AdminTools from "../views/admin/AdminTools.vue";
-import AdminProjects from "../views/admin/AdminProjects.vue";
+import AdminTools from "../views/admin/tools/page.vue";
+import AdminProjects from "../views/admin/projects/page.vue";
 import AdminMessages from "../views/admin/messages/page.vue";
 import AdminWork from "../views/admin/AdminWork.vue";
 

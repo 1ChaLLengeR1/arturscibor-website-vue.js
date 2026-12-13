@@ -45,13 +45,8 @@ import AppCard from "@/components/ui/app-card/AppCard.vue";
 import FileDropzone from "@/components/ui/file-dropzone/FileDropzone.vue";
 import FormField from "@/components/ui/form-field/FormField.vue";
 import type { FieldOption } from "@/components/ui/form-field/types";
-import { MAX_FILE_SIZE_MB } from "@/utils/files";
-import {
-  acceptFor,
-  FILE_DIRECTORIES,
-  FILE_TYPES,
-  formatsLabel,
-} from "../../_lib/file-options";
+import { acceptFor, formatsLabel, MAX_FILE_SIZE_MB } from "@/utils/files";
+import { FILE_DIRECTORIES, FILE_TYPES } from "../../_lib/file-options";
 
 /**
  * Figma: „Formularz — dodawanie plików". Katalog i typ dotyczą wszystkich plików z jednego

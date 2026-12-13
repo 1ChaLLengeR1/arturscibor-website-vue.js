@@ -1,6 +1,6 @@
 <template>
   <div class="field" :class="{ 'field--dense': dense }">
-    <label class="field__label" :for="id">{{ label }}</label>
+    <label class="field__label" :class="{ 'field__label--hidden': hideLabel }" :for="id">{{ label }}</label>
     <div
       class="field__control"
       :class="{ 'field__control--multiline': multiline, 'field__control--select': options }"
@@ -27,7 +27,7 @@
         v-else
         :id="id"
         class="field__input"
-        v-bind="multiline ? { rows } : { type }"
+        v-bind="multiline ? { rows } : { type, min, max }"
         :name="name"
         :value="modelValue"
         :placeholder="placeholder"
@@ -60,7 +60,12 @@ withDefaults(
     /** Ikona przed tekstem (tylko pole jednowierszowe). */
     icon?: IconName;
     name?: string;
-    type?: "text" | "password" | "email" | "tel" | "search";
+    type?: "text" | "password" | "email" | "tel" | "search" | "number" | "url" | "date";
+    /** Zakres pola liczbowego. */
+    min?: number;
+    max?: number;
+    /** Etykieta tylko dla czytników ekranu (np. wyszukiwarka w nagłówku karty). */
+    hideLabel?: boolean;
     multiline?: boolean;
     rows?: number;
     /** Podanie opcji zamienia pole w listę wyboru. */
@@ -80,6 +85,7 @@ withDefaults(
     multiline: false,
     rows: 6,
     dense: false,
+    hideLabel: false,
     raw: false,
     required: false,
     disabled: false,
@@ -109,6 +115,15 @@ const emit = defineEmits<{ (e: "update:modelValue", value: string): void }>();
 .field__label {
   font-size: 0.875rem;
   font-weight: 500;
+
+  &--hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 }
 
 .field__control {
@@ -167,6 +182,36 @@ const emit = defineEmits<{ (e: "update:modelValue", value: string): void }>();
   &:disabled {
     cursor: not-allowed;
     opacity: 0.6;
+  }
+
+  // Pole daty: ikona kalendarza z Figmy zamiast systemowej (Chrome, Safari); okno wyboru
+  // i przycisk w Firefoksie dostają motyw strony przez `color-scheme`.
+  &[type="date"] {
+    color-scheme: light;
+
+    [data-theme="dark"] & {
+      color-scheme: dark;
+    }
+
+    &::-webkit-calendar-picker-indicator {
+      width: 18px;
+      height: 18px;
+      margin-left: 0.625rem;
+      padding: 0;
+      background: var(--color-text-muted);
+      cursor: pointer;
+      mask: url("../../../assets/icons/calendar.svg") center / 15px 16.5px no-repeat;
+    }
+  }
+
+  // Strzałki pola liczbowego nie pasują do pola — liczbę wpisuje się z klawiatury.
+  &[type="number"] {
+    appearance: textfield;
+
+    &::-webkit-inner-spin-button,
+    &::-webkit-outer-spin-button {
+      appearance: none;
+    }
   }
 }
 

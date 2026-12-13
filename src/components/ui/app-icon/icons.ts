@@ -34,6 +34,9 @@ import phone from "@/assets/icons/phone.svg";
 import search from "@/assets/icons/search.svg";
 import send from "@/assets/icons/send.svg";
 import trash from "@/assets/icons/trash.svg";
+import plus from "@/assets/icons/plus.svg";
+import pencil from "@/assets/icons/pencil.svg";
+import calendar from "@/assets/icons/calendar.svg";
 import server from "@/assets/icons/server.svg";
 import upload from "@/assets/icons/upload.svg";
 import user from "@/assets/icons/user.svg";
@@ -92,6 +95,9 @@ export const ICONS = {
   upload: { url: upload, box: 22, x: 1.833, y: 1.833, width: 18.333, height: 18.333 },
   search: { url: search, box: 16, x: 1.333, y: 1.333, width: 13.333, height: 13.333 },
   trash: { url: trash, box: 16, x: 1.333, y: 0.667, width: 13.333, height: 14.667 },
+  plus: { url: plus, box: 18, x: 3, y: 3, width: 12, height: 12 },
+  calendar: { url: calendar, box: 18, x: 1.5, y: 0.75, width: 15, height: 16.5 },
+  pencil: { url: pencil, box: 16, x: 0.667, y: 0.667, width: 14.664, height: 14.664 },
   "open-new": { url: openNew, box: 18, x: 1.5, y: 1.5, width: 15, height: 15 },
   close: { url: close, box: 18, x: 3.75, y: 3.75, width: 10.5, height: 10.5 },
 } satisfies Record<string, IconDefinition>;
