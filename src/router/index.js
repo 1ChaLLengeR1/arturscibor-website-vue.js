@@ -17,7 +17,7 @@ import AdminHome from "../views/admin/AdminHome.vue";
 import AdminTools from "../views/admin/tools/page.vue";
 import AdminProjects from "../views/admin/projects/page.vue";
 import AdminMessages from "../views/admin/messages/page.vue";
-import AdminWork from "../views/admin/AdminWork.vue";
+import AdminWork from "../views/admin/experience/page.vue";
 
 const router = createRouter({
   history: createWebHistory(),

@@ -19,6 +19,7 @@ const LANG_REFRESH_ACTIONS: Record<string, string[]> = {
   home: HOME_ACTIONS,
   admintools: ["tools/apiGetToolsCollection"],
   adminprojects: ["projects/apiGetProjectsCollection"],
+  adminwork: ["work/apiGetWorkCollection"],
 };
 
 export function useLocaleSwitch() {

@@ -184,6 +184,15 @@
       "languages": {
         "pl": "Polski",
         "en": "English"
+      },
+      "logoField": {
+        "dropTitle": "Drag a file here or click to choose",
+        "hint": "{formats}, up to {size} MB. One file only.",
+        "locked": "Demo account — uploading is disabled.",
+        "current": "current image",
+        "pending": "{size} · will be uploaded on save",
+        "remove": "Remove logo",
+        "clear": "Undo file selection"
       }
     },
     "aboutme": {
@@ -204,42 +213,63 @@
       "updateCv": "Update CV!",
       "confirmDeletePhoto": "Are you sure you want to delete this photo?"
     },
-    "work": {
-      "addCompanyTitle": "Add company",
-      "companyName": "Company name",
-      "displayOrder": "Display order",
-      "optional": "Optional",
+    "experience": {
+      "subtitle": "Companies and positions in the “Experience” section",
       "addCompany": "Add company",
-      "positionsCount": "Positions: {count}",
-      "edit": "Edit",
-      "delete": "Delete",
-      "companyTitle": "Company",
-      "saveChanges": "Save changes",
-      "logoTitle": "Logo",
-      "removeLogo": "Remove logo",
-      "uploadLogo": "Upload logo!",
-      "updateLogo": "Update logo",
-      "positionsTitle": "Positions ({lang})",
-      "position": "Position ({lang})",
-      "employmentType": "Employment type",
-      "location": "Location ({lang})",
-      "dateFrom": "From",
-      "dateTo": "To",
-      "description": "Description ({lang})",
-      "skills": "Skills (comma separated)",
-      "saveItem": "Save position",
-      "deleteItem": "Delete position",
-      "addItemTitle": "Add position",
-      "addItem": "Add position",
-      "positionPl": "Position (PL)",
-      "positionEn": "Position (EN)",
-      "locationPl": "Location (PL)",
-      "locationEn": "Location (EN)",
-      "descriptionPl": "Description (PL)",
-      "descriptionEn": "Description (EN)",
-      "confirmDeleteCompany": "Are you sure you want to delete the company \"{name}\" along with all its positions?",
-      "confirmRemoveLogo": "Are you sure you want to remove this company's logo?",
-      "confirmDeleteItem": "Are you sure you want to delete the position \"{name}\"?"
+      "saving": "Saving…",
+      "company": {
+        "createTitle": "New company",
+        "editTitle": "Edit company",
+        "name": "Company name",
+        "order": "Order",
+        "logo": "Company logo",
+        "save": "Save company"
+      },
+      "companies": {
+        "title": "Company list",
+        "empty": "There are no companies yet."
+      },
+      "position": {
+        "createTitle": "New position",
+        "editTitle": "Edit position",
+        "title": "Title",
+        "type": "Employment type",
+        "noType": "Not selected",
+        "location": "Location",
+        "dateFrom": "Date from",
+        "dateTo": "Date to",
+        "skills": "Skills",
+        "addSkill": "Add…",
+        "removeSkill": "Remove skill: {name}",
+        "body": "Description (markdown)",
+        "save": "Save position"
+      },
+      "positions": {
+        "title": "Positions",
+        "add": "Add position",
+        "empty": "This company has no positions yet."
+      },
+      "columns": {
+        "company": "Company",
+        "positions": "Positions",
+        "order": "Order",
+        "position": "Position",
+        "type": "Type",
+        "location": "Location",
+        "period": "Period",
+        "skills": "Skills",
+        "actions": "Actions"
+      },
+      "actions": {
+        "editCompany": "Edit company “{name}” and its positions",
+        "deleteCompany": "Delete company “{name}”",
+        "editPosition": "Edit position “{name}”",
+        "deletePosition": "Delete position “{name}”",
+        "deleteLocked": "Deleting is unavailable on the demo account"
+      },
+      "confirmDeleteCompany": "Are you sure you want to delete the company “{name}” along with all its positions?",
+      "confirmDeletePosition": "Are you sure you want to delete the position “{name}”?",
+      "confirmRemoveLogo": "Are you sure you want to remove this company's logo?"
     },
     "tools": {
       "subtitle": "Technologies shown in the “Tools” section of the site",
@@ -255,13 +285,6 @@
         "link": "Link",
         "level": "Skill level (0–100)",
         "logo": "Tool logo",
-        "dropTitle": "Drag a file here or click to choose",
-        "hint": "{formats}, up to {size} MB. One file only.",
-        "locked": "Demo account — uploading is disabled.",
-        "logoCurrent": "current image",
-        "logoPending": "{size} · will be uploaded on save",
-        "removeLogo": "Remove logo",
-        "clearLogo": "Undo file selection",
         "save": "Save changes",
         "create": "Add tool",
         "saving": "Saving…"

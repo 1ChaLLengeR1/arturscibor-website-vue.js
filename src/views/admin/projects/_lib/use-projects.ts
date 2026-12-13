@@ -6,14 +6,11 @@ import type {
   ProjectResponseData,
   ProjectUpdatePayload,
 } from "@/api/projects/types";
-import type { MultiLangText } from "@/api/common/types";
 import { requestConfirm } from "@/utils/confirm";
 import {
   CONTENT_LANGUAGES,
-  hasTranslation,
-  translatedOrOther,
+  toMultiLang,
   type ContentLanguage,
-  type Translated,
 } from "@/utils/content-language";
 import { nextOrder, parseOrder } from "@/utils/form";
 import { emptyDraft, type ProjectDraft } from "./project-options";
@@ -24,12 +21,6 @@ function byOrder(a: ProjectResponseData, b: ProjectResponseData): number {
     (a.numeric ?? Number.MAX_SAFE_INTEGER) - (b.numeric ?? Number.MAX_SAFE_INTEGER) ||
     a.name.localeCompare(b.name)
   );
-}
-
-/** Tłumaczenia do utworzenia projektu: pusty język uzupełnia drugi; nic nie wpisano → `null`. */
-function toMultiLang(values: Translated): MultiLangText | null {
-  if (!hasTranslation(values)) return null;
-  return { pl: translatedOrOther(values, "pl"), en: translatedOrOther(values, "en") };
 }
 
 /**

@@ -1,3 +1,5 @@
+import type { MultiLangText } from "@/api/common/types";
+
 /** Języki treści: backend trzyma tłumaczone pola osobno dla każdego z nich. */
 export const CONTENT_LANGUAGES = ["pl", "en"] as const;
 export type ContentLanguage = (typeof CONTENT_LANGUAGES)[number];
@@ -24,4 +26,10 @@ export function translatedOrOther(values: Translated, lang: ContentLanguage): st
 /** Czy w którymkolwiek języku coś wpisano. */
 export function hasTranslation(values: Translated): boolean {
   return CONTENT_LANGUAGES.some((lang) => values[lang].trim() !== "");
+}
+
+/** Tłumaczenia do utworzenia rekordu: pusty język uzupełnia drugi; nic nie wpisano → `null`. */
+export function toMultiLang(values: Translated): MultiLangText | null {
+  if (!hasTranslation(values)) return null;
+  return { pl: translatedOrOther(values, "pl"), en: translatedOrOther(values, "en") };
 }

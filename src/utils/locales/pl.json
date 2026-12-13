@@ -184,6 +184,15 @@
       "languages": {
         "pl": "Polski",
         "en": "English"
+      },
+      "logoField": {
+        "dropTitle": "Przeciągnij plik tutaj lub kliknij, aby wybrać",
+        "hint": "{formats}, do {size} MB. Maksymalnie 1 plik.",
+        "locked": "Konto demo — wgrywanie jest wyłączone.",
+        "current": "obecny obrazek",
+        "pending": "{size} · zostanie wgrany po zapisaniu",
+        "remove": "Usuń logo",
+        "clear": "Cofnij wybór pliku"
       }
     },
     "aboutme": {
@@ -204,42 +213,63 @@
       "updateCv": "Zaktualizuj CV!",
       "confirmDeletePhoto": "Czy na pewno chcesz usunąć to zdjęcie?"
     },
-    "work": {
-      "addCompanyTitle": "Dodaj firmę",
-      "companyName": "Nazwa firmy",
-      "displayOrder": "Kolejność wyświetlania",
-      "optional": "Opcjonalne",
+    "experience": {
+      "subtitle": "Firmy i stanowiska w sekcji „Doświadczenie”",
       "addCompany": "Dodaj firmę",
-      "positionsCount": "Stanowiska: {count}",
-      "edit": "Edytuj",
-      "delete": "Usuń",
-      "companyTitle": "Firma",
-      "saveChanges": "Zapisz zmiany",
-      "logoTitle": "Logo",
-      "removeLogo": "Usuń logo",
-      "uploadLogo": "Załaduj logo!",
-      "updateLogo": "Zaktualizuj logo",
-      "positionsTitle": "Stanowiska ({lang})",
-      "position": "Stanowisko ({lang})",
-      "employmentType": "Rodzaj zatrudnienia",
-      "location": "Lokalizacja ({lang})",
-      "dateFrom": "Od",
-      "dateTo": "Do",
-      "description": "Opis ({lang})",
-      "skills": "Umiejętności (oddzielone przecinkiem)",
-      "saveItem": "Zapisz stanowisko",
-      "deleteItem": "Usuń stanowisko",
-      "addItemTitle": "Dodaj stanowisko",
-      "addItem": "Dodaj stanowisko",
-      "positionPl": "Stanowisko (PL)",
-      "positionEn": "Stanowisko (EN)",
-      "locationPl": "Lokalizacja (PL)",
-      "locationEn": "Lokalizacja (EN)",
-      "descriptionPl": "Opis (PL)",
-      "descriptionEn": "Opis (EN)",
-      "confirmDeleteCompany": "Czy na pewno chcesz usunąć firmę „{name}” wraz ze wszystkimi jej stanowiskami?",
-      "confirmRemoveLogo": "Czy na pewno chcesz usunąć logo tej firmy?",
-      "confirmDeleteItem": "Czy na pewno chcesz usunąć stanowisko „{name}”?"
+      "saving": "Zapisywanie…",
+      "company": {
+        "createTitle": "Nowa firma",
+        "editTitle": "Edytuj firmę",
+        "name": "Nazwa firmy",
+        "order": "Kolejność",
+        "logo": "Logo firmy",
+        "save": "Zapisz firmę"
+      },
+      "companies": {
+        "title": "Lista firm",
+        "empty": "Nie ma jeszcze żadnych firm."
+      },
+      "position": {
+        "createTitle": "Nowe stanowisko",
+        "editTitle": "Edytuj stanowisko",
+        "title": "Tytuł",
+        "type": "Forma zatrudnienia",
+        "noType": "Nie wybrano",
+        "location": "Lokalizacja",
+        "dateFrom": "Data od",
+        "dateTo": "Data do",
+        "skills": "Umiejętności",
+        "addSkill": "Dodaj…",
+        "removeSkill": "Usuń umiejętność: {name}",
+        "body": "Opis (markdown)",
+        "save": "Zapisz stanowisko"
+      },
+      "positions": {
+        "title": "Stanowiska",
+        "add": "Dodaj stanowisko",
+        "empty": "Ta firma nie ma jeszcze stanowisk."
+      },
+      "columns": {
+        "company": "Firma",
+        "positions": "Stanowiska",
+        "order": "Kolejność",
+        "position": "Stanowisko",
+        "type": "Forma",
+        "location": "Lokalizacja",
+        "period": "Okres",
+        "skills": "Umiejętności",
+        "actions": "Akcje"
+      },
+      "actions": {
+        "editCompany": "Edytuj firmę „{name}” i jej stanowiska",
+        "deleteCompany": "Usuń firmę „{name}”",
+        "editPosition": "Edytuj stanowisko „{name}”",
+        "deletePosition": "Usuń stanowisko „{name}”",
+        "deleteLocked": "Usuwanie jest niedostępne na koncie demo"
+      },
+      "confirmDeleteCompany": "Czy na pewno chcesz usunąć firmę „{name}” wraz ze wszystkimi stanowiskami?",
+      "confirmDeletePosition": "Czy na pewno chcesz usunąć stanowisko „{name}”?",
+      "confirmRemoveLogo": "Czy na pewno chcesz usunąć logo tej firmy?"
     },
     "tools": {
       "subtitle": "Technologie pokazywane w sekcji „Narzędzia” na stronie",
@@ -255,13 +285,6 @@
         "link": "Link",
         "level": "Poziom umiejętności (0–100)",
         "logo": "Logo narzędzia",
-        "dropTitle": "Przeciągnij plik tutaj lub kliknij, aby wybrać",
-        "hint": "{formats}, do {size} MB. Maksymalnie 1 plik.",
-        "locked": "Konto demo — wgrywanie jest wyłączone.",
-        "logoCurrent": "obecny obrazek",
-        "logoPending": "{size} · zostanie wgrany po zapisaniu",
-        "removeLogo": "Usuń logo",
-        "clearLogo": "Cofnij wybór pliku",
         "save": "Zapisz zmiany",
         "create": "Dodaj narzędzie",
         "saving": "Zapisywanie…"

@@ -76,8 +76,10 @@
         />
       </div>
 
-      <ToolLogoField
+      <LogoUploadField
+        id="tool-logo"
         class="form__logo"
+        :label="t('admin.tools.form.logo')"
         :file="logo"
         :current-url="currentLogoUrl"
         :busy="busy"
@@ -106,11 +108,11 @@ import AppCard from "@/components/ui/app-card/AppCard.vue";
 import AppChip from "@/components/ui/app-chip/AppChip.vue";
 import FormField from "@/components/ui/form-field/FormField.vue";
 import type { FieldOption } from "@/components/ui/form-field/types";
+import LogoUploadField from "@/components/shared/logo-upload-field/LogoUploadField.vue";
 import ContentLanguageSwitch from "@/components/shared/content-language-switch/ContentLanguageSwitch.vue";
 import { translatedOrOther, type ContentLanguage } from "@/utils/content-language";
 import { isToolCategory, TOOL_CATEGORIES, type ToolDraft } from "../../_lib/tool-options";
 import SkillLevelField from "./SkillLevelField.vue";
-import ToolLogoField from "./ToolLogoField.vue";
 
 const FORM_ID = "tool-form";
 

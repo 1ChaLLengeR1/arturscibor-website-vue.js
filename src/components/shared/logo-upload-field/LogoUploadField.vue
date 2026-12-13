@@ -1,9 +1,9 @@
 <template>
   <div class="logo-field">
     <FileDropzone
-      id="tool-logo"
-      :label="t('admin.tools.form.logo')"
-      :title="t('admin.tools.form.dropTitle')"
+      :id="id"
+      :label="label"
+      :title="t('admin.common.logoField.dropTitle')"
       :hint="hint"
       :accept="acceptFor('photo')"
       :multiple="false"
@@ -20,7 +20,7 @@
           variant="square"
           size="sm"
           :icon="locked && !file ? 'lock' : 'trash'"
-          :label="t(file ? 'admin.tools.form.clearLogo' : 'admin.tools.form.removeLogo')"
+          :label="t(file ? 'admin.common.logoField.clear' : 'admin.common.logoField.remove')"
           :disabled="busy || (locked && !file)"
           @click="file ? emit('update:file', null) : emit('remove')"
         />
@@ -47,13 +47,15 @@ import type { SupportedLocale } from "@/utils/i18n";
 import { resolveFileUrl } from "@/utils/url";
 
 /**
- * Figma: „Obrazek" — uploader logo i wiersz „Wgrany plik". Wybrany plik (`file`) czeka na
- * zapis formularza i zasłania obecne logo; kosz przy nim tylko cofa wybór, a przy obecnym
- * logo prosi o jego usunięcie (`remove`).
+ * Figma: „Obrazek" / „Logo" — uploader logo i wiersz „Wgrany plik" w formularzach panelu
+ * (narzędzie, firma). Wybrany plik (`file`) czeka na zapis formularza i zasłania obecne logo;
+ * kosz przy nim tylko cofa wybór, a przy obecnym logo prosi o jego usunięcie (`remove`).
  */
 const props = defineProps<{
+  id: string;
+  label: string;
   file: File | null;
-  /** Adres obecnego logo narzędzia (ścieżka z backendu) albo `null`. */
+  /** Adres obecnego logo (ścieżka z backendu) albo `null`. */
   currentUrl: string | null;
   busy: boolean;
   locked: boolean;
@@ -90,22 +92,22 @@ const shown = computed(() => {
     return {
       url: previewUrl.value,
       name: props.file.name,
-      meta: t("admin.tools.form.logoPending", { size }),
+      meta: t("admin.common.logoField.pending", { size }),
     };
   }
   if (props.currentUrl) {
     return {
       url: resolveFileUrl(props.currentUrl),
       name: fileNameFromUrl(props.currentUrl),
-      meta: t("admin.tools.form.logoCurrent"),
+      meta: t("admin.common.logoField.current"),
     };
   }
   return null;
 });
 
 const hint = computed(() => {
-  if (props.locked) return t("admin.tools.form.locked");
-  return t("admin.tools.form.hint", { formats: formatsLabel("photo"), size: MAX_FILE_SIZE_MB });
+  if (props.locked) return t("admin.common.logoField.locked");
+  return t("admin.common.logoField.hint", { formats: formatsLabel("photo"), size: MAX_FILE_SIZE_MB });
 });
 </script>
 
