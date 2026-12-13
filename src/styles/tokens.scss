@@ -1,0 +1,30 @@
+// Tokeny nowego designu (Figma: „Paleta kolorów"). Nazwy 1:1 ze zmiennymi w Figmie
+// (`color/page` -> `--color-page`). Motyw ustawia `data-theme` na <html> (utils/theme.ts).
+// Stare zmienne (`--bg-color`, `--main-color`...) w App.vue zostają do czasu
+// przepisania pozostałych widoków.
+:root {
+  --color-page: #1f242d;
+  --color-bg: #1f242d;
+  --color-raised: #323946;
+  --color-border: #323946;
+  --color-text: #ffffff;
+  --color-text-muted: #ffffffad;
+  --color-text-faint: #ffffff59;
+  --color-primary: #3eaff7;
+  --color-accent-text: #3eaff7;
+  --color-on-primary: #1f242d;
+
+  --shadow-card: 0 12px 36px 0 #1f242e1a;
+  --font-sans: "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+:root[data-theme="light"] {
+  --color-page: #ffffff;
+  --color-bg: #f4f5f7;
+  --color-raised: #ffffff;
+  --color-border: #e6e8ec;
+  --color-text: #1f242d;
+  --color-text-muted: #1f242dad;
+  --color-text-faint: #1f242d59;
+  --color-accent-text: #0f7bc2;
+}

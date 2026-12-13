@@ -23,11 +23,23 @@
     "logo": "Portfolio."
   },
   "signin": {
-    "title": "Panel dotyczy wyłącznie administratora strony!",
-    "titleShort": "Panel dla Administratora!",
+    "eyebrow": "Panel zarządzania · demo",
+    "title": "Zajrzyj za kulisy tej strony.",
+    "lead": "To ten sam panel, którym zarządzam treścią portfolio: projektami, doświadczeniem, narzędziami i wiadomościami. Konto gościa pozwala go obejrzeć bez uprawnień do zapisu.",
+    "points": {
+      "preview": "Wszystkie widoki panelu są dostępne do podglądu",
+      "readOnly": "Zapis, edycja i usuwanie są zablokowane",
+      "realData": "Dane, które widzisz, to prawdziwa treść tej strony"
+    },
+    "cardTitle": "Zaloguj się",
+    "cardSubtitle": "Dla administratora albo konta demo.",
     "login": "Login",
+    "loginPlaceholder": "Wpisz login",
     "password": "Hasło",
-    "submit": "Zaloguj się"
+    "submit": "Zaloguj się",
+    "or": "albo",
+    "guest": "Wejdź jako gość",
+    "demoNote": "Tryb demo: tylko podgląd, żadne zmiany nie są zapisywane."
   },
   "nav": {
     "home": "Home",

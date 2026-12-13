@@ -5,6 +5,9 @@ import vuetify from "./plugins/vuetify";
 import store from "./storage"
 import { i18n } from "./utils/i18n";
 import { initTheme } from "./utils/theme";
+// Roboto z paczki (hostowany lokalnie) — font nowego designu.
+import "roboto-fontface/css/roboto/roboto-fontface.css";
+import "./styles/tokens.scss";
 
 const app = createApp(App);
 

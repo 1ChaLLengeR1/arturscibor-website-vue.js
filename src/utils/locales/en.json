@@ -23,11 +23,23 @@
     "logo": "Portfolio."
   },
   "signin": {
-    "title": "This panel is for the site administrator only!",
-    "titleShort": "Admin panel!",
+    "eyebrow": "Management panel · demo",
+    "title": "Take a look behind the scenes of this site.",
+    "lead": "This is the same panel I use to manage the portfolio content: projects, experience, tools and messages. The guest account lets you look around without permission to save.",
+    "points": {
+      "preview": "Every panel view is available to browse",
+      "readOnly": "Saving, editing and deleting are blocked",
+      "realData": "The data you see is the real content of this site"
+    },
+    "cardTitle": "Sign in",
+    "cardSubtitle": "For the administrator or the demo account.",
     "login": "Login",
+    "loginPlaceholder": "Enter login",
     "password": "Password",
-    "submit": "Sign in"
+    "submit": "Sign in",
+    "or": "or",
+    "guest": "Enter as guest",
+    "demoNote": "Demo mode: view only, no changes are saved."
   },
   "nav": {
     "home": "Home",

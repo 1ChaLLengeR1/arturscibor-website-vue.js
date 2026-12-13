@@ -6,7 +6,7 @@ import Work from "../views/Work.vue";
 import Tools from "../views/Tools.vue";
 import Projects from "../views/Projects.vue";
 import Contact from "../views/Contact.vue";
-import SignIn from "../views/SignIn.vue";
+import SignIn from "../views/signin/page.vue";
 import Page404 from "../views/Page404.vue";
 import SingleProject from "../views/SingleProject.vue"
 
