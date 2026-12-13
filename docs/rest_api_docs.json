@@ -183,7 +183,7 @@
         "tags": [
           "Admin/Contact"
         ],
-        "summary": "[Admin] List contact messages",
+        "summary": "[Admin/Guest] List contact messages",
         "operationId": "api_admin_collection_contact_api_v1_admin_contact_collection_get",
         "security": [
           {
@@ -267,6 +267,100 @@
           },
           "403": {
             "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/contact/{contact_id}/read": {
+      "patch": {
+        "tags": [
+          "Admin/Contact"
+        ],
+        "summary": "[Admin] Mark a contact message as read or unread",
+        "operationId": "api_admin_read_contact_api_v1_admin_contact__contact_id__read_patch",
+        "security": [
+          {
+            "JWTAuthenticationMiddleware": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "contact_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Contact Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/ContactReadPayload"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_ContactResponseData_NoneType_"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -641,7 +735,7 @@
         "tags": [
           "Admin/File"
         ],
-        "summary": "[Admin] Lista plików",
+        "summary": "[Admin/Guest] Lista plików",
         "operationId": "api_admin_collection_files_api_v1_admin_file_collection_get",
         "security": [
           {
@@ -1646,6 +1740,334 @@
         }
       }
     },
+    "/api/v1/admin/aboutme/cards/collection": {
+      "get": {
+        "tags": [
+          "Admin/AboutMe"
+        ],
+        "summary": "[Admin/Guest] List about me cards",
+        "operationId": "api_admin_collection_about_me_cards_api_v1_admin_aboutme_cards_collection_get",
+        "security": [
+          {
+            "JWTAuthenticationMiddleware": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "pl",
+              "title": "Lang"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_list_AboutMeCardData__NoneType_"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "AboutMe not seeded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/aboutme/cards": {
+      "post": {
+        "tags": [
+          "Admin/AboutMe"
+        ],
+        "summary": "[Admin] Add an about me card",
+        "operationId": "api_admin_create_about_me_card_api_v1_admin_aboutme_cards_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AboutMeCardCreatePayload"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_AboutMeCardData_NoneType_"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "AboutMe not seeded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "JWTAuthenticationMiddleware": []
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/aboutme/cards/{card_id}/update": {
+      "put": {
+        "tags": [
+          "Admin/AboutMe"
+        ],
+        "summary": "[Admin] Update an about me card",
+        "operationId": "api_admin_update_about_me_card_api_v1_admin_aboutme_cards__card_id__update_put",
+        "security": [
+          {
+            "JWTAuthenticationMiddleware": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "card_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Card Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AboutMeCardUpdatePayload"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_AboutMeCardData_NoneType_"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Empty title or icon",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/aboutme/cards/{card_id}/delete": {
+      "delete": {
+        "tags": [
+          "Admin/AboutMe"
+        ],
+        "summary": "[Admin] Delete an about me card",
+        "operationId": "api_admin_delete_about_me_card_api_v1_admin_aboutme_cards__card_id__delete_delete",
+        "security": [
+          {
+            "JWTAuthenticationMiddleware": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "card_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Card Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_NoneType_NoneType_"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/work/collection": {
       "get": {
         "tags": [
@@ -2382,9 +2804,7 @@
             "description": "Successful Response",
             "content": {
               "application/json": {
-                "schema": {
-
-                }
+                "schema": {}
               }
             }
           },
@@ -2555,7 +2975,7 @@
         "tags": [
           "Projects"
         ],
-        "summary": "[Public] Get a single project",
+        "summary": "[Public] Get a single project by id or slug",
         "operationId": "api_one_project_api_v1_projects__project_id__get",
         "parameters": [
           {
@@ -2564,8 +2984,10 @@
             "required": true,
             "schema": {
               "type": "string",
+              "description": "UUID projektu albo jego slug",
               "title": "Project Id"
-            }
+            },
+            "description": "UUID projektu albo jego slug"
           },
           {
             "name": "lang",
@@ -2660,6 +3082,16 @@
               }
             }
           },
+          "409": {
+            "description": "Slug reserved or already used by another project",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
           "500": {
             "description": "Unexpected server error",
             "content": {
@@ -2744,6 +3176,16 @@
           },
           "404": {
             "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Slug reserved or already used by another project",
             "content": {
               "application/json": {
                 "schema": {
@@ -3044,10 +3486,343 @@
           }
         }
       }
+    },
+    "/api/v1/admin/projects/{project_id}/images/order": {
+      "put": {
+        "tags": [
+          "Admin/Projects"
+        ],
+        "summary": "[Admin] Set the order of a project's images",
+        "operationId": "api_admin_reorder_project_images_api_v1_admin_projects__project_id__images_order_put",
+        "security": [
+          {
+            "JWTAuthenticationMiddleware": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Project Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProjectImageOrderPayload"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_ProjectResponseData_NoneType_"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "file_ids does not match the project's images",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Project not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/dashboard": {
+      "get": {
+        "tags": [
+          "Admin/Dashboard"
+        ],
+        "summary": "[Admin/Guest] Dashboard counters and recent messages",
+        "operationId": "api_admin_get_dashboard_api_v1_admin_dashboard_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_DashboardResponseData_NoneType_"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "JWTAuthenticationMiddleware": []
+          }
+        ]
+      }
     }
   },
   "components": {
     "schemas": {
+      "AboutMeCardCreatePayload": {
+        "properties": {
+          "icon": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Icon"
+          },
+          "title": {
+            "$ref": "#/components/schemas/MultiLangText"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MultiLangText"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "description": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MultiLangText"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sort_order": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Sort Order",
+            "default": 0
+          }
+        },
+        "type": "object",
+        "required": [
+          "icon",
+          "title"
+        ],
+        "title": "AboutMeCardCreatePayload",
+        "description": "`icon` to klucz ikony rozwiązywany po stronie frontendu (np. nazwa z\nLucide) — backend go nie waliduje poza długością."
+      },
+      "AboutMeCardData": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "icon": {
+            "type": "string",
+            "title": "Icon"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "sort_order": {
+            "type": "integer",
+            "title": "Sort Order"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "icon",
+          "title",
+          "subtitle",
+          "description",
+          "sort_order",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "AboutMeCardData"
+      },
+      "AboutMeCardUpdatePayload": {
+        "properties": {
+          "language_code": {
+            "type": "string",
+            "title": "Language Code",
+            "description": "Który język edytujemy tym wywołaniem",
+            "default": "pl"
+          },
+          "icon": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Icon"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "sort_order": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sort Order"
+          }
+        },
+        "type": "object",
+        "title": "AboutMeCardUpdatePayload",
+        "description": "Wszystkie pola opcjonalne — pominięcie zostawia dotychczasową wartość,\njawne `null` czyści `subtitle`/`description` w edytowanym języku.\n`title`/`subtitle`/`description` dotyczą jednego języka na raz\n(`language_code`, docs/7-i18n-section.md pkt. 6). `title` i `icon` nie mogą\nzostać wyczyszczone (400)."
+      },
       "AboutMeImageAttachPayload": {
         "properties": {
           "file_id": {
@@ -3130,12 +3905,41 @@
             ],
             "title": "Body Markdown"
           },
+          "headline": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Headline"
+          },
+          "short_description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Short Description"
+          },
           "images": {
             "items": {
               "$ref": "#/components/schemas/AboutMeImageData"
             },
             "type": "array",
             "title": "Images"
+          },
+          "cards": {
+            "items": {
+              "$ref": "#/components/schemas/AboutMeCardData"
+            },
+            "type": "array",
+            "title": "Cards"
           },
           "created_at": {
             "type": "string",
@@ -3154,7 +3958,10 @@
           "name",
           "job_title",
           "body_markdown",
+          "headline",
+          "short_description",
           "images",
+          "cards",
           "created_at",
           "updated_at"
         ],
@@ -3203,11 +4010,35 @@
               }
             ],
             "title": "Body Markdown"
+          },
+          "headline": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Headline"
+          },
+          "short_description": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Short Description"
           }
         },
         "type": "object",
         "title": "AboutMeUpdatePayload",
-        "description": "Wszystkie pola opcjonalne — endpoint wysyła do handlera tylko te, które\nfaktycznie przyszły w body (model_dump(exclude_unset=True)), więc pominięcie\npola zostawia dotychczasową wartość, a jawne `null` ją czyści. `job_title`/\n`body_markdown` dotyczą jednego języka na raz, wskazanego przez\n`language_code` (docs/7-i18n-section.md pkt. 6)."
+        "description": "Wszystkie pola opcjonalne — endpoint wysyła do handlera tylko te, które\nfaktycznie przyszły w body (model_dump(exclude_unset=True)), więc pominięcie\npola zostawia dotychczasową wartość, a jawne `null` ją czyści. `job_title`/\n`body_markdown`/`headline`/`short_description` dotyczą jednego języka na raz, wskazanego przez\n`language_code` (docs/7-i18n-section.md pkt. 6)."
       },
       "ApiErrorData": {
         "properties": {
@@ -3253,9 +4084,7 @@
           },
           "additional": {
             "anyOf": [
-              {
-
-              },
+              {},
               {
                 "type": "null"
               }
@@ -3269,6 +4098,38 @@
           "data"
         ],
         "title": "ApiErrorResponse"
+      },
+      "ApiResponse_AboutMeCardData_NoneType_": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "default": "SUCCESS"
+          },
+          "status_code": {
+            "type": "integer",
+            "title": "Status Code"
+          },
+          "data": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AboutMeCardData"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "additional": {
+            "type": "null",
+            "title": "Additional"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status_code"
+        ],
+        "title": "ApiResponse[AboutMeCardData, NoneType]"
       },
       "ApiResponse_AboutMeResponseData_NoneType_": {
         "properties": {
@@ -3397,6 +4258,38 @@
           "status_code"
         ],
         "title": "ApiResponse[CurriculumVitaeResponseData, NoneType]"
+      },
+      "ApiResponse_DashboardResponseData_NoneType_": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "default": "SUCCESS"
+          },
+          "status_code": {
+            "type": "integer",
+            "title": "Status Code"
+          },
+          "data": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DashboardResponseData"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "additional": {
+            "type": "null",
+            "title": "Additional"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status_code"
+        ],
+        "title": "ApiResponse[DashboardResponseData, NoneType]"
       },
       "ApiResponse_DeleteFileResponseData_NoneType_": {
         "properties": {
@@ -3680,6 +4573,42 @@
         ],
         "title": "ApiResponse[WorkResponseData, NoneType]"
       },
+      "ApiResponse_list_AboutMeCardData__NoneType_": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "default": "SUCCESS"
+          },
+          "status_code": {
+            "type": "integer",
+            "title": "Status Code"
+          },
+          "data": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/AboutMeCardData"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Data"
+          },
+          "additional": {
+            "type": "null",
+            "title": "Additional"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status_code"
+        ],
+        "title": "ApiResponse[list[AboutMeCardData], NoneType]"
+      },
       "ApiResponse_list_ContactResponseData__NoneType_": {
         "properties": {
           "status": {
@@ -3904,6 +4833,18 @@
         ],
         "title": "ContactCreatePayload"
       },
+      "ContactReadPayload": {
+        "properties": {
+          "is_read": {
+            "type": "boolean",
+            "title": "Is Read",
+            "default": true
+          }
+        },
+        "type": "object",
+        "title": "ContactReadPayload",
+        "description": "Body opcjonalne — bez niego wiadomość jest oznaczana jako przeczytana.\n`is_read: false` cofa ją do nieprzeczytanych."
+      },
       "ContactResponseData": {
         "properties": {
           "id": {
@@ -4056,6 +4997,147 @@
         ],
         "title": "CvUploadPayload"
       },
+      "DashboardContactData": {
+        "properties": {
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "unread": {
+            "type": "integer",
+            "title": "Unread"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total",
+          "unread"
+        ],
+        "title": "DashboardContactData"
+      },
+      "DashboardContentData": {
+        "properties": {
+          "projects": {
+            "type": "integer",
+            "title": "Projects"
+          },
+          "tools": {
+            "type": "integer",
+            "title": "Tools"
+          },
+          "work": {
+            "type": "integer",
+            "title": "Work",
+            "description": "Liczba firm w sekcji Doświadczenie"
+          },
+          "work_items": {
+            "type": "integer",
+            "title": "Work Items",
+            "description": "Liczba stanowisk we wszystkich firmach"
+          },
+          "about_me_cards": {
+            "type": "integer",
+            "title": "About Me Cards"
+          }
+        },
+        "type": "object",
+        "required": [
+          "projects",
+          "tools",
+          "work",
+          "work_items",
+          "about_me_cards"
+        ],
+        "title": "DashboardContentData"
+      },
+      "DashboardFilesData": {
+        "properties": {
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "total_size": {
+            "type": "integer",
+            "title": "Total Size",
+            "description": "Łączny rozmiar w bajtach"
+          },
+          "by_status": {
+            "items": {
+              "$ref": "#/components/schemas/DashboardFilesGroupData"
+            },
+            "type": "array",
+            "title": "By Status"
+          },
+          "by_directory": {
+            "items": {
+              "$ref": "#/components/schemas/DashboardFilesGroupData"
+            },
+            "type": "array",
+            "title": "By Directory"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total",
+          "total_size",
+          "by_status",
+          "by_directory"
+        ],
+        "title": "DashboardFilesData"
+      },
+      "DashboardFilesGroupData": {
+        "properties": {
+          "key": {
+            "type": "string",
+            "title": "Key",
+            "description": "Status pliku albo nazwa katalogu"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          },
+          "size": {
+            "type": "integer",
+            "title": "Size",
+            "description": "Łączny rozmiar w bajtach"
+          }
+        },
+        "type": "object",
+        "required": [
+          "key",
+          "count",
+          "size"
+        ],
+        "title": "DashboardFilesGroupData"
+      },
+      "DashboardResponseData": {
+        "properties": {
+          "content": {
+            "$ref": "#/components/schemas/DashboardContentData"
+          },
+          "contact": {
+            "$ref": "#/components/schemas/DashboardContactData"
+          },
+          "files": {
+            "$ref": "#/components/schemas/DashboardFilesData"
+          },
+          "recent_messages": {
+            "items": {
+              "$ref": "#/components/schemas/ContactResponseData"
+            },
+            "type": "array",
+            "title": "Recent Messages"
+          }
+        },
+        "type": "object",
+        "required": [
+          "content",
+          "contact",
+          "files",
+          "recent_messages"
+        ],
+        "title": "DashboardResponseData"
+      },
       "DeleteFileResponseData": {
         "properties": {
           "deleted": {
@@ -4117,7 +5199,7 @@
           },
           "size": {
             "type": "integer",
-            "exclusiveMinimum": 0,
+            "exclusiveMinimum": 0.0,
             "title": "Size",
             "description": "Rozmiar pliku w bajtach"
           },
@@ -4448,6 +5530,29 @@
             ],
             "title": "Completed At"
           },
+          "started_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Started At"
+          },
+          "is_support": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Is Support"
+          },
           "numeric": {
             "anyOf": [
               {
@@ -4459,6 +5564,41 @@
             ],
             "title": "Numeric",
             "description": "Kolejność wyświetlania"
+          },
+          "project_type": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ProjectType"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "role": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MultiLangText"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Karta „Moja rola\" na podstronie projektu"
+          },
+          "slug": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 120,
+                "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Slug",
+            "description": "Adres podstrony (małe litery, cyfry, myślniki). Pominięty — generowany z `name`."
           }
         },
         "type": "object",
@@ -4509,6 +5649,24 @@
           "sort_order"
         ],
         "title": "ProjectImageData"
+      },
+      "ProjectImageOrderPayload": {
+        "properties": {
+          "file_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 200,
+            "title": "File Ids"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file_ids"
+        ],
+        "title": "ProjectImageOrderPayload",
+        "description": "Pełna lista `file_id` zdjęć projektu w docelowej kolejności —\npierwsze na liście jest okładką."
       },
       "ProjectLevel": {
         "type": "string",
@@ -4604,6 +5762,29 @@
             ],
             "title": "Completed At"
           },
+          "started_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Started At"
+          },
+          "is_support": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Is Support"
+          },
           "numeric": {
             "anyOf": [
               {
@@ -4614,6 +5795,39 @@
               }
             ],
             "title": "Numeric"
+          },
+          "project_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Project Type"
+          },
+          "role": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Role"
+          },
+          "slug": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Slug"
           },
           "images": {
             "items": {
@@ -4644,12 +5858,26 @@
           "github_url",
           "live_url",
           "completed_at",
+          "started_at",
+          "is_support",
           "numeric",
+          "project_type",
+          "role",
+          "slug",
           "images",
           "created_at",
           "updated_at"
         ],
         "title": "ProjectResponseData"
+      },
+      "ProjectType": {
+        "type": "string",
+        "enum": [
+          "commercial",
+          "personal",
+          "open_source"
+        ],
+        "title": "ProjectType"
       },
       "ProjectUpdatePayload": {
         "properties": {
@@ -4756,6 +5984,29 @@
             ],
             "title": "Completed At"
           },
+          "started_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Started At"
+          },
+          "is_support": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Is Support"
+          },
           "numeric": {
             "anyOf": [
               {
@@ -4766,11 +6017,46 @@
               }
             ],
             "title": "Numeric"
+          },
+          "project_type": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ProjectType"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "role": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Role"
+          },
+          "slug": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 120,
+                "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Slug"
           }
         },
         "type": "object",
         "title": "ProjectUpdatePayload",
-        "description": "Wszystkie pola opcjonalne — pominięcie zostawia dotychczasową wartość,\njawne `null` ją czyści (poza `name` — patrz update_project_psql).\n`short_description`/`description` dotyczą jednego języka na raz, wskazanego\nprzez `language_code` (docs/7-i18n-section.md pkt. 6)."
+        "description": "Wszystkie pola opcjonalne — pominięcie zostawia dotychczasową wartość,\njawne `null` ją czyści (poza `name` i `slug` — patrz update_project_psql).\n`short_description`/`description`/`role` dotyczą jednego języka na raz, wskazanego\nprzez `language_code` (docs/7-i18n-section.md pkt. 6)."
       },
       "RefreshPayload": {
         "properties": {
@@ -4789,6 +6075,17 @@
           "refresh_token"
         ],
         "title": "RefreshPayload"
+      },
+      "ToolCategory": {
+        "type": "string",
+        "enum": [
+          "backend",
+          "database",
+          "devops",
+          "frontend"
+        ],
+        "title": "ToolCategory",
+        "description": "Grupa w sekcji „Narzędzia\" nowego designu (docs/sql.txt pkt. 4)."
       },
       "ToolCreatePayload": {
         "properties": {
@@ -4809,8 +6106,8 @@
             "anyOf": [
               {
                 "type": "integer",
-                "maximum": 100,
-                "minimum": 0
+                "maximum": 100.0,
+                "minimum": 0.0
               },
               {
                 "type": "null"
@@ -4842,6 +6139,17 @@
               }
             ],
             "title": "Link"
+          },
+          "category": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ToolCategory"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Grupa w sekcji Narzędzia"
           }
         },
         "type": "object",
@@ -4954,6 +6262,17 @@
             ],
             "title": "Link"
           },
+          "category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category"
+          },
           "images": {
             "items": {
               "$ref": "#/components/schemas/ToolImageData"
@@ -4980,6 +6299,7 @@
           "progress",
           "numeric",
           "link",
+          "category",
           "images",
           "created_at",
           "updated_at"
@@ -5023,8 +6343,8 @@
             "anyOf": [
               {
                 "type": "integer",
-                "maximum": 100,
-                "minimum": 0
+                "maximum": 100.0,
+                "minimum": 0.0
               },
               {
                 "type": "null"
@@ -5054,6 +6374,16 @@
               }
             ],
             "title": "Link"
+          },
+          "category": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ToolCategory"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "type": "object",

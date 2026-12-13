@@ -4,6 +4,7 @@ import type {
   ProjectCreateResult,
   ProjectDeleteResult,
   ProjectImageAttachPayload,
+  ProjectImageOrderPayload,
   ProjectResult,
   ProjectUpdatePayload,
 } from "../../projects/types";
@@ -32,4 +33,11 @@ export function attachProjectImage(
 
 export function detachProjectImage(projectId: string, fileId: string): Promise<ProjectResult> {
   return apiDelete(`/api/v1/admin/projects/${projectId}/images/${fileId}`, { jwt: true });
+}
+
+export function reorderProjectImages(
+  projectId: string,
+  payload: ProjectImageOrderPayload
+): Promise<ProjectResult> {
+  return apiPut(`/api/v1/admin/projects/${projectId}/images/order`, { payload, jwt: true });
 }

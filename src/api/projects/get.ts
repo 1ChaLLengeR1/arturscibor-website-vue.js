@@ -5,6 +5,7 @@ export function getProjectsCollection(lang?: string): Promise<ProjectCollectionR
   return apiGet("/api/v1/projects/collection", { query: { lang } });
 }
 
-export function getProject(projectId: string, lang?: string): Promise<ProjectResult> {
-  return apiGet(`/api/v1/projects/${projectId}`, { query: { lang } });
+/** `idOrSlug` — UUID projektu albo jego `slug`. */
+export function getProject(idOrSlug: string, lang?: string): Promise<ProjectResult> {
+  return apiGet(`/api/v1/projects/${encodeURIComponent(idOrSlug)}`, { query: { lang } });
 }

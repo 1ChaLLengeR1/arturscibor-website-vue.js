@@ -1,5 +1,7 @@
 import type { ApiResult, MultiLangText } from "../common/types";
 
+export type ToolCategory = "backend" | "database" | "devops" | "frontend";
+
 export interface ToolImageData {
   file_id: string;
   url: string | null;
@@ -13,6 +15,7 @@ export interface ToolResponseData {
   progress: number | null;
   numeric: number | null;
   link: string | null;
+  category: ToolCategory | null;
   images: ToolImageData[];
   created_at: string;
   updated_at: string;
@@ -24,6 +27,7 @@ export interface ToolCreatePayload {
   progress?: number | null;
   numeric?: number | null;
   link?: string | null;
+  category?: ToolCategory | null;
 }
 
 export interface ToolUpdatePayload {
@@ -33,6 +37,7 @@ export interface ToolUpdatePayload {
   progress?: number | null;
   numeric?: number | null;
   link?: string | null;
+  category?: ToolCategory | null;
 }
 
 export interface ToolImageAttachPayload {

@@ -1,5 +1,9 @@
 import type { ApiResult } from "../common/types";
 
+/**
+ * Dla konta `guest` backend maskuje `name`, `email`, `phone` i `description`
+ * (lista wiadomości i dashboard) — frontend niczego nie ukrywa sam.
+ */
 export interface ContactResponseData {
   id: string;
   name: string | null;
@@ -20,6 +24,11 @@ export interface ContactCreatePayload {
   description: string;
 }
 
+export interface ContactReadPayload {
+  /** Domyślnie `true`; `false` cofa oznaczenie. */
+  is_read?: boolean;
+}
+
 export interface ContactCollectionQuery {
   limit?: number;
   is_read?: boolean;
@@ -31,3 +40,4 @@ export interface ContactCollectionQuery {
 export type ContactCreateResult = ApiResult<ContactResponseData>;
 export type ContactCollectionResult = ApiResult<ContactResponseData[]>;
 export type ContactDeleteResult = ApiResult<null>;
+export type ContactReadResult = ApiResult<ContactResponseData>;
