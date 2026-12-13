@@ -1,3 +1,4 @@
+import { ADMIN_HOME_ROUTE } from "@/components/shared/admin-shell/admin-nav";
 import { computed, ref } from "vue";
 import { useRouter } from "vue-router";
 import { useStore } from "vuex";
@@ -37,7 +38,7 @@ export function useSignIn() {
     if (store.getters["auth/isGuest"]) {
       notifyGuestReadOnly(store.commit);
     }
-    router.push({ name: "adminhome" });
+    router.push({ name: ADMIN_HOME_ROUTE });
   }
 
   function signIn(): Promise<void> {

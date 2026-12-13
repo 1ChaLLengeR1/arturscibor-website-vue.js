@@ -8,6 +8,7 @@
 <script setup lang="ts">
 import { useRouter } from "vue-router";
 import { useStore } from "vuex";
+import { ADMIN_HOME_ROUTE } from "@/components/shared/admin-shell/admin-nav";
 import SignInCard from "./_components/sign-in-card/SignInCard.vue";
 import SignInIntro from "./_components/sign-in-intro/SignInIntro.vue";
 
@@ -16,7 +17,7 @@ import SignInIntro from "./_components/sign-in-intro/SignInIntro.vue";
 const store = useStore();
 const router = useRouter();
 if (store.getters["auth/isLoggedIn"]) {
-  router.replace({ name: "adminhome" });
+  router.replace({ name: ADMIN_HOME_ROUTE });
 }
 </script>
 

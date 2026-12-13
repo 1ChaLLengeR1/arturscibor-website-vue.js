@@ -307,6 +307,77 @@
       "removeImage": "Usuń",
       "confirmDeleteProject": "Czy na pewno chcesz usunąć projekt „{name}” wraz ze wszystkimi jego zdjęciami?",
       "confirmRemoveImage": "Czy na pewno chcesz usunąć to zdjęcie z galerii?"
+    },
+    "nav": {
+      "dashboard": "Dashboard",
+      "about": "O mnie",
+      "work": "Doświadczenie",
+      "projects": "Projekty",
+      "tools": "Narzędzia",
+      "messages": "Wiadomości",
+      "cv": "CV",
+      "files": "Pliki"
+    },
+    "shell": {
+      "title": "Panel",
+      "subtitle": "Zarządzanie treścią",
+      "navLabel": "Nawigacja panelu",
+      "content": "Treść",
+      "guest": "Gość",
+      "admin": "Administrator",
+      "readOnly": "Tylko podgląd",
+      "fullAccess": "Pełny dostęp",
+      "backToSite": "Wróć na stronę",
+      "logout": "Wyloguj się",
+      "demo": "Tryb demo · tylko podgląd",
+      "comingSoon": "Ten widok czeka na przepisanie według makiety."
+    },
+    "dashboard": {
+      "subtitle": "Podgląd treści portfolio w jednym miejscu",
+      "stats": {
+        "supported": {
+          "one": "{count} w ciągłym wsparciu",
+          "few": "{count} w ciągłym wsparciu",
+          "many": "{count} w ciągłym wsparciu",
+          "other": "{count} w ciągłym wsparciu"
+        },
+        "companies": {
+          "one": "firma",
+          "few": "firmy",
+          "many": "firm",
+          "other": "firmy"
+        },
+        "positions": {
+          "one": "{count} stanowisko",
+          "few": "{count} stanowiska",
+          "many": "{count} stanowisk",
+          "other": "{count} stanowiska"
+        },
+        "categories": {
+          "one": "w {count} kategorii",
+          "few": "w {count} kategoriach",
+          "many": "w {count} kategoriach",
+          "other": "w {count} kategorii"
+        },
+        "unread": {
+          "one": "nieprzeczytana",
+          "few": "nieprzeczytane",
+          "many": "nieprzeczytanych",
+          "other": "nieprzeczytanej"
+        }
+      },
+      "messages": {
+        "title": "Ostatnie wiadomości",
+        "all": "Pokaż wszystkie",
+        "noSubject": "(bez tematu)",
+        "unread": "Nieprzeczytana",
+        "empty": "Brak wiadomości.",
+        "today": "dziś",
+        "yesterday": "wczoraj"
+      },
+      "files": {
+        "title": "Magazyn plików"
+      }
     }
   },
   "notification": {

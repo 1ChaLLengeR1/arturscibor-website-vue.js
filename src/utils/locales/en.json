@@ -307,6 +307,77 @@
       "removeImage": "Remove",
       "confirmDeleteProject": "Are you sure you want to delete the project \"{name}\" along with all its images?",
       "confirmRemoveImage": "Are you sure you want to remove this image from the gallery?"
+    },
+    "nav": {
+      "dashboard": "Dashboard",
+      "about": "About me",
+      "work": "Experience",
+      "projects": "Projects",
+      "tools": "Tools",
+      "messages": "Messages",
+      "cv": "CV",
+      "files": "Files"
+    },
+    "shell": {
+      "title": "Panel",
+      "subtitle": "Content management",
+      "navLabel": "Panel navigation",
+      "content": "Content",
+      "guest": "Guest",
+      "admin": "Administrator",
+      "readOnly": "Read only",
+      "fullAccess": "Full access",
+      "backToSite": "Back to site",
+      "logout": "Sign out",
+      "demo": "Demo mode · read only",
+      "comingSoon": "This view is waiting to be rebuilt from the mockup."
+    },
+    "dashboard": {
+      "subtitle": "Portfolio content at a glance",
+      "stats": {
+        "supported": {
+          "one": "{count} with ongoing support",
+          "few": "{count} with ongoing support",
+          "many": "{count} with ongoing support",
+          "other": "{count} with ongoing support"
+        },
+        "companies": {
+          "one": "company",
+          "few": "companies",
+          "many": "companies",
+          "other": "companies"
+        },
+        "positions": {
+          "one": "{count} position",
+          "few": "{count} positions",
+          "many": "{count} positions",
+          "other": "{count} positions"
+        },
+        "categories": {
+          "one": "in {count} category",
+          "few": "in {count} categories",
+          "many": "in {count} categories",
+          "other": "in {count} categories"
+        },
+        "unread": {
+          "one": "unread",
+          "few": "unread",
+          "many": "unread",
+          "other": "unread"
+        }
+      },
+      "messages": {
+        "title": "Recent messages",
+        "all": "Show all",
+        "noSubject": "(no subject)",
+        "unread": "Unread",
+        "empty": "No messages.",
+        "today": "today",
+        "yesterday": "yesterday"
+      },
+      "files": {
+        "title": "File storage"
+      }
     }
   },
   "notification": {

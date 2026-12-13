@@ -10,9 +10,12 @@
     </Transition>
     <LoadingSpinner v-if="loadingSpinner"></LoadingSpinner>
     <ConfirmDialog></ConfirmDialog>
-    <div class="main__container__app">
-      <Header v-if="navigationAdmin"></Header>
-      <AdminHeader v-else></AdminHeader>
+    <!-- Trasy panelu (meta.auth) mają własny szkielet z boczną nawigacją; reszta to strona publiczna. -->
+    <AdminShell v-if="adminRoute">
+      <router-view></router-view>
+    </AdminShell>
+    <div v-else class="main__container__app">
+      <Header></Header>
       <main>
         <router-view></router-view>
       </main>
@@ -24,16 +27,17 @@
 <script>
 import { ref, computed } from "vue";
 import { useStore } from "vuex";
+import { useRoute } from "vue-router";
 import Header from "./components/shared/site-header/SiteHeader.vue";
 import Footer from "./components/shared/site-footer/SiteFooter.vue";
-import AdminHeader from "./components/Header/Admin/Nav.vue";
+import AdminShell from "./components/shared/admin-shell/AdminShell.vue";
 import LoadingSpinner from "./components/util/LoadingSpinner.vue";
 import Notification from "./components/util/Notification.vue";
 import ConfirmDialog from "./components/util/ConfirmDialog.vue";
 export default {
   components: {
     Header,
-    AdminHeader,
+    AdminShell,
     LoadingSpinner,
     Notification,
     ConfirmDialog,
@@ -48,11 +52,10 @@ export default {
     const loadingSpinner = computed(() => {
       return store.getters["util/loadingSpinner"];
     });
-    const navigationAdmin = computed(() => {
-      return store.getters["util/loadNavigationAdmin"];
-    });
+    const route = useRoute();
+    const adminRoute = computed(() => route.meta.auth === true);
 
-    return { loadingSpinner, navigationAdmin, notificationBox };
+    return { loadingSpinner, adminRoute, notificationBox };
   },
 };
 </script>

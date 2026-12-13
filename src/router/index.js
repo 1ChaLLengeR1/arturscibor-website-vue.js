@@ -10,6 +10,9 @@ import Project from "../views/project/page.vue";
 import store from "../storage";
 
 //Admin Panel
+import AdminDashboard from "../views/admin/dashboard/page.vue";
+import AdminCv from "../views/admin/cv/page.vue";
+import AdminFiles from "../views/admin/files/page.vue";
 import AdminHome from "../views/admin/AdminHome.vue";
 import AdminTools from "../views/admin/AdminTools.vue";
 import AdminProjects from "../views/admin/AdminProjects.vue";
@@ -64,33 +67,51 @@ const router = createRouter({
       component: Project
     },
     {
+      name: "admindashboard",
+      path: "/admin-dashboard",
+      component: AdminDashboard,
+      meta: { auth: true },
+    },
+    {
       name: "adminhome",
-      path: "/admin_home",
+      path: "/admin-about",
       component: AdminHome,
       meta: { auth: true },
     },
     {
       name: "admintools",
-      path: "/admin_tools",
+      path: "/admin-tools",
       component: AdminTools,
       meta: { auth: true },
     },
     {
       name: "adminprojects",
-      path: "/adminprojects",
+      path: "/admin-projects",
       component: AdminProjects,
       meta: { auth: true },
     },
     {
       name: 'admincontact',
-      path:'/admincontact',
+      path: "/admin-messages",
       component: AdminContact,
       meta: {auth: true}
     },
     {
       name: "adminwork",
-      path: "/adminwork",
+      path: "/admin-experience",
       component: AdminWork,
+      meta: { auth: true },
+    },
+    {
+      name: "admincv",
+      path: "/admin-cv",
+      component: AdminCv,
+      meta: { auth: true },
+    },
+    {
+      name: "adminfiles",
+      path: "/admin-files",
+      component: AdminFiles,
       meta: { auth: true },
     },
     {
