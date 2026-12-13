@@ -19,6 +19,8 @@ const mutations: MutationTree<UtilState> = {
       information: payload.information,
       class: payload.class,
       offNotification: payload.offNotification,
+      type: payload.type ?? (payload.class ? "success" : "error"),
+      id: (state.notificationBox.id ?? 0) + 1,
     };
   },
 };

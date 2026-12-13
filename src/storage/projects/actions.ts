@@ -4,6 +4,7 @@ import {
   createProject,
   deleteProject,
   detachProjectImage,
+  reorderProjectImages,
   updateProject,
 } from "../../api/admin/projects/post";
 import { getProject, getProjectsCollection } from "../../api/projects/get";
@@ -113,6 +114,23 @@ const actions: ActionTree<ProjectsState, RootState> = {
       return;
     }
     notifySuccess(commit, "Usunięto zdjęcie.");
+    await dispatch("apiGetProjectsCollection", state.lang ?? undefined);
+  },
+
+  /**
+   * `fileIds` — wszystkie zdjęcia projektu w docelowej kolejności (pierwsze = okładka).
+   * Odpowiedź jest w domyślnym języku backendu, więc lista odświeża się w języku widoku.
+   */
+  async apiReorderProjectImages(
+    { commit, dispatch, state },
+    { projectId, fileIds }: { projectId: string; fileIds: string[] }
+  ) {
+    const result = await reorderProjectImages(projectId, { file_ids: fileIds });
+    if (result.status === "ERROR") {
+      notifyError(commit, result.data.message);
+      return;
+    }
+    notifySuccess(commit, "Zapisano kolejność zdjęć.");
     await dispatch("apiGetProjectsCollection", state.lang ?? undefined);
   },
 };

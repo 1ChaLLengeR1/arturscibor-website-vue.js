@@ -7,6 +7,10 @@ const getters: GetterTree<ContactState, RootState> = {
   collection(state): ContactResponseData[] {
     return state.collection;
   },
+  /** Liczone z aktualnie pobranej listy; łączną liczbę ma `dashboard/unreadCount`. */
+  unreadCount(state): number {
+    return state.collection.filter((item) => !item.is_read).length;
+  },
 };
 
 export default getters;

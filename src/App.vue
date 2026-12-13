@@ -3,8 +3,9 @@
     <Transition name="bounce">
       <Notification
         v-if="notificationBox.offNotification"
+        :key="notificationBox.id"
         :information="notificationBox.information"
-        :activeClass="notificationBox.class"
+        :type="notificationBox.type"
       ></Notification>
     </Transition>
     <LoadingSpinner v-if="loadingSpinner"></LoadingSpinner>

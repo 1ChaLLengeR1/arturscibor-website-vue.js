@@ -1,5 +1,6 @@
 import store from "../../storage";
 import { url_backend } from "@/app";
+import { GUEST_READ_ONLY_KEY, GUEST_READ_ONLY_MESSAGE } from "./guest";
 import type { ApiResult, HttpMethod, WriteRequestOptions } from "./types";
 
 function buildUrl(path: string): string {
@@ -54,6 +55,12 @@ async function sendRequest<DATA, ADDITIONALS = null, ERR_ADDITIONALS = null>(
   path: string,
   options: WriteRequestOptions
 ): Promise<ApiResult<DATA, ADDITIONALS, ERR_ADDITIONALS>> {
+  // Konto demo: backend i tak odrzuci każdy zapis z 403, więc nie wysyłamy zapytania.
+  // To wygoda dla interfejsu, nie zabezpieczenie — tym jest middleware backendu.
+  if (options.jwt && store.getters["auth/isGuest"]) {
+    return { ...errorResult(GUEST_READ_ONLY_KEY, GUEST_READ_ONLY_MESSAGE), status_code: 403 };
+  }
+
   let response: Response | undefined;
   try {
     const url = buildUrl(path);

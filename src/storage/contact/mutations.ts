@@ -6,6 +6,10 @@ const mutations: MutationTree<ContactState> = {
   setCollection(state, payload: ContactResponseData[]) {
     state.collection = payload;
   },
+  /** Podmienia jedną wiadomość na liście (np. po oznaczeniu jako przeczytanej). */
+  replaceContact(state, payload: ContactResponseData) {
+    state.collection = state.collection.map((item) => (item.id === payload.id ? payload : item));
+  },
 };
 
 export default mutations;

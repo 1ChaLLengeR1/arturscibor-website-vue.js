@@ -226,5 +226,10 @@
       "confirmDeleteProject": "Are you sure you want to delete the project \"{name}\" along with all its images?",
       "confirmRemoveImage": "Are you sure you want to remove this image from the gallery?"
     }
+  },
+  "notification": {
+    "close": "Close notification",
+    "guestTitle": "Preview mode",
+    "guestText": "The admin panel is intended for the administrator. The demo account lets you look around, but changes are not saved."
   }
 }

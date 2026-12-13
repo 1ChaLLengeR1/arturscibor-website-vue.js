@@ -3,10 +3,18 @@ export interface InformationObject {
   information: string;
 }
 
+/** `guest` = próba zapisu na koncie demo; treść bierze komponent z tłumaczeń. */
+export type NotificationType = "success" | "error" | "info" | "guest";
+
 export interface NotificationBox {
   information: string | null;
+  /** Stary przełącznik: true = sukces, false = błąd. Zostaje dla istniejących wywołań. */
   class: boolean | null;
   offNotification: boolean;
+  /** Pominięty = wynika z `class`. */
+  type?: NotificationType;
+  /** Rośnie z każdym powiadomieniem — klucz komponentu, żeby kolejne zrestartowało licznik. */
+  id?: number;
 }
 
 export interface ConfirmDialogState {

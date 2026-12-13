@@ -226,5 +226,10 @@
       "confirmDeleteProject": "Czy na pewno chcesz usunąć projekt „{name}” wraz ze wszystkimi jego zdjęciami?",
       "confirmRemoveImage": "Czy na pewno chcesz usunąć to zdjęcie z galerii?"
     }
+  },
+  "notification": {
+    "close": "Zamknij powiadomienie",
+    "guestTitle": "Tryb podglądu",
+    "guestText": "Panel administracyjny jest przeznaczony dla administratora. Konto demo pozwala wszystko obejrzeć, ale zmiany nie są zapisywane."
   }
 }

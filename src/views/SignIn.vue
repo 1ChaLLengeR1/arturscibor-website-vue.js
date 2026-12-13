@@ -42,7 +42,7 @@ import { useI18n } from "vue-i18n";
 import { login as apiLogin } from "../api/auth/post";
 import { useStore } from "vuex";
 import { useRouter } from "vue-router";
-import { notifyError } from "../storage/common/notify";
+import { notifyError, notifyGuestReadOnly } from "../storage/common/notify";
 
 export default {
   setup() {
@@ -71,6 +71,9 @@ export default {
 
       store.commit("util/navigationAdmin", false);
       store.commit("auth/loadTokens", result.data);
+      if (store.getters["auth/isGuest"]) {
+        notifyGuestReadOnly(store.commit);
+      }
       router.push({ name: "adminhome" });
     };
 
