@@ -28,32 +28,6 @@ const adminRoute = computed(() => route.meta.auth === true);
 </script>
 
 <style lang="scss">
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  text-decoration: none;
-  border: none;
-  outline: none;
-}
-
-html {
-  scrollbar-color: var(--color-primary) transparent;
-}
-
-::-webkit-scrollbar {
-  width: 10px;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background-color: var(--color-primary);
-  border-radius: 10px;
-}
-
 .site {
   display: flex;
   flex-direction: column;

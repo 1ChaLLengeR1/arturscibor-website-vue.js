@@ -9,7 +9,7 @@ Vue 3 + Vite: strona publiczna portfolio (PL/EN) i panel administracyjny. Fronte
 Makiety: Figma, plik „Portfolio". Przepisujemy widok po widoku na branchu `new-design-frontend`.
 
 - **Wszystkie widoki są już przepisane** na architekturę z tego pliku — strona publiczna, logowanie, 404 i cały panel. Nowy kod trzyma się tych samych zasad.
-- **Vuetify wychodzi z projektu.** W kodzie nie ma już żadnego komponentu `v-*` ani ikony `mdi-*` — tylko własne komponenty i ikony z Figmy. Został sam pakiet (`src/plugins/vuetify.js`, wtyczka w `vite.config.js`) z globalnym resetem CSS; przed jego usunięciem trzeba przenieść potrzebne reguły resetu do `App.vue` i obejrzeć widoki w przeglądarce.
+- **Bez bibliotek UI.** Vuetify i ikony `mdi` zostały usunięte — tylko własne komponenty i ikony z Figmy. Reset przeglądarki i ustawienia dokumentu są w `src/styles/base.scss`.
 
 ## Stack
 
@@ -43,7 +43,7 @@ src/
     admin/<sekcja>/          # get.ts, post.ts — endpointy panelu (typy w <sekcja>/types.ts)
   storage/<moduł>/           # moduł Vuex: index, state, getters, mutations, actions
     common/                  # notify.ts, fileUpload.ts, types.ts
-  styles/                    # tokens.scss (zmienne designu)
+  styles/                    # tokens.scss (zmienne designu), base.scss (reset i ustawienia dokumentu)
   assets/icons/              # ikony SVG pobrane z Figmy
   utils/                     # i18n, theme, markdown, formatery
   router/
@@ -73,7 +73,6 @@ src/
 - Semantyczny HTML i dostępność: `<button>` dla akcji, `<a>`/`<router-link>` dla nawigacji, `label` powiązany z polem, widoczny `:focus-visible`, `aria-*` tam, gdzie sam markup nie wystarcza.
 - Responsywność w komponencie (media queries / `clamp()`), bez nasłuchiwania `resize` w JS do przełączania układu.
 - **Najpierw `components/ui/`.** Przycisk, chip, ikona, link-akcja, pole formularza, lista wyboru, kropki poziomu, galeria zdjęć, treść z markdownu, karta panelu, okno modalne, strefa upuszczania plików, podgląd pliku, wiersz wgranego pliku, przełącznik segmentowy, przełącznik tak/nie, pole tagów, tabela panelu, kafel logo i miniatura zdjęcia mają już wspólne komponenty (`app-button`, `icon-button`, `text-button`, `app-chip`, `app-icon`, `form-field`, `level-dots`, `photo-gallery`, `markdown-content`, `app-card`, `app-dialog`, `file-dropzone`, `file-preview`, `file-row`, `segmented-control`, `toggle-switch`, `tag-input`, `data-table`, `logo-tile`, `image-thumb`). Nie stylować własnego `<button>` ani pigułki w komponencie podstrony — brakujący wariant dopisać do komponentu wspólnego. Własny markup zostaje tylko dla kontrolek jednorazowych (zakładki, przełącznik motywu).
-- Dopóki Vuetify jest w projekcie, jego globalne klasy (`text-button`, `text-h1`, `d-flex`…) kolidują z naszymi — nazwy klas sprawdzać pod tym kątem.
 
 ## Style i motywy
 
