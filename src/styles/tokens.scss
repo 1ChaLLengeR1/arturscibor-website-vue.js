@@ -13,8 +13,18 @@
   --color-primary: #3eaff7;
   --color-accent-text: #3eaff7;
   --color-on-primary: #1f242d;
+  --color-hex-fill: #323946;
 
   --shadow-card: 0 12px 36px 0 #1f242e1a;
+  // Szerokość treści: na bardzo szerokich ekranach treść przestaje się rozciągać
+  // i jest wyśrodkowana. 100rem = 1600 px treści z makiety (1920 − 2 × 160).
+  --content-max: 100rem;
+  // Margines boczny sekcji: rośnie z oknem do 160 px, a powyżej --content-max
+  // przejmuje resztę szerokości. Użycie: `padding-inline: var(--page-gutter)`.
+  --page-gutter: max(clamp(1.25rem, 8.33vw, 10rem), calc((100% - var(--content-max)) / 2));
+  // To samo dla nagłówka, który w makiecie jest szerszy od treści (margines 64 px).
+  --header-gutter: max(clamp(1.5rem, 3.33vw, 4rem), calc((100% - var(--content-max) - 12rem) / 2));
+
   // Wysokość nagłówka strony — do wyliczania wysokości sekcji na pełny ekran.
   --header-height: 5.5rem;
   --font-sans: "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -29,6 +39,7 @@
   --color-text-muted: #1f242dad;
   --color-text-faint: #1f242d59;
   --color-accent-text: #0f7bc2;
+  --color-hex-fill: #1f242d;
 }
 
 @media (max-width: 1199px) {

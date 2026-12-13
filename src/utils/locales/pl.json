@@ -5,22 +5,13 @@
     "confirmDeleteButton": "Usuń"
   },
   "home": {
-    "greeting": "Cześć, to Ja",
-    "name": "Artur Ścibor",
-    "iAm": "Jestem",
-    "roles": [
-      "Frontend Developerem",
-      "Backend Developerem",
-      "DevOps Developerem",
-      "Software Engineerem"
-    ],
-    "downloadCv": "Pobierz CV"
+    "downloadCv": "Pobierz CV",
+    "hero": {
+      "seeProjects": "Zobacz projekty"
+    }
   },
   "footer": {
     "copyright": "©Copyright {year} Artur Ścibor. Wszelakie prawa zastrzeżone."
-  },
-  "brand": {
-    "logo": "Portfolio."
   },
   "signin": {
     "eyebrow": "Panel zarządzania · demo",

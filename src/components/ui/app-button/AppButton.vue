@@ -1,0 +1,79 @@
+<template>
+  <component
+    :is="to ? 'router-link' : 'button'"
+    class="button"
+    :class="`button--${variant}`"
+    v-bind="to ? { to } : { type, disabled }"
+  >
+    <slot />
+    <AppIcon v-if="icon" :name="icon" />
+  </component>
+</template>
+
+<script setup lang="ts">
+import type { RouteLocationRaw } from "vue-router";
+import AppIcon from "../app-icon/AppIcon.vue";
+import type { IconName } from "../app-icon/icons";
+
+/** Figma: „Button / Primary" i „Button / Secondary". Z `to` renderuje się jako link. */
+withDefaults(
+  defineProps<{
+    variant?: "primary" | "secondary";
+    /** Ikona po prawej stronie etykiety. */
+    icon?: IconName;
+    to?: RouteLocationRaw;
+    type?: "button" | "submit";
+    disabled?: boolean;
+  }>(),
+  { variant: "primary", type: "button", disabled: false }
+);
+</script>
+
+<style lang="scss" scoped>
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.125rem 1.75rem;
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  border: 1.5px solid transparent;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: filter 0.15s, background-color 0.15s, border-color 0.15s, opacity 0.15s;
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  &--primary {
+    color: var(--color-on-primary);
+    background: var(--color-primary);
+
+    &:hover:not(:disabled) {
+      filter: brightness(1.08);
+    }
+  }
+
+  &--secondary {
+    color: var(--color-text);
+    background: transparent;
+    border-color: var(--color-text-faint);
+
+    &:hover:not(:disabled) {
+      border-color: var(--color-text-muted);
+      background: color-mix(in srgb, var(--color-text) 6%, transparent);
+    }
+  }
+}
+</style>

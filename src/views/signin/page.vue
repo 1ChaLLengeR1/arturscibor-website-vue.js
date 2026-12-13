@@ -27,7 +27,7 @@ if (store.getters["auth/isLoggedIn"]) {
   justify-content: space-between;
   gap: 4rem;
   min-height: calc(100vh - var(--header-height));
-  padding: 4rem clamp(1.25rem, 8.33vw, 10rem);
+  padding: 4rem var(--page-gutter);
   color: var(--color-text);
   background: var(--color-page);
   font-family: var(--font-sans);

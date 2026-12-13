@@ -1,7 +1,7 @@
 import { createRouter, createWebHistory } from "vue-router";
 
 //DefaultPanel
-import Home from "../views/Home.vue";
+import Home from "../views/home/page.vue";
 import Work from "../views/Work.vue";
 import Tools from "../views/Tools.vue";
 import Projects from "../views/Projects.vue";

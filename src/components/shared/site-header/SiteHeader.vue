@@ -104,7 +104,7 @@ $mobile: 1199px;
   align-items: center;
   gap: 2rem;
   height: var(--header-height);
-  padding-inline: clamp(1.5rem, 3.33vw, 4rem);
+  padding-inline: var(--header-gutter);
 }
 
 .header__side {
