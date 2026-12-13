@@ -62,7 +62,9 @@ $stack: 1099px;
   align-items: center;
   justify-content: space-between;
   gap: clamp(2rem, 4vw, 5rem);
-  min-height: calc(100vh - var(--header-height));
+  // Pełny ekran, ale nie więcej niż w makiecie (992 px) — na wysokich, pionowych
+  // monitorach hero nie rozciąga się w pustą przestrzeń.
+  min-height: min(calc(100vh - var(--header-height)), 62rem);
   padding: 0 var(--page-gutter);
   overflow: hidden;
   color: var(--color-text);
@@ -81,6 +83,7 @@ $stack: 1099px;
 .hero__photo {
   flex: 0 1 auto;
   width: min(45rem, 42vw, calc((100vh - var(--header-height)) * 720 / 992));
+  // Ramka zdjęcia jest wyższa od tekstu i to ona wyznacza wysokość sekcji.
   // Ramka zdjęcia ma u góry więcej pustego miejsca (190 px nad głową) niż na dole (52 px),
   // więc bez korekty sylwetka siedzi niżej niż tekst. Przesunięcie o połowę różnicy
   // (69 / 992 wysokości) ustawia ją w pionie na środku sekcji.

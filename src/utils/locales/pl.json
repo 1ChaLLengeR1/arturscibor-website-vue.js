@@ -8,6 +8,21 @@
     "downloadCv": "Pobierz CV",
     "hero": {
       "seeProjects": "Zobacz projekty"
+    },
+    "experience": {
+      "eyebrow": "Doświadczenie",
+      "title": "Gdzie pracowałem",
+      "lead": "Wybierz firmę, żeby zobaczyć stanowiska i zakres obowiązków.",
+      "companies": "Firmy",
+      "showMore": "Pokaż więcej",
+      "showLess": "Pokaż mniej",
+      "skillsMore": "+{count} umiejętności",
+      "positions": {
+        "one": "{count} stanowisko",
+        "few": "{count} stanowiska",
+        "many": "{count} stanowisk",
+        "other": "{count} stanowiska"
+      }
     }
   },
   "footer": {

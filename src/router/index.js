@@ -2,7 +2,6 @@ import { createRouter, createWebHistory } from "vue-router";
 
 //DefaultPanel
 import Home from "../views/home/page.vue";
-import Work from "../views/Work.vue";
 import Tools from "../views/Tools.vue";
 import Projects from "../views/Projects.vue";
 import Contact from "../views/Contact.vue";
@@ -34,9 +33,10 @@ const router = createRouter({
       component: Home,
     },
     {
+      // Doświadczenie jest sekcją strony głównej; stary adres i linki po nazwie dalej działają.
       name: "work",
       path: "/work",
-      component: Work,
+      redirect: { name: "pass", hash: "#experience" },
     },
     {
       name: "tools",
@@ -99,6 +99,16 @@ const router = createRouter({
       component: Page404,
     },
   ],
+  // Kotwica (`/#experience`) przewija do sekcji pod przyklejonym nagłówkiem;
+  // wstecz/dalej przywraca pozycję, a zwykła zmiana podstrony zaczyna od góry.
+  scrollBehavior(to, from, savedPosition) {
+    if (savedPosition) return savedPosition;
+    if (to.hash) {
+      const header = document.querySelector("header");
+      return { el: to.hash, top: header ? header.offsetHeight : 0, behavior: "smooth" };
+    }
+    return { top: 0 };
+  },
   linkActiveClass: "active-link",
   linkExactActiveClass: "exact-active-link",
 });

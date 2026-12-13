@@ -8,6 +8,21 @@
     "downloadCv": "Download CV",
     "hero": {
       "seeProjects": "See projects"
+    },
+    "experience": {
+      "eyebrow": "Experience",
+      "title": "Where I have worked",
+      "lead": "Pick a company to see the positions and responsibilities.",
+      "companies": "Companies",
+      "showMore": "Show more",
+      "showLess": "Show less",
+      "skillsMore": "+{count} skills",
+      "positions": {
+        "one": "{count} position",
+        "few": "{count} positions",
+        "many": "{count} positions",
+        "other": "{count} positions"
+      }
     }
   },
   "footer": {

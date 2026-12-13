@@ -8,9 +8,8 @@ import { LOCALE_STORAGE_KEY, SUPPORTED_LOCALES, type SupportedLocale } from "@/u
  * po stronie API, więc po zmianie języka trzeba je pobrać ponownie dla bieżącej trasy.
  */
 const LANG_REFRESH_ACTIONS: Record<string, string[]> = {
-  pass: ["aboutme/apiGetAboutMe"],
-  home: ["aboutme/apiGetAboutMe"],
-  work: ["work/apiGetWorkCollection"],
+  pass: ["aboutme/apiGetAboutMe", "work/apiGetWorkCollection"],
+  home: ["aboutme/apiGetAboutMe", "work/apiGetWorkCollection"],
   tools: ["tools/apiGetToolsCollection"],
   projects: ["projects/apiGetProjectsCollection"],
 };

@@ -8,10 +8,13 @@
       <nav class="header__nav" :aria-label="t('nav.main')">
         <router-link
           v-for="link in SITE_NAV_LINKS"
-          :key="link.routeName"
+          :key="link.labelKey"
           class="header__link"
-          :class="{ 'header__link--accent': link.accent }"
-          :to="{ name: link.routeName }"
+          :class="{ 'header__link--accent': link.accent, 'header__link--active': isActive(link) }"
+          :to="{ name: link.routeName, hash: link.hash }"
+          active-class=""
+          exact-active-class=""
+          :aria-current="isActive(link) ? 'page' : undefined"
         >
           {{ t(link.labelKey) }}
         </router-link>
@@ -40,10 +43,13 @@
       <nav class="header__panel-nav" :aria-label="t('nav.main')">
         <router-link
           v-for="link in SITE_NAV_LINKS"
-          :key="link.routeName"
+          :key="link.labelKey"
           class="header__link header__link--panel"
-          :class="{ 'header__link--accent': link.accent }"
-          :to="{ name: link.routeName }"
+          :class="{ 'header__link--accent': link.accent, 'header__link--active': isActive(link) }"
+          :to="{ name: link.routeName, hash: link.hash }"
+          active-class=""
+          exact-active-class=""
+          :aria-current="isActive(link) ? 'page' : undefined"
         >
           {{ t(link.labelKey) }}
         </router-link>
@@ -63,7 +69,7 @@ import { useRoute } from "vue-router";
 import LanguageSwitch from "../language-switch/LanguageSwitch.vue";
 import SiteLogo from "../site-logo/SiteLogo.vue";
 import ThemeSwitch from "../theme-switch/ThemeSwitch.vue";
-import { SITE_NAV_LINKS } from "./nav-links";
+import { HOME_ROUTE, SITE_NAV_LINKS, type SiteNavLink } from "./nav-links";
 
 const { t } = useI18n();
 const route = useRoute();
@@ -76,6 +82,15 @@ watch(
     menuOpen.value = false;
   }
 );
+
+// Linki do sekcji strony głównej wskazują tę samą trasę, więc o stanie aktywnym
+// decyduje kotwica, a nie klasy routera.
+function isActive(link: SiteNavLink): boolean {
+  if (link.hash) {
+    return (route.name === HOME_ROUTE || route.name === "home") && route.hash === link.hash;
+  }
+  return route.name === link.routeName && !route.hash;
+}
 
 function onKeydown(event: KeyboardEvent): void {
   if (event.key === "Escape") menuOpen.value = false;
@@ -154,11 +169,11 @@ $mobile: 1199px;
 
   &:hover,
   &--accent,
-  &.exact-active-link {
+  &--active {
     color: var(--color-accent-text);
   }
 
-  &.exact-active-link::after {
+  &--active::after {
     opacity: 1;
   }
 
