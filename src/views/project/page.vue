@@ -1,16 +1,16 @@
 <template>
   <div class="project">
-    <main v-if="project" class="project__main">
+    <div v-if="project" class="project__main">
       <ProjectIntro :project="project" />
       <ProjectDetails :project="project" />
-    </main>
+    </div>
 
-    <main v-else-if="status === 'missing'" class="project__missing">
+    <div v-else-if="status === 'missing'" class="project__missing">
       <p class="project__missing-text">{{ t("project.notFound") }}</p>
       <AppButton variant="secondary" :to="{ name: 'pass', hash: '#projects' }">
         {{ t("project.back") }}
       </AppButton>
-    </main>
+    </div>
 
     <ProjectMore v-if="project && others.length" :projects="others" />
   </div>

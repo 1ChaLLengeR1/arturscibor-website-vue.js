@@ -32,7 +32,6 @@ const actions: ActionTree<AuthState, RootState> = {
   async apiRestoreSession({ commit }): Promise<boolean> {
     const storedUser = readStoredUser();
     if (!storedUser) {
-      commit("util/navigationAdmin", true, { root: true });
       return false;
     }
 
@@ -42,20 +41,17 @@ const actions: ActionTree<AuthState, RootState> = {
     });
 
     if (result.status === "ERROR") {
-      commit("util/navigationAdmin", true, { root: true });
       commit("logout");
       return false;
     }
 
     commit("loadTokens", result.data);
-    commit("util/navigationAdmin", false, { root: true });
     return true;
   },
 
-  /** Czyści sesję i przełącza nagłówek z powrotem na publiczny - jedyne poprawne miejsce do wylogowania. */
+  /** Czyści sesję — jedyne poprawne miejsce do wylogowania. */
   apiLogout({ commit }) {
     commit("logout");
-    commit("util/navigationAdmin", true, { root: true });
   },
 };
 

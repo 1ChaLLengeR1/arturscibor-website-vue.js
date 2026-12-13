@@ -45,7 +45,8 @@ import { useI18n } from "vue-i18n";
 import type { WorkResponseData } from "@/api/work/types";
 import SectionHeading from "@/components/shared/section-heading/SectionHeading.vue";
 import type { SupportedLocale } from "@/utils/workDuration";
-import { companySpan, sortCompanies, spanDuration } from "../../_lib/experience";
+import { sortCompanies } from "@/utils/work";
+import { companySpan, spanDuration } from "../../_lib/experience";
 import ExperienceCompany from "./ExperienceCompany.vue";
 
 const props = defineProps<{ companies: WorkResponseData[] }>();

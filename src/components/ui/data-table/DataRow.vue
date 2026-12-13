@@ -3,7 +3,7 @@
     class="row"
     :class="{ 'row--head': head, 'row--selected': selected }"
     role="row"
-    :aria-selected="head ? undefined : selected"
+    :aria-current="selected ? 'true' : undefined"
   >
     <slot />
   </div>
@@ -26,7 +26,9 @@ withDefaults(defineProps<{ head?: boolean; selected?: boolean }>(), {
   padding: 0.875rem var(--card-gutter);
   font-size: 0.9375rem;
   border-top: 1px solid var(--color-border);
-  transition: background-color 0.15s;
+  transition:
+    background-color 0.15s,
+    opacity 0.15s;
 
   &--head {
     padding-block: 0.75rem;

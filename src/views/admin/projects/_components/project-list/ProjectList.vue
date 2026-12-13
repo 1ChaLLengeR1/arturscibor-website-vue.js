@@ -21,7 +21,7 @@
 
       <DataRow v-for="project in projects" :key="project.id" :selected="project.id === selectedId">
         <div role="cell" data-cell="main">
-          <ProjectThumb :src="resolveFileUrl(project.images[0]?.url)" />
+          <ImageThumb :src="resolveFileUrl(project.images[0]?.url)" />
           <span class="projects-table__name">{{ project.name }}</span>
         </div>
         <span v-if="project.project_type" role="cell">
@@ -75,9 +75,9 @@ import AppChip from "@/components/ui/app-chip/AppChip.vue";
 import DataRow from "@/components/ui/data-table/DataRow.vue";
 import DataTable from "@/components/ui/data-table/DataTable.vue";
 import IconButton from "@/components/ui/icon-button/IconButton.vue";
+import ImageThumb from "@/components/ui/image-thumb/ImageThumb.vue";
 import { resolveFileUrl } from "@/utils/url";
 import { periodLabel } from "../../_lib/project-options";
-import ProjectThumb from "../project-thumb/ProjectThumb.vue";
 
 // Proporcje kolumn z makiety (reszta / 200 / 180 / 240 / 140 / 130 / 96 px przy pełnej szerokości).
 const COLUMNS = "minmax(11rem, 1.9fr) 1fr 1.1fr 1.2fr 0.7fr 0.65fr 5.5rem";

@@ -13,10 +13,6 @@ const getters: GetterTree<CvState, RootState> = {
   uploading(state): boolean {
     return state.uploading;
   },
-  /** Polska wersja — dla starego formularza „O mnie", do czasu jego przepisania. */
-  current(state): CurriculumVitaeResponseData | null {
-    return state.items.find((item) => item.lang === "pl") ?? null;
-  },
 };
 
 export default getters;

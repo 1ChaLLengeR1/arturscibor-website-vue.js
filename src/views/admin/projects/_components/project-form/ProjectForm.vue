@@ -154,8 +154,11 @@
         />
       </div>
 
-      <ProjectImagesField
+      <ImagesUploadField
+        id="project-images"
         class="form__images"
+        :label="t('admin.projects.form.images')"
+        :first-note="t('admin.projects.form.imageCover')"
         :current="currentImages"
         :pending="pendingImages"
         :busy="busy"
@@ -180,6 +183,7 @@
 import { computed } from "vue";
 import { useI18n } from "vue-i18n";
 import type { ProjectImageData } from "@/api/projects/types";
+import ImagesUploadField from "@/components/shared/images-upload-field/ImagesUploadField.vue";
 import ContentLanguageSwitch from "@/components/shared/content-language-switch/ContentLanguageSwitch.vue";
 import AppButton from "@/components/ui/app-button/AppButton.vue";
 import AppCard from "@/components/ui/app-card/AppCard.vue";
@@ -196,7 +200,6 @@ import {
   PROJECT_TYPES,
   type ProjectDraft,
 } from "../../_lib/project-options";
-import ProjectImagesField from "./ProjectImagesField.vue";
 
 const FORM_ID = "project-form";
 

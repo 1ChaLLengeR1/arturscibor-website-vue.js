@@ -9,9 +9,6 @@ const getters: GetterTree<AuthState, RootState> = {
   isLoggedIn(state): boolean {
     return state.optionsTokens.access_token !== null;
   },
-  isAdmin(state): boolean {
-    return state.optionsTokens.type === "admin";
-  },
   /** Konto demo: panel tylko do podglądu, każdy zapis jest blokowany. */
   isGuest(state): boolean {
     return state.optionsTokens.type === "guest";

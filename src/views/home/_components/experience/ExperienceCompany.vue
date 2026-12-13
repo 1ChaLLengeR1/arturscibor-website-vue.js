@@ -34,13 +34,9 @@ import { useI18n } from "vue-i18n";
 import type { WorkResponseData } from "@/api/work/types";
 import { pluralForm } from "@/utils/plural";
 import { resolveFileUrl } from "@/utils/url";
+import { sortPositions } from "@/utils/work";
 import type { SupportedLocale } from "@/utils/workDuration";
-import {
-  companySpan,
-  sortPositions,
-  spanDuration,
-  spanRange,
-} from "../../_lib/experience";
+import { companySpan, spanDuration, spanRange } from "../../_lib/experience";
 import ExperiencePosition from "./ExperiencePosition.vue";
 
 const props = defineProps<{ company: WorkResponseData }>();

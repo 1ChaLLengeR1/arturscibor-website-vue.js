@@ -1,6 +1,5 @@
 {
   "common": {
-    "loading": "Loading...",
     "cancel": "Cancel",
     "confirmDeleteButton": "Delete"
   },
@@ -124,10 +123,6 @@
     "tools": "Tools",
     "projects": "Projects",
     "contact": "Contact",
-    "signin": "Sign in",
-    "logout": "Log out!",
-    "navigationPanel": "Navigation Panel",
-    "adminPanel": "Admin Panel",
     "themeLight": "Light",
     "themeDark": "Dark",
     "themeAuto": "Auto",
@@ -193,25 +188,60 @@
         "pending": "{size} · will be uploaded on save",
         "remove": "Remove logo",
         "clear": "Undo file selection"
+      },
+      "imagesField": {
+        "dropTitle": "Drag files here or click to choose",
+        "hint": "{formats}, up to {size} MB.",
+        "locked": "Demo account — uploading is disabled.",
+        "order": "Order: {order}",
+        "pending": "will be uploaded on save",
+        "fallback": "Photo",
+        "remove": "Remove photo",
+        "clear": "Undo file selection"
       }
     },
-    "aboutme": {
-      "infoTitle": "Information",
-      "fullName": "Full name",
-      "fullNameHint": "This field isn't translated — shared between both languages",
-      "jobTitle": "Job title ({lang})",
-      "description": "Description ({lang})",
-      "save": "Save!",
-      "photosTitle": "Photos",
-      "photoPreview": "Photo preview",
-      "delete": "Delete",
-      "uploadPhoto": "Upload a photo!",
-      "addPhoto": "Add photo",
-      "cvTitle": "CV",
-      "cvPreview": "Preview current CV",
-      "uploadCv": "Upload CV!",
-      "updateCv": "Update CV!",
-      "confirmDeletePhoto": "Are you sure you want to delete this photo?"
+    "about": {
+      "subtitle": "Hero and “About me” section content",
+      "save": "Save changes",
+      "saving": "Saving…",
+      "hero": {
+        "title": "Hero",
+        "subtitle": "Name, job title, headline and photo at the top of the page",
+        "name": "Full name",
+        "jobTitle": "Job title",
+        "headline": "Headline (**text** is highlighted, Enter breaks the line)",
+        "shortDescription": "Short description",
+        "images": "Photos",
+        "imageHero": "hero photo"
+      },
+      "card": {
+        "createTitle": "New card",
+        "editTitle": "Edit card",
+        "subtitleHint": "Hexagon cards in the “About me” section",
+        "icon": "Icon",
+        "title": "Title",
+        "subtitle": "Subtitle",
+        "order": "Order",
+        "description": "Description (up to about 110 characters)",
+        "save": "Save card"
+      },
+      "cards": {
+        "title": "“About me” cards",
+        "add": "Add card",
+        "empty": "There are no cards yet."
+      },
+      "body": {
+        "title": "Long description (markdown)",
+        "subtitle": "The body_markdown field — not shown on the site in the new design",
+        "content": "Content"
+      },
+      "actions": {
+        "edit": "Edit card “{name}”",
+        "delete": "Delete card “{name}”",
+        "deleteLocked": "Deleting is unavailable on the demo account"
+      },
+      "confirmDeleteCard": "Are you sure you want to delete the card “{name}”?",
+      "confirmRemoveImage": "Are you sure you want to remove this photo?"
     },
     "experience": {
       "subtitle": "Companies and positions in the “Experience” section",
@@ -352,15 +382,7 @@
         "addTechnology": "Add…",
         "removeTechnology": "Remove technology: {name}",
         "images": "Project photos",
-        "dropTitle": "Drag files here or click to choose",
-        "hint": "{formats}, up to {size} MB.",
-        "locked": "Demo account — uploading is disabled.",
-        "imageOrder": "Order: {order}",
         "imageCover": "cover",
-        "imagePending": "will be uploaded on save",
-        "imageFallback": "Photo",
-        "removeImage": "Remove photo",
-        "clearImage": "Undo file selection",
         "save": "Save changes",
         "create": "Add project",
         "saving": "Saving…"
@@ -650,11 +672,9 @@
       "messageSent": "Message sent.",
       "messageDeleted": "Message deleted.",
       "saved": "Changes saved.",
-      "orderSaved": "Order saved.",
       "photoAdded": "Photo added.",
       "photosAdded": "Photos added: {count}.",
       "photoDeleted": "Photo deleted.",
-      "photoOrderSaved": "Photo order saved.",
       "cardAdded": "Card added.",
       "cardDeleted": "Card deleted.",
       "fileAdded": "File added.",
@@ -695,5 +715,10 @@
       "loginFailed": "Could not sign in.",
       "loginInvalid": "Invalid login or password."
     }
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "The page you are looking for does not exist or has been moved. Check the address or go back to the home page.",
+    "back": "Back to the home page"
   }
 }

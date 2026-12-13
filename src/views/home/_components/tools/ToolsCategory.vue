@@ -21,14 +21,14 @@
           </span>
           <span class="category__name">{{ tool.name }}</span>
           <LevelDots
-            v-if="toolLevel(tool.progress) !== null"
-            :level="toolLevel(tool.progress)!"
+            v-if="skillLevel(tool.progress) !== null"
+            :level="skillLevel(tool.progress)!"
             :label="levelLabel(tool)"
           />
         </button>
 
         <div v-if="tool.id === openId" :id="`tool-${tool.id}`" class="category__details">
-          <p v-if="toolLevel(tool.progress) !== null" class="category__level">{{ levelLabel(tool) }}</p>
+          <p v-if="skillLevel(tool.progress) !== null" class="category__level">{{ levelLabel(tool) }}</p>
           <MarkdownContent v-if="tool.information" size="sm" :html="renderMarkdown(tool.information)" />
           <TextButton v-if="tool.link" class="category__link" icon="external" icon-end :href="tool.link">
             {{ t("home.tools.more") }}
@@ -48,7 +48,8 @@ import TextButton from "@/components/ui/text-button/TextButton.vue";
 import { renderMarkdown } from "@/utils/markdown";
 import { getSkillLevelBand } from "@/utils/skillLevel";
 import { resolveFileUrl } from "@/utils/url";
-import { toolLevel, type ToolGroup } from "../../_lib/tools";
+import { skillLevel } from "@/utils/skillLevel";
+import type { ToolGroup } from "../../_lib/tools";
 
 defineProps<{
   group: ToolGroup;

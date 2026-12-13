@@ -17,6 +17,7 @@ const HOME_ACTIONS = [
 const LANG_REFRESH_ACTIONS: Record<string, string[]> = {
   pass: HOME_ACTIONS,
   home: HOME_ACTIONS,
+  adminhome: ["aboutme/apiGetAboutMe", "aboutme/apiGetAboutMeCards"],
   admintools: ["tools/apiGetToolsCollection"],
   adminprojects: ["projects/apiGetProjectsCollection"],
   adminwork: ["work/apiGetWorkCollection"],

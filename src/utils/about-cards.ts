@@ -13,6 +13,9 @@ const CARD_ICONS: Record<string, IconName> = {
   pen: "pen",
 };
 
+/** Klucze ikon do wyboru w panelu. */
+export const CARD_ICON_KEYS = Object.keys(CARD_ICONS);
+
 export function cardIcon(key: string): IconName | null {
   return CARD_ICONS[key] ?? null;
 }

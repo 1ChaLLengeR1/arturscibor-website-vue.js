@@ -1,20 +1,11 @@
-export interface InformationObject {
-  error: string;
-  information: string;
-}
-
 /** `guest` = próba zapisu na koncie demo; treść bierze komponent z tłumaczeń. */
-export type NotificationType = "success" | "error" | "info" | "guest";
+export type NotificationType = "success" | "error" | "guest";
 
-export interface NotificationBox {
-  information: string | null;
-  /** Stary przełącznik: true = sukces, false = błąd. Zostaje dla istniejących wywołań. */
-  class: boolean | null;
-  offNotification: boolean;
-  /** Pominięty = wynika z `class`. */
-  type?: NotificationType;
+export interface NotificationState {
+  type: NotificationType;
+  message: string;
   /** Rośnie z każdym powiadomieniem — klucz komponentu, żeby kolejne zrestartowało licznik. */
-  id?: number;
+  id: number;
 }
 
 export interface ConfirmDialogState {
@@ -24,10 +15,10 @@ export interface ConfirmDialogState {
 }
 
 export interface UtilState {
-  loadingSpinner: boolean;
-  navigationAdmin: boolean;
-  informationObject: InformationObject | null;
-  notificationBox: NotificationBox;
+  /** Powiadomienie na ekranie albo `null`. */
+  notification: NotificationState | null;
+  /** Licznik identyfikatorów powiadomień. */
+  notificationSeq: number;
   confirmDialog: ConfirmDialogState | null;
   /** Kotwica (z `#`) sekcji strony głównej widocznej na ekranie; `null` = hero albo inna podstrona. */
   activeSection: string | null;
@@ -35,14 +26,8 @@ export interface UtilState {
 
 export function state(): UtilState {
   return {
-    loadingSpinner: false,
-    navigationAdmin: true,
-    informationObject: null,
-    notificationBox: {
-      information: null,
-      class: null,
-      offNotification: false,
-    },
+    notification: null,
+    notificationSeq: 0,
     confirmDialog: null,
     activeSection: null,
   };

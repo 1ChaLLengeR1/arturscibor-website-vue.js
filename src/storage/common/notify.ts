@@ -9,11 +9,7 @@ type MessageParams = Record<string, unknown>;
 const { t, te } = i18n.global;
 
 function notify(commit: Commit, type: NotificationType, message: string): void {
-  commit(
-    "util/notificationBox",
-    { information: message, class: type === "success", offNotification: true, type },
-    { root: true }
-  );
+  commit("util/showNotification", { type, message }, { root: true });
 }
 
 /**
@@ -40,10 +36,6 @@ export function notifyError(commit: Commit, error: ApiErrorData | string): void 
 /** `key` to klucz tłumaczenia (np. `notify.success.saved`), `params` — jego parametry. */
 export function notifySuccess(commit: Commit, key: string, params: MessageParams = {}): void {
   notify(commit, "success", t(key, params));
-}
-
-export function notifyInfo(commit: Commit, key: string, params: MessageParams = {}): void {
-  notify(commit, "info", t(key, params));
 }
 
 export function notifyGuestReadOnly(commit: Commit): void {

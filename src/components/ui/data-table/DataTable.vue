@@ -1,5 +1,11 @@
 <template>
-  <div class="table" role="table" :aria-label="label" :style="{ '--table-columns': columns }">
+  <div
+    class="table"
+    role="table"
+    :aria-label="label"
+    :aria-busy="busy"
+    :style="{ '--table-columns': columns }"
+  >
     <DataRow v-if="$slots.head" head>
       <slot name="head" />
     </DataRow>
@@ -20,19 +26,28 @@ import DataRow from "./DataRow.vue";
  * przyciski po prawej, `data-label="…"` — podpis pokazywany w kafelku przed wartością,
  * `data-empty` — pusta wartość („—"), w kafelku ukrywana.
  */
-defineProps<{
-  /** Nazwa tabeli dla czytników ekranu. */
-  label: string;
-  /** Szerokości kolumn — wartość `grid-template-columns`. */
-  columns: string;
-  /** Tekst pokazywany pod nagłówkami, gdy nie ma wierszy. */
-  empty?: string;
-}>();
+withDefaults(
+  defineProps<{
+    /** Nazwa tabeli dla czytników ekranu. */
+    label: string;
+    /** Szerokości kolumn — wartość `grid-template-columns`. */
+    columns: string;
+    /** Tekst pokazywany pod nagłówkami, gdy nie ma wierszy. */
+    empty?: string;
+    /** Trwa pobieranie nowych wierszy — obecne są przygaszone. */
+    busy?: boolean;
+  }>(),
+  { busy: false }
+);
 </script>
 
 <style lang="scss" scoped>
 .table {
   container-type: inline-size;
+}
+
+.table[aria-busy="true"] :deep(.row:not(.row--head)) {
+  opacity: 0.55;
 }
 
 .table__empty {

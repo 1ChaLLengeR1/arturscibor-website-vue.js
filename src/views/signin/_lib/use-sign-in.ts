@@ -34,7 +34,6 @@ export function useSignIn() {
       return;
     }
 
-    store.commit("util/navigationAdmin", false);
     store.commit("auth/loadTokens", result.data);
     if (store.getters["auth/isGuest"]) {
       notifyGuestReadOnly(store.commit);

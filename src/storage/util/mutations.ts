@@ -1,5 +1,5 @@
 import type { MutationTree } from "vuex";
-import type { ConfirmDialogState, InformationObject, NotificationBox, UtilState } from "./state";
+import type { ConfirmDialogState, NotificationType, UtilState } from "./state";
 
 const mutations: MutationTree<UtilState> = {
   confirmDialog(state, payload: ConfirmDialogState | null) {
@@ -8,23 +8,13 @@ const mutations: MutationTree<UtilState> = {
   activeSection(state, payload: string | null) {
     state.activeSection = payload;
   },
-  loadingSpinner(state, payload: boolean) {
-    state.loadingSpinner = payload;
+  /** Pokazuje powiadomienie; kolejne zastępuje poprzednie. */
+  showNotification(state, payload: { type: NotificationType; message: string }) {
+    state.notificationSeq += 1;
+    state.notification = { ...payload, id: state.notificationSeq };
   },
-  navigationAdmin(state, payload: boolean) {
-    state.navigationAdmin = payload;
-  },
-  informationObject(state, payload: InformationObject | null) {
-    state.informationObject = payload;
-  },
-  notificationBox(state, payload: NotificationBox) {
-    state.notificationBox = {
-      information: payload.information,
-      class: payload.class,
-      offNotification: payload.offNotification,
-      type: payload.type ?? (payload.class ? "success" : "error"),
-      id: (state.notificationBox.id ?? 0) + 1,
-    };
+  hideNotification(state) {
+    state.notification = null;
   },
 };
 

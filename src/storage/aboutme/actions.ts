@@ -11,8 +11,9 @@ import {
 import { getAboutMe } from "../../api/aboutme/get";
 import type {
   AboutMeCardCreatePayload,
+  AboutMeCardData,
   AboutMeCardUpdatePayload,
-  AboutMeImageAttachPayload,
+  AboutMeResponseData,
   AboutMeUpdatePayload,
 } from "../../api/aboutme/types";
 import { uploadFileHandshake } from "../common/fileUpload";
@@ -31,52 +32,80 @@ const actions: ActionTree<AboutMeState, RootState> = {
     commit("setAboutMe", result.data);
   },
 
-  async apiUpdateAboutMe({ commit }, payload: AboutMeUpdatePayload) {
-    const result = await updateAboutMe(payload);
-    if (result.status === "ERROR") {
-      notifyError(commit, result.data);
-      return;
+  /**
+   * Dane „O mnie" w podanych językach (API zwraca tłumaczone pola tylko w jednym naraz).
+   * Nie zmienia store'u. `null`, gdy któregoś języka nie udało się pobrać.
+   */
+  async apiGetAboutMeTranslations(
+    { commit },
+    langs: string[]
+  ): Promise<Record<string, AboutMeResponseData | null> | null> {
+    const results = await Promise.all(langs.map((lang) => getAboutMe(lang)));
+    const translations: Record<string, AboutMeResponseData | null> = {};
+    for (const [index, result] of results.entries()) {
+      if (result.status === "ERROR") {
+        notifyError(commit, result.data);
+        return null;
+      }
+      translations[langs[index]] = result.data ?? null;
+    }
+    return translations;
+  },
+
+  /**
+   * Zapisuje dane „O mnie" — po jednym zapytaniu na język treści (backend aktualizuje
+   * tłumaczenie wskazane przez `language_code`). Zwraca true, gdy zapisały się wszystkie.
+   */
+  async apiSaveAboutMe(
+    { commit, dispatch, state },
+    payloads: AboutMeUpdatePayload[]
+  ): Promise<boolean> {
+    for (const payload of payloads) {
+      const result = await updateAboutMe(payload);
+      if (result.status === "ERROR") {
+        notifyError(commit, result.data);
+        return false;
+      }
     }
     notifySuccess(commit, "notify.success.saved");
-    commit("setAboutMe", result.data);
+    await dispatch("apiGetAboutMe", state.lang ?? undefined);
+    return true;
   },
 
-  async apiAttachAboutMeImage({ commit }, payload: AboutMeImageAttachPayload) {
-    const result = await attachAboutMeImage(payload);
-    if (result.status === "ERROR") {
-      notifyError(commit, result.data);
-      return;
+  /**
+   * Wgrywa zdjęcia po kolei (handshake uploadu + dopięcie) i odświeża dane. Zatrzymuje się
+   * na pierwszym błędzie — zwraca true, gdy weszły wszystkie.
+   */
+  async apiUploadAboutMeImages({ commit, dispatch, state }, files: File[]): Promise<boolean> {
+    let uploaded = 0;
+    for (const file of files) {
+      const fileId = await uploadFileHandshake(commit, file, {
+        directory: "aboutme",
+        file_type: "photo",
+      });
+      if (!fileId) break;
+      const result = await attachAboutMeImage({ file_id: fileId });
+      if (result.status === "ERROR") {
+        notifyError(commit, result.data);
+        break;
+      }
+      uploaded += 1;
     }
-    notifySuccess(commit, "notify.success.photoAdded");
-    commit("setAboutMe", result.data);
+    if (uploaded === 1) notifySuccess(commit, "notify.success.photoAdded");
+    if (uploaded > 1) notifySuccess(commit, "notify.success.photosAdded", { count: uploaded });
+    if (uploaded > 0) await dispatch("apiGetAboutMe", state.lang ?? undefined);
+    return uploaded === files.length;
   },
 
-  async apiDetachAboutMeImage({ commit }, fileId: string) {
+  async apiDetachAboutMeImage({ commit, dispatch, state }, fileId: string): Promise<boolean> {
     const result = await detachAboutMeImage(fileId);
     if (result.status === "ERROR") {
       notifyError(commit, result.data);
-      return;
+      return false;
     }
     notifySuccess(commit, "notify.success.photoDeleted");
-    commit("setAboutMe", result.data);
-  },
-
-  /** Handshake uploadu (init -> upload -> confirm) + dopięcie do AboutMe. */
-  async apiUploadAboutMeImage({ commit }, file: File) {
-    const fileId = await uploadFileHandshake(commit, file, {
-      directory: "aboutme",
-      file_type: "photo",
-    });
-    if (!fileId) return;
-
-    const attachResult = await attachAboutMeImage({ file_id: fileId });
-    if (attachResult.status === "ERROR") {
-      notifyError(commit, attachResult.data);
-      return;
-    }
-
-    notifySuccess(commit, "notify.success.photoAdded");
-    commit("setAboutMe", attachResult.data);
+    await dispatch("apiGetAboutMe", state.lang ?? undefined);
+    return true;
   },
 
   async apiGetAboutMeCards({ commit }, lang?: string) {
@@ -89,60 +118,63 @@ const actions: ActionTree<AboutMeState, RootState> = {
     commit("setCards", result.data ?? []);
   },
 
-  async apiCreateAboutMeCard({ commit, dispatch }, payload: AboutMeCardCreatePayload) {
+  /** Karty w podanych językach, bez zmiany store'u. `null`, gdy któregoś nie udało się pobrać. */
+  async apiGetAboutMeCardTranslations(
+    { commit },
+    langs: string[]
+  ): Promise<Record<string, AboutMeCardData[]> | null> {
+    const results = await Promise.all(langs.map((lang) => getAboutMeCardCollection(lang)));
+    const translations: Record<string, AboutMeCardData[]> = {};
+    for (const [index, result] of results.entries()) {
+      if (result.status === "ERROR") {
+        notifyError(commit, result.data);
+        return null;
+      }
+      translations[langs[index]] = result.data ?? [];
+    }
+    return translations;
+  },
+
+  async apiCreateAboutMeCard(
+    { commit, dispatch },
+    payload: AboutMeCardCreatePayload
+  ): Promise<boolean> {
     const result = await createAboutMeCard(payload);
     if (result.status === "ERROR") {
       notifyError(commit, result.data);
-      return;
+      return false;
     }
     notifySuccess(commit, "notify.success.cardAdded");
     await dispatch("refreshCards");
+    return true;
   },
 
+  /** Zapisuje kartę — po jednym zapytaniu na język treści. True, gdy zapisały się wszystkie. */
   async apiUpdateAboutMeCard(
     { commit, dispatch },
-    { cardId, payload }: { cardId: string; payload: AboutMeCardUpdatePayload }
-  ) {
-    const result = await updateAboutMeCard(cardId, payload);
-    if (result.status === "ERROR") {
-      notifyError(commit, result.data);
-      return;
+    { cardId, payloads }: { cardId: string; payloads: AboutMeCardUpdatePayload[] }
+  ): Promise<boolean> {
+    for (const payload of payloads) {
+      const result = await updateAboutMeCard(cardId, payload);
+      if (result.status === "ERROR") {
+        notifyError(commit, result.data);
+        return false;
+      }
     }
     notifySuccess(commit, "notify.success.saved");
     await dispatch("refreshCards");
+    return true;
   },
 
-  async apiDeleteAboutMeCard({ commit, dispatch }, cardId: string) {
+  async apiDeleteAboutMeCard({ commit, dispatch }, cardId: string): Promise<boolean> {
     const result = await deleteAboutMeCard(cardId);
     if (result.status === "ERROR") {
       notifyError(commit, result.data);
-      return;
+      return false;
     }
     notifySuccess(commit, "notify.success.cardDeleted");
     await dispatch("refreshCards");
-  },
-
-  /**
-   * Nowa kolejność kart: każda karta, której pozycja się zmieniła, dostaje `sort_order`
-   * równy indeksowi na liście. Backend nie ma osobnego endpointu kolejności kart.
-   */
-  async apiReorderAboutMeCards({ commit, dispatch, state }, cardIds: string[]) {
-    const current = new Map(state.cards.map((card) => [card.id, card.sort_order]));
-    const changed = cardIds
-      .map((cardId, index) => ({ cardId, index }))
-      .filter(({ cardId, index }) => current.get(cardId) !== index);
-    if (changed.length === 0) return;
-
-    const results = await Promise.all(
-      changed.map(({ cardId, index }) => updateAboutMeCard(cardId, { sort_order: index }))
-    );
-    const failed = results.find((result) => result.status === "ERROR");
-    if (failed && failed.status === "ERROR") {
-      notifyError(commit, failed.data);
-    } else {
-      notifySuccess(commit, "notify.success.orderSaved");
-    }
-    await dispatch("refreshCards");
+    return true;
   },
 
   /** Po zmianie kart: lista panelu i dane strony publicznej, każde w swoim ostatnim języku. */

@@ -34,12 +34,11 @@ export function toolColumns(tools: ToolResponseData[]): ToolGroup[][] {
 }
 
 /** Poziom 1–5 (liczba wypełnionych kropek) z postępu 0–100; `null` bez postępu. */
-export const toolLevel = skillLevel;
 
 /** Poziomy występujące na liście, od najwyższego — do legendy. */
 export function usedLevels(tools: ToolResponseData[]): number[] {
   const levels = new Set(
-    tools.map((tool) => toolLevel(tool.progress)).filter((level) => level !== null)
+    tools.map((tool) => skillLevel(tool.progress)).filter((level) => level !== null)
   );
   return [...levels].sort((a, b) => b - a);
 }

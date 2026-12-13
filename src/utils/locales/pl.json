@@ -1,6 +1,5 @@
 {
   "common": {
-    "loading": "Ładowanie...",
     "cancel": "Anuluj",
     "confirmDeleteButton": "Usuń"
   },
@@ -124,10 +123,6 @@
     "tools": "Narzędzia",
     "projects": "Projekty",
     "contact": "Kontakt",
-    "signin": "Zaloguj się",
-    "logout": "Wyloguj się!",
-    "navigationPanel": "Panel Nawigacyjny",
-    "adminPanel": "Panel Administratora",
     "themeLight": "Jasny",
     "themeDark": "Ciemny",
     "themeAuto": "Auto",
@@ -193,25 +188,60 @@
         "pending": "{size} · zostanie wgrany po zapisaniu",
         "remove": "Usuń logo",
         "clear": "Cofnij wybór pliku"
+      },
+      "imagesField": {
+        "dropTitle": "Przeciągnij pliki tutaj lub kliknij, aby wybrać",
+        "hint": "{formats}, do {size} MB.",
+        "locked": "Konto demo — wgrywanie jest wyłączone.",
+        "order": "Kolejność: {order}",
+        "pending": "zostanie wgrane po zapisaniu",
+        "fallback": "Zdjęcie",
+        "remove": "Usuń zdjęcie",
+        "clear": "Cofnij wybór pliku"
       }
     },
-    "aboutme": {
-      "infoTitle": "Informacje",
-      "fullName": "Imię i nazwisko",
-      "fullNameHint": "Pole nie jest tłumaczone — wspólne dla obu języków",
-      "jobTitle": "Stanowisko ({lang})",
-      "description": "Opis ({lang})",
-      "save": "Zaaktualizuj!",
-      "photosTitle": "Zdjęcia",
-      "photoPreview": "Podgląd zdjęcia",
-      "delete": "Usuń",
-      "uploadPhoto": "Załaduj zdjęcie!",
-      "addPhoto": "Dodaj zdjęcie",
-      "cvTitle": "CV",
-      "cvPreview": "Podgląd aktualnego CV",
-      "uploadCv": "Załaduj CV!",
-      "updateCv": "Zaktualizuj CV!",
-      "confirmDeletePhoto": "Czy na pewno chcesz usunąć to zdjęcie?"
+    "about": {
+      "subtitle": "Dane z hero i sekcji „O mnie” na stronie",
+      "save": "Zapisz zmiany",
+      "saving": "Zapisywanie…",
+      "hero": {
+        "title": "Hero",
+        "subtitle": "Imię, stanowisko, nagłówek i zdjęcie na górze strony",
+        "name": "Imię i nazwisko",
+        "jobTitle": "Stanowisko",
+        "headline": "Nagłówek (**tekst** wyróżnia kolorem, Enter łamie linię)",
+        "shortDescription": "Krótki opis",
+        "images": "Zdjęcia",
+        "imageHero": "zdjęcie w hero"
+      },
+      "card": {
+        "createTitle": "Nowa karta",
+        "editTitle": "Edytuj kartę",
+        "subtitleHint": "Karty w sześciokątach w sekcji „O mnie”",
+        "icon": "Ikona",
+        "title": "Tytuł",
+        "subtitle": "Podtytuł",
+        "order": "Kolejność",
+        "description": "Opis (do ok. 110 znaków)",
+        "save": "Zapisz kartę"
+      },
+      "cards": {
+        "title": "Karty sekcji „O mnie”",
+        "add": "Dodaj kartę",
+        "empty": "Nie ma jeszcze żadnych kart."
+      },
+      "body": {
+        "title": "Długi opis (markdown)",
+        "subtitle": "Pole body_markdown — w nowym designie nie jest pokazywane na stronie",
+        "content": "Treść"
+      },
+      "actions": {
+        "edit": "Edytuj kartę „{name}”",
+        "delete": "Usuń kartę „{name}”",
+        "deleteLocked": "Usuwanie jest niedostępne na koncie demo"
+      },
+      "confirmDeleteCard": "Czy na pewno chcesz usunąć kartę „{name}”?",
+      "confirmRemoveImage": "Czy na pewno chcesz usunąć to zdjęcie?"
     },
     "experience": {
       "subtitle": "Firmy i stanowiska w sekcji „Doświadczenie”",
@@ -352,15 +382,7 @@
         "addTechnology": "Dodaj…",
         "removeTechnology": "Usuń technologię: {name}",
         "images": "Zdjęcia projektu",
-        "dropTitle": "Przeciągnij pliki tutaj lub kliknij, aby wybrać",
-        "hint": "{formats}, do {size} MB.",
-        "locked": "Konto demo — wgrywanie jest wyłączone.",
-        "imageOrder": "Kolejność: {order}",
         "imageCover": "okładka",
-        "imagePending": "zostanie wgrane po zapisaniu",
-        "imageFallback": "Zdjęcie",
-        "removeImage": "Usuń zdjęcie",
-        "clearImage": "Cofnij wybór pliku",
         "save": "Zapisz zmiany",
         "create": "Dodaj projekt",
         "saving": "Zapisywanie…"
@@ -650,11 +672,9 @@
       "messageSent": "Wiadomość wysłana.",
       "messageDeleted": "Usunięto wiadomość.",
       "saved": "Zapisano zmiany.",
-      "orderSaved": "Zapisano kolejność.",
       "photoAdded": "Dodano zdjęcie.",
       "photosAdded": "Dodano zdjęcia: {count}.",
       "photoDeleted": "Usunięto zdjęcie.",
-      "photoOrderSaved": "Zapisano kolejność zdjęć.",
       "cardAdded": "Dodano kartę.",
       "cardDeleted": "Usunięto kartę.",
       "fileAdded": "Dodano plik.",
@@ -695,5 +715,10 @@
       "loginFailed": "Nie udało się zalogować.",
       "loginInvalid": "Nieprawidłowy login lub hasło."
     }
+  },
+  "notFound": {
+    "title": "Nie znaleziono strony",
+    "text": "Strona, której szukasz, nie istnieje albo została przeniesiona. Sprawdź adres lub wróć na stronę główną.",
+    "back": "Wróć na stronę główną"
   }
 }

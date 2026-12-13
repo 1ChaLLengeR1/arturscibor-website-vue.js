@@ -9,14 +9,13 @@ let pending: Promise<boolean> | null = null;
 
 const actions: ActionTree<DashboardState, RootState> = {
   /**
-   * `silent: true` — odświeżanie w tle: bez wskaźnika ładowania i bez powiadomienia
-   * o błędzie (zostają poprzednie dane). Zwraca true, gdy dane zostały pobrane.
+   * `silent: true` — odświeżanie w tle: bez powiadomienia o błędzie (zostają poprzednie
+   * dane). Zwraca true, gdy dane zostały pobrane.
    */
   apiGetDashboard({ commit }, options: { silent?: boolean } = {}): Promise<boolean> {
     if (pending) return pending;
 
     const silent = options.silent === true;
-    if (!silent) commit("setLoading", true);
 
     pending = getDashboard()
       .then((result) => {
@@ -29,14 +28,9 @@ const actions: ActionTree<DashboardState, RootState> = {
       })
       .finally(() => {
         pending = null;
-        if (!silent) commit("setLoading", false);
       });
 
     return pending;
-  },
-
-  clearDashboard({ commit }) {
-    commit("setDashboard", null);
   },
 };
 

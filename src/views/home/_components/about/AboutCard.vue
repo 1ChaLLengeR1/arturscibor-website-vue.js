@@ -14,7 +14,7 @@
 <script setup lang="ts">
 import type { AboutMeCardData } from "@/api/aboutme/types";
 import AppIcon from "@/components/ui/app-icon/AppIcon.vue";
-import { cardIcon } from "../../_lib/about-cards";
+import { cardIcon } from "@/utils/about-cards";
 
 defineProps<{ card: AboutMeCardData }>();
 </script>

@@ -6,8 +6,6 @@ import {
   type SupportedLocale,
 } from "@/utils/workDuration";
 
-export { sortCompanies, sortPositions } from "@/utils/work";
-
 export interface CompanySpan {
   dateFrom: string | null;
   /** `null` = trwa do dziś (któreś stanowisko nie ma daty końca). */
