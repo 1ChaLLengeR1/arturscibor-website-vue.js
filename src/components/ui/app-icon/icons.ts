@@ -1,16 +1,25 @@
 import arrowLeft from "@/assets/icons/arrow-left.svg";
 import arrowRight from "@/assets/icons/arrow-right.svg";
 import arrowUpRight from "@/assets/icons/arrow-up-right.svg";
+import book from "@/assets/icons/book.svg";
 import checkSmall from "@/assets/icons/check-small.svg";
 import chevronLeft from "@/assets/icons/chevron-left.svg";
 import chevronRight from "@/assets/icons/chevron-right.svg";
+import cloud from "@/assets/icons/cloud.svg";
+import code from "@/assets/icons/code.svg";
 import download from "@/assets/icons/download.svg";
 import eye from "@/assets/icons/eye.svg";
 import external from "@/assets/icons/external.svg";
 import facebook from "@/assets/icons/facebook.svg";
 import github from "@/assets/icons/github.svg";
 import instagram from "@/assets/icons/instagram.svg";
+import layers from "@/assets/icons/layers.svg";
 import linkedin from "@/assets/icons/linkedin.svg";
+import lock from "@/assets/icons/lock.svg";
+import pen from "@/assets/icons/pen.svg";
+import send from "@/assets/icons/send.svg";
+import server from "@/assets/icons/server.svg";
+import user from "@/assets/icons/user.svg";
 
 /**
  * Ikony z Figmy. Plik SVG zawiera sam rysunek (bez pustego marginesu ramki), więc
@@ -40,6 +49,15 @@ export const ICONS = {
   linkedin: { url: linkedin, box: 22, x: 0.917, y: 0.917, width: 20.167, height: 19.25 },
   instagram: { url: instagram, box: 22, x: 0.917, y: 0.917, width: 20.167, height: 20.167 },
   facebook: { url: facebook, box: 22, x: 5.5, y: 0.917, width: 11.917, height: 20.167 },
+  server: { url: server, box: 24, x: 1, y: 1, width: 22, height: 22 },
+  cloud: { url: cloud, box: 24, x: 1, y: 4, width: 22, height: 16 },
+  layers: { url: layers, box: 24, x: 1, y: 1, width: 22, height: 22 },
+  book: { url: book, box: 24, x: 1, y: 2, width: 22, height: 20 },
+  code: { url: code, box: 22, x: 0.917, y: 4.583, width: 20.167, height: 12.833 },
+  pen: { url: pen, box: 22, x: 1.833, y: 1.721, width: 18.333, height: 17.528 },
+  send: { url: send, box: 20, x: 0.833, y: 0.833, width: 18.333, height: 18.333 },
+  user: { url: user, box: 18, x: 3, y: 1.5, width: 12, height: 15 },
+  lock: { url: lock, box: 18, x: 1.5, y: 0.75, width: 15, height: 16.5 },
 } satisfies Record<string, IconDefinition>;
 
 export type IconName = keyof typeof ICONS;

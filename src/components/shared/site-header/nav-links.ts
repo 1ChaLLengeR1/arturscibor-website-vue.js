@@ -13,15 +13,13 @@ export interface SiteNavLink {
 export const HOME_ROUTE = "pass";
 
 /**
- * Kolejność jak w makiecie. Sekcje już przeniesione na stronę główną mają `hash`;
- * pozostałe linki prowadzą do starych podstron, dopóki ich sekcje nie powstaną.
- * „Pasje" dojdą razem z sekcją.
+ * Kolejność jak w makiecie. Linki z `hash` przewijają do sekcji strony głównej.
  */
 export const SITE_NAV_LINKS: SiteNavLink[] = [
   { labelKey: "nav.work", routeName: HOME_ROUTE, hash: "#experience" },
   { labelKey: "nav.projects", routeName: HOME_ROUTE, hash: "#projects" },
   { labelKey: "nav.tools", routeName: HOME_ROUTE, hash: "#tools" },
-  { labelKey: "nav.about", routeName: "home" },
-  { labelKey: "nav.contact", routeName: "contact" },
+  { labelKey: "nav.about", routeName: HOME_ROUTE, hash: "#about" },
+  { labelKey: "nav.contact", routeName: HOME_ROUTE, hash: "#contact" },
   { labelKey: "nav.demo", routeName: "signin", accent: true },
 ];

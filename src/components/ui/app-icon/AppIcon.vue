@@ -6,15 +6,21 @@
 import { computed } from "vue";
 import { ICONS, type IconName } from "./icons";
 
-const props = defineProps<{ name: IconName }>();
+const props = defineProps<{
+  name: IconName;
+  /** Bok ikony w px, gdy ma być inny niż w makiecie źródłowej — rysunek skaluje się proporcjonalnie. */
+  size?: number;
+}>();
 
 // Ikona jest maską CSS: kształt z pliku SVG, kolor z `currentColor` — działa w obu motywach.
 const style = computed(() => {
   const icon = ICONS[props.name];
-  const mask = `url("${icon.url}") ${icon.x}px ${icon.y}px / ${icon.width}px ${icon.height}px no-repeat`;
+  const box = props.size ?? icon.box;
+  const k = box / icon.box;
+  const mask = `url("${icon.url}") ${icon.x * k}px ${icon.y * k}px / ${icon.width * k}px ${icon.height * k}px no-repeat`;
   return {
-    width: `${icon.box}px`,
-    height: `${icon.box}px`,
+    width: `${box}px`,
+    height: `${box}px`,
     mask,
     WebkitMask: mask,
   };

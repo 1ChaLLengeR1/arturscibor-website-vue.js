@@ -64,10 +64,40 @@
         "frontend": "Frontend",
         "other": "Pozostałe"
       }
+    },
+    "about": {
+      "eyebrow": "O mnie",
+      "title": "Kim jestem",
+      "leadFour": "Cztery rzeczy, które najlepiej opisują to, jak pracuję.",
+      "lead": "Rzeczy, które najlepiej opisują to, jak pracuję."
+    },
+    "contact": {
+      "eyebrow": "Kontakt",
+      "title": "Zbudujmy coś",
+      "titleAccent": "razem.",
+      "text": "Działam pod szyldem {company} — software house'u, który prowadzę z przyjacielem. Przy projektach współpracuję z UX/UI designerem {designer}, więc możemy zająć się produktem od makiety po wdrożenie. Masz pomysł albo pytanie? Napisz.",
+      "designer": "Ksawerym Kondratem",
+      "links": {
+        "cocoricoders": "Software house · cocoricoders.com",
+        "designer": "UX/UI Designer · kkondrat.com"
+      },
+      "form": {
+        "title": "Napisz wiadomość",
+        "name": "Imię i nazwisko",
+        "namePlaceholder": "Jan Kowalski",
+        "email": "E-mail",
+        "subject": "Temat",
+        "subjectPlaceholder": "W czym mogę pomóc?",
+        "phone": "Telefon",
+        "message": "Wiadomość",
+        "messagePlaceholder": "Opisz krótko projekt albo pytanie…",
+        "send": "Wyślij wiadomość"
+      }
     }
   },
   "footer": {
-    "copyright": "©Copyright {year} Artur Ścibor. Wszelakie prawa zastrzeżone."
+    "copyright": "© {year} Artur Ścibor. Wszelkie prawa zastrzeżone.",
+    "top": "Do góry"
   },
   "signin": {
     "eyebrow": "Panel zarządzania · demo",
@@ -136,15 +166,6 @@
       "open": "Zobacz projekt: {name}",
       "moreTechnologies": "i {count} więcej"
     }
-  },
-  "contact": {
-    "title": "Skontaktuj się ze Mną!",
-    "name": "Imię i nazwisko",
-    "email": "E-mail",
-    "subject": "Temat",
-    "phone": "Telefon",
-    "description": "Opis wiadomości",
-    "send": "Wyślij wiadomość"
   },
   "work": {
     "present": "obecnie",

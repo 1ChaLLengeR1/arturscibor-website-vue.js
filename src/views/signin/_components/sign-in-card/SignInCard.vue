@@ -5,7 +5,8 @@
       <p class="card__subtitle">{{ t("signin.cardSubtitle") }}</p>
     </header>
 
-    <SignInField
+    <FormField
+      raw
       id="signin-login"
       v-model="login"
       icon="user"
@@ -15,7 +16,8 @@
       :placeholder="t('signin.loginPlaceholder')"
       :disabled="pending"
     />
-    <SignInField
+    <FormField
+      raw
       id="signin-password"
       v-model="password"
       icon="lock"
@@ -52,9 +54,9 @@
 
 <script setup lang="ts">
 import AppButton from "@/components/ui/app-button/AppButton.vue";
+import FormField from "@/components/ui/form-field/FormField.vue";
 import { useI18n } from "vue-i18n";
 import { useSignIn } from "../../_lib/use-sign-in";
-import SignInField from "./SignInField.vue";
 
 const { t } = useI18n();
 const { login, password, pending, canSubmit, signIn, signInAsGuest } = useSignIn();

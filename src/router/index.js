@@ -2,7 +2,6 @@ import { createRouter, createWebHistory } from "vue-router";
 
 //DefaultPanel
 import Home from "../views/home/page.vue";
-import Contact from "../views/Contact.vue";
 import SignIn from "../views/signin/page.vue";
 import Page404 from "../views/Page404.vue";
 import Project from "../views/project/page.vue";
@@ -51,7 +50,8 @@ const router = createRouter({
     {
       name: "contact",
       path: "/contact",
-      component: Contact,
+      // Kontakt jest sekcją strony głównej; stary adres i linki po nazwie dalej działają.
+      redirect: { name: "pass", hash: "#contact" },
     },
     {
       name: "signin",

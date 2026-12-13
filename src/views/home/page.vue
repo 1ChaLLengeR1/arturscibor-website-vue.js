@@ -1,9 +1,11 @@
 <template>
-  <!-- Sekcje strony głównej, w kolejności z makiety. Kolejne dochodzą tutaj. -->
+  <!-- Sekcje strony głównej, w kolejności z makiety. -->
   <HomeHero :about-me="aboutMe" @download-cv="downloadCv" />
   <HomeExperience :companies="companies" />
   <HomeProjects :projects="projects" />
   <HomeTools :tools="tools" />
+  <HomeAbout :cards="aboutMe?.cards ?? []" />
+  <HomeContact @download-cv="downloadCv" />
 </template>
 
 <script setup lang="ts">
@@ -14,6 +16,8 @@ import type { AboutMeResponseData } from "@/api/aboutme/types";
 import type { ProjectResponseData } from "@/api/projects/types";
 import type { ToolResponseData } from "@/api/tools/types";
 import type { WorkResponseData } from "@/api/work/types";
+import HomeAbout from "./_components/about/HomeAbout.vue";
+import HomeContact from "./_components/contact/HomeContact.vue";
 import HomeExperience from "./_components/experience/HomeExperience.vue";
 import HomeHero from "./_components/hero/HomeHero.vue";
 import HomeProjects from "./_components/projects/HomeProjects.vue";
@@ -29,7 +33,7 @@ store.dispatch("work/apiGetWorkCollection", locale.value);
 store.dispatch("projects/apiGetProjectsCollection", locale.value);
 store.dispatch("tools/apiGetToolsCollection", locale.value);
 
-// Jedno zapytanie „O mnie" zasila hero i sekcję „O mnie" (nagłówek, opis, zdjęcia, karty).
+// Jedno zapytanie „O mnie" zasila hero (nagłówek, opis, zdjęcie) i karty sekcji „O mnie".
 const aboutMe = computed<AboutMeResponseData | null>(() => store.getters["aboutme/data"]);
 const companies = computed<WorkResponseData[]>(() => store.getters["work/collection"]);
 const projects = computed<ProjectResponseData[]>(() => store.getters["projects/collection"]);

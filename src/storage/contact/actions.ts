@@ -8,13 +8,15 @@ import type { RootState } from "../common/types";
 import type { ContactState } from "./state";
 
 const actions: ActionTree<ContactState, RootState> = {
-  async apiCreateContact({ commit }, payload: ContactCreatePayload) {
+  /** Zwraca `true`, gdy wiadomość została zapisana — formularz czyści się tylko wtedy. */
+  async apiCreateContact({ commit }, payload: ContactCreatePayload): Promise<boolean> {
     const result = await createContact(payload);
     if (result.status === "ERROR") {
       notifyError(commit, result.data.message);
-      return;
+      return false;
     }
     notifySuccess(commit, "Wiadomość wysłana.");
+    return true;
   },
 
   async apiGetContactCollection({ commit }, query?: ContactCollectionQuery) {

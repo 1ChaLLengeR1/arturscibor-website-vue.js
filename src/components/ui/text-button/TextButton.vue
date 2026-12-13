@@ -2,6 +2,7 @@
   <component
     :is="to ? 'router-link' : href ? 'a' : 'button'"
     class="text-action"
+    :class="{ 'text-action--plain': plain }"
     v-bind="
       to
         ? { to }
@@ -33,6 +34,8 @@ defineProps<{
   /** Ikona przed etykietą (z `iconEnd` — za nią). */
   icon?: IconName;
   iconEnd?: boolean;
+  /** Kolor zwykłego tekstu zamiast akcentu (np. „Do góry" w stopce). */
+  plain?: boolean;
 }>();
 </script>
 
@@ -48,6 +51,10 @@ defineProps<{
   font-weight: 500;
   border-radius: 4px;
   cursor: pointer;
+
+  &--plain {
+    color: var(--color-text);
+  }
 
   &:hover {
     text-decoration: underline;

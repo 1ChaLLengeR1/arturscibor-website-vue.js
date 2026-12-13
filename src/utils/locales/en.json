@@ -64,10 +64,40 @@
         "frontend": "Frontend",
         "other": "Other"
       }
+    },
+    "about": {
+      "eyebrow": "About me",
+      "title": "Who I am",
+      "leadFour": "Four things that best describe how I work.",
+      "lead": "Things that best describe how I work."
+    },
+    "contact": {
+      "eyebrow": "Contact",
+      "title": "Let's build something",
+      "titleAccent": "together.",
+      "text": "I work under the {company} banner — a software house I run with a friend. On projects I team up with UX/UI designer {designer}, so we can take a product from mockup to deployment. Got an idea or a question? Write to me.",
+      "designer": "Ksawery Kondrat",
+      "links": {
+        "cocoricoders": "Software house · cocoricoders.com",
+        "designer": "UX/UI Designer · kkondrat.com"
+      },
+      "form": {
+        "title": "Send a message",
+        "name": "Full name",
+        "namePlaceholder": "John Smith",
+        "email": "E-mail",
+        "subject": "Subject",
+        "subjectPlaceholder": "How can I help?",
+        "phone": "Phone",
+        "message": "Message",
+        "messagePlaceholder": "Briefly describe your project or question…",
+        "send": "Send message"
+      }
     }
   },
   "footer": {
-    "copyright": "©Copyright {year} Artur Ścibor. All rights reserved."
+    "copyright": "© {year} Artur Ścibor. All rights reserved.",
+    "top": "Back to top"
   },
   "signin": {
     "eyebrow": "Management panel · demo",
@@ -136,15 +166,6 @@
       "open": "View project: {name}",
       "moreTechnologies": "and {count} more"
     }
-  },
-  "contact": {
-    "title": "Get in touch!",
-    "name": "Full name",
-    "email": "E-mail",
-    "subject": "Subject",
-    "phone": "Phone",
-    "description": "Message",
-    "send": "Send message"
   },
   "work": {
     "present": "present",
