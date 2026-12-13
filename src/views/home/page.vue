@@ -22,6 +22,8 @@ import HomeExperience from "./_components/experience/HomeExperience.vue";
 import HomeHero from "./_components/hero/HomeHero.vue";
 import HomeProjects from "./_components/projects/HomeProjects.vue";
 import HomeTools from "./_components/tools/HomeTools.vue";
+import { SITE_NAV_LINKS } from "@/components/shared/site-header/nav-links";
+import { useSectionSpy } from "./_lib/use-section-spy";
 
 const store = useStore();
 const { locale } = useI18n();
@@ -38,6 +40,9 @@ const aboutMe = computed<AboutMeResponseData | null>(() => store.getters["aboutm
 const companies = computed<WorkResponseData[]>(() => store.getters["work/collection"]);
 const projects = computed<ProjectResponseData[]>(() => store.getters["projects/collection"]);
 const tools = computed<ToolResponseData[]>(() => store.getters["tools/collection"]);
+
+// Nagłówek podkreśla link sekcji, która jest właśnie na ekranie.
+useSectionSpy(SITE_NAV_LINKS.flatMap((link) => (link.hash ? [link.hash] : [])));
 
 function downloadCv(): void {
   store.dispatch("cv/apiDownloadCv");

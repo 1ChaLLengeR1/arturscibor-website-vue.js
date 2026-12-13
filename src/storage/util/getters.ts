@@ -6,6 +6,9 @@ const getters: GetterTree<UtilState, RootState> = {
   confirmDialog(state): ConfirmDialogState | null {
     return state.confirmDialog;
   },
+  activeSection(state): string | null {
+    return state.activeSection;
+  },
   loadingSpinner(state): boolean {
     return state.loadingSpinner;
   },

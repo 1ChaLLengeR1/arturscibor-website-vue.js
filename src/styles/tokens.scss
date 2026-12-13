@@ -59,6 +59,18 @@
   --color-section-alt: #f4f5f7;
 }
 
+// Delikatne unoszenie kafli (zdjęcie w hero, karty „O mnie"). Animuje `translate`,
+// więc nie koliduje z `transform` ustawiającym element w układzie.
+@keyframes float {
+  from {
+    translate: 0 0.5rem;
+  }
+
+  to {
+    translate: 0 -0.5rem;
+  }
+}
+
 @media (max-width: 1199px) {
   :root {
     --header-height: 4.125rem;

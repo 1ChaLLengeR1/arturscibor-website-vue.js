@@ -29,6 +29,8 @@ export interface UtilState {
   informationObject: InformationObject | null;
   notificationBox: NotificationBox;
   confirmDialog: ConfirmDialogState | null;
+  /** Kotwica (z `#`) sekcji strony głównej widocznej na ekranie; `null` = hero albo inna podstrona. */
+  activeSection: string | null;
 }
 
 export function state(): UtilState {
@@ -42,5 +44,6 @@ export function state(): UtilState {
       offNotification: false,
     },
     confirmDialog: null,
+    activeSection: null,
   };
 }

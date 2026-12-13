@@ -12,7 +12,7 @@
         <p v-if="meta" class="position__meta">{{ meta }}</p>
       </header>
 
-      <div class="position__body">
+      <div ref="body" class="position__body">
         <MarkdownContent v-if="bodyHtml" :id="bodyId" :html="bodyHtml" />
 
         <TextButton
@@ -39,13 +39,14 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from "vue";
+import { computed, ref } from "vue";
 import { useI18n } from "vue-i18n";
 import type { WorkItemResponseData } from "@/api/work/types";
 import AppChip from "@/components/ui/app-chip/AppChip.vue";
 import MarkdownContent from "@/components/ui/markdown-content/MarkdownContent.vue";
 import TextButton from "@/components/ui/text-button/TextButton.vue";
 import { renderMarkdown } from "@/utils/markdown";
+import { useHeightTransition } from "@/utils/use-height-transition";
 import {
   formatDateRange,
   formatDuration,
@@ -66,6 +67,10 @@ const props = defineProps<{
 const emit = defineEmits<{ toggle: [] }>();
 
 const { t, locale } = useI18n();
+
+// Rozwijanie i zwijanie opisu zmienia wysokość płynnie.
+const body = ref<HTMLElement | null>(null);
+useHeightTransition(body, () => props.expanded);
 
 const bodyId = computed(() => `position-body-${props.position.id}`);
 const fullHtml = computed(() => renderMarkdown(props.position.body_markdown));

@@ -5,6 +5,9 @@ const mutations: MutationTree<UtilState> = {
   confirmDialog(state, payload: ConfirmDialogState | null) {
     state.confirmDialog = payload;
   },
+  activeSection(state, payload: string | null) {
+    state.activeSection = payload;
+  },
   loadingSpinner(state, payload: boolean) {
     state.loadingSpinner = payload;
   },

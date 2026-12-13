@@ -59,6 +59,25 @@ const { t } = useI18n();
   }
 }
 
+// Karty delikatnie się unoszą, każda z innym przesunięciem w czasie — nie na telefonie.
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .about__cards > * {
+    animation: float 5s ease-in-out infinite alternate;
+
+    &:nth-child(4n + 2) {
+      animation-delay: -2.5s;
+    }
+
+    &:nth-child(4n + 3) {
+      animation-delay: -5s;
+    }
+
+    &:nth-child(4n) {
+      animation-delay: -7.5s;
+    }
+  }
+}
+
 // Wszystkie karty w jednym rzędzie. Pełny rozmiar (380 px) mają od 1520 px treści,
 // na węższych ekranach zwężają się proporcjonalnie.
 @media (min-width: 1360px) {

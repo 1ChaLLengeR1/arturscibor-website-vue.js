@@ -107,6 +107,8 @@ const router = createRouter({
       const header = document.querySelector("header");
       return { el: to.hash, top: header ? header.offsetHeight : 0, behavior: "smooth" };
     }
+    // Ta sama podstrona (np. logo na stronie głównej): płynny powrót na górę.
+    if (to.path === from.path) return { top: 0, behavior: "smooth" };
     return { top: 0 };
   },
   linkActiveClass: "active-link",

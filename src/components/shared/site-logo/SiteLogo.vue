@@ -1,13 +1,21 @@
 <template>
-  <router-link class="logo" :to="{ name: 'pass' }" :aria-label="t('nav.homeLabel')">
+  <router-link class="logo" :to="{ name: 'pass' }" :aria-label="t('nav.homeLabel')" @click="scrollToTop">
     <span class="logo__accent">A</span>Ś
   </router-link>
 </template>
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
+import { useRoute } from "vue-router";
 
 const { t } = useI18n();
+const route = useRoute();
+
+// Na stronie głównej bez kotwicy router nie ma dokąd nawigować — wracamy na górę sami.
+// (Z kotwicą płynny powrót robi `scrollBehavior` routera.)
+function scrollToTop(): void {
+  if (route.path === "/" && !route.hash) window.scrollTo({ top: 0, behavior: "smooth" });
+}
 </script>
 
 <style lang="scss" scoped>

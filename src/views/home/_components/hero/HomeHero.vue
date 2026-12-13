@@ -89,6 +89,11 @@ $stack: 1099px;
   // (69 / 992 wysokości) ustawia ją w pionie na środku sekcji.
   transform: translateY(-6.96%);
 
+  // Kafel ze zdjęciem delikatnie się unosi — tylko w układzie desktopowym.
+  @media (min-width: #{$stack + 1px}) and (prefers-reduced-motion: no-preference) {
+    animation: float 5s ease-in-out infinite alternate;
+  }
+
   @media (max-width: $stack) {
     width: min(22rem, 80vw);
     margin-top: -3rem;

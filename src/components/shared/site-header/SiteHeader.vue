@@ -14,7 +14,8 @@
           :to="{ name: link.routeName, hash: link.hash }"
           active-class=""
           exact-active-class=""
-          :aria-current="isActive(link) ? 'page' : undefined"
+          :aria-current="isActive(link) ? 'location' : undefined"
+          @click="onLinkClick(link)"
         >
           {{ t(link.labelKey) }}
         </router-link>
@@ -49,7 +50,8 @@
           :to="{ name: link.routeName, hash: link.hash }"
           active-class=""
           exact-active-class=""
-          :aria-current="isActive(link) ? 'page' : undefined"
+          :aria-current="isActive(link) ? 'location' : undefined"
+          @click="onLinkClick(link)"
         >
           {{ t(link.labelKey) }}
         </router-link>
@@ -63,9 +65,10 @@
 </template>
 
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref, watch } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { useI18n } from "vue-i18n";
 import { useRoute } from "vue-router";
+import { useStore } from "vuex";
 import LanguageSwitch from "../language-switch/LanguageSwitch.vue";
 import SiteLogo from "../site-logo/SiteLogo.vue";
 import ThemeSwitch from "../theme-switch/ThemeSwitch.vue";
@@ -73,6 +76,7 @@ import { HOME_ROUTE, SITE_NAV_LINKS, type SiteNavLink } from "./nav-links";
 
 const { t } = useI18n();
 const route = useRoute();
+const store = useStore();
 const menuOpen = ref(false);
 
 // Po przejściu na inną podstronę menu się zamyka.
@@ -83,13 +87,22 @@ watch(
   }
 );
 
-// Linki do sekcji strony głównej wskazują tę samą trasę, więc o stanie aktywnym
-// decyduje kotwica, a nie klasy routera.
+const onHome = computed(() => route.name === HOME_ROUTE || route.name === "home");
+
+// Linki do sekcji strony głównej wskazują tę samą trasę, więc o stanie aktywnym decyduje
+// sekcja widoczna na ekranie (views/home/_lib/use-section-spy.ts), a nie klasy routera.
 function isActive(link: SiteNavLink): boolean {
-  if (link.hash) {
-    return (route.name === HOME_ROUTE || route.name === "home") && route.hash === link.hash;
+  if (link.hash) return onHome.value && store.getters["util/activeSection"] === link.hash;
+  return route.name === link.routeName;
+}
+
+// Adres już wskazuje tę sekcję (np. po ręcznym przewinięciu w inne miejsce) — router
+// nie wykona nawigacji, więc przewijamy sami.
+function onLinkClick(link: SiteNavLink): void {
+  menuOpen.value = false;
+  if (link.hash && onHome.value && route.hash === link.hash) {
+    document.querySelector(link.hash)?.scrollIntoView({ behavior: "smooth" });
   }
-  return route.name === link.routeName && !route.hash;
 }
 
 function onKeydown(event: KeyboardEvent): void {
