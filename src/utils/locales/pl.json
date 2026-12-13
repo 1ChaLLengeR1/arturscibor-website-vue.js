@@ -28,6 +28,42 @@
       "eyebrow": "Projekty",
       "title": "Wybrane projekty",
       "lead": "Komercyjne projekty, nad którymi pracowałem."
+    },
+    "tools": {
+      "eyebrow": "Narzędzia",
+      "title": "Technologie, z którymi pracuję",
+      "summary": "{tools} w {areas}.",
+      "hint": "Kliknij pozycję, żeby zobaczyć opis.",
+      "tools": {
+        "one": "{count} narzędzie",
+        "few": "{count} narzędzia",
+        "many": "{count} narzędzi",
+        "other": "{count} narzędzia"
+      },
+      "areas": {
+        "one": "{count} obszarze",
+        "few": "{count} obszarach",
+        "many": "{count} obszarach",
+        "other": "{count} obszaru"
+      },
+      "count": "Liczba narzędzi: {count}",
+      "more": "Więcej na oficjalnej stronie",
+      "legendLabel": "Legenda poziomów",
+      "levelOf": "Poziom {level} z 5",
+      "legend": {
+        "1": "podstawowa",
+        "2": "średniozaawansowana",
+        "3": "zaawansowana",
+        "4": "bardzo dobra",
+        "5": "ekspercka"
+      },
+      "category": {
+        "backend": "Backend",
+        "database": "Bazy danych i kolejki",
+        "devops": "Infrastruktura i DevOps",
+        "frontend": "Frontend",
+        "other": "Pozostałe"
+      }
     }
   },
   "footer": {
@@ -75,10 +111,6 @@
     "menuClose": "Zamknij menu"
   },
   "tools": {
-    "progressLabel": "Poziom umiejętności",
-    "moreLink": "Więcej na oficjalnej stronie",
-    "showMore": "Pokaż więcej",
-    "close": "Zamknij",
     "skillLevel": {
       "beginner": "Podstawowa znajomość",
       "intermediate": "Średniozaawansowana znajomość",

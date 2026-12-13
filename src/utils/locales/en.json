@@ -28,6 +28,42 @@
       "eyebrow": "Projects",
       "title": "Selected projects",
       "lead": "Commercial projects I have worked on."
+    },
+    "tools": {
+      "eyebrow": "Tools",
+      "title": "Technologies I work with",
+      "summary": "{tools} in {areas}.",
+      "hint": "Click an item to see its description.",
+      "tools": {
+        "one": "{count} tool",
+        "few": "{count} tools",
+        "many": "{count} tools",
+        "other": "{count} tools"
+      },
+      "areas": {
+        "one": "{count} area",
+        "few": "{count} areas",
+        "many": "{count} areas",
+        "other": "{count} areas"
+      },
+      "count": "Number of tools: {count}",
+      "more": "More on the official website",
+      "legendLabel": "Level legend",
+      "levelOf": "Level {level} of 5",
+      "legend": {
+        "1": "basic",
+        "2": "intermediate",
+        "3": "advanced",
+        "4": "very good",
+        "5": "expert"
+      },
+      "category": {
+        "backend": "Backend",
+        "database": "Databases and queues",
+        "devops": "Infrastructure and DevOps",
+        "frontend": "Frontend",
+        "other": "Other"
+      }
     }
   },
   "footer": {
@@ -75,10 +111,6 @@
     "menuClose": "Close menu"
   },
   "tools": {
-    "progressLabel": "Skill level",
-    "moreLink": "More on the official website",
-    "showMore": "Show more",
-    "close": "Close",
     "skillLevel": {
       "beginner": "Beginner",
       "intermediate": "Intermediate",

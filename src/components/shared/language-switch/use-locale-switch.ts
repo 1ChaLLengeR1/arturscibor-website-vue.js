@@ -11,12 +11,12 @@ const HOME_ACTIONS = [
   "aboutme/apiGetAboutMe",
   "work/apiGetWorkCollection",
   "projects/apiGetProjectsCollection",
+  "tools/apiGetToolsCollection",
 ];
 
 const LANG_REFRESH_ACTIONS: Record<string, string[]> = {
   pass: HOME_ACTIONS,
   home: HOME_ACTIONS,
-  tools: ["tools/apiGetToolsCollection"],
 };
 
 export function useLocaleSwitch() {

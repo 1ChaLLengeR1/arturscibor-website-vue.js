@@ -11,8 +11,8 @@
 withDefaults(
   defineProps<{
     html: string;
-    /** md — opis w karcie (stanowisko); lg — treść artykułu (podstrona projektu). */
-    size?: "md" | "lg";
+    /** sm — krótka notka (opis narzędzia); md — opis w karcie (stanowisko); lg — artykuł (podstrona projektu). */
+    size?: "sm" | "md" | "lg";
   }>(),
   { size: "md" }
 );
@@ -82,6 +82,16 @@ withDefaults(
     background: var(--color-surface);
     border-radius: 4px;
     font-size: 0.9em;
+  }
+
+  // Notka: mniejszy, wyciszony tekst.
+  &--sm {
+    color: var(--color-text-muted);
+    font-size: 0.9375rem;
+
+    :deep(p) {
+      font-size: inherit;
+    }
   }
 
   // Artykuł: większy akapit, wyciszone listy, luźniejsze odstępy.

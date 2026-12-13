@@ -2,7 +2,6 @@ import { createRouter, createWebHistory } from "vue-router";
 
 //DefaultPanel
 import Home from "../views/home/page.vue";
-import Tools from "../views/Tools.vue";
 import Contact from "../views/Contact.vue";
 import SignIn from "../views/signin/page.vue";
 import Page404 from "../views/Page404.vue";
@@ -40,7 +39,8 @@ const router = createRouter({
     {
       name: "tools",
       path: "/tools",
-      component: Tools,
+      // Narzędzia są sekcją strony głównej; stary adres i linki po nazwie dalej działają.
+      redirect: { name: "pass", hash: "#tools" },
     },
     {
       name: "projects",

@@ -1,7 +1,18 @@
 <template>
-  <component :is="to ? 'router-link' : 'button'" class="text-action" v-bind="to ? { to } : { type: 'button' }">
-    <AppIcon v-if="icon" :name="icon" />
+  <component
+    :is="to ? 'router-link' : href ? 'a' : 'button'"
+    class="text-action"
+    v-bind="
+      to
+        ? { to }
+        : href
+          ? { href, target: '_blank', rel: 'noopener noreferrer' }
+          : { type: 'button' }
+    "
+  >
+    <AppIcon v-if="icon && !iconEnd" :name="icon" />
     <slot />
+    <AppIcon v-if="icon && iconEnd" :name="icon" />
   </component>
 </template>
 
@@ -12,12 +23,16 @@ import type { IconName } from "../app-icon/icons";
 
 /**
  * Akcja w formie tekstu w kolorze akcentu („Pokaż więcej", „Wróć do projektów").
- * Z `to` jest linkiem wewnętrznym, bez — przyciskiem. Rozmiar tekstu dziedziczy po rodzicu.
+ * Z `to` jest linkiem wewnętrznym, z `href` — zewnętrznym (nowa karta), bez obu — przyciskiem.
+ * Rozmiar tekstu dziedziczy po rodzicu.
  */
 defineProps<{
   to?: RouteLocationRaw;
-  /** Ikona przed etykietą. */
+  /** Adres zewnętrzny (otwierany w nowej karcie). */
+  href?: string;
+  /** Ikona przed etykietą (z `iconEnd` — za nią). */
   icon?: IconName;
+  iconEnd?: boolean;
 }>();
 </script>
 
