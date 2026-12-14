@@ -29,3 +29,9 @@ coverage
 
 # Dane osobiste do lokalnego uzupełniania CMS-a (CV, zdjęcie, skrypt) - nigdy do repo
 docs/dane/
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/e2e/.auth/
