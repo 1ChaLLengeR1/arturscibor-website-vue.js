@@ -2,7 +2,7 @@
   <component
     :is="as"
     class="chip"
-    :class="[`chip--${variant}`, `chip--${size}`, { 'chip--uppercase': uppercase }]"
+    :class="[`chip--${variant}`, `chip--${size}`, { 'chip--uppercase': uppercase, 'chip--hoverable': hoverable }]"
     :type="as === 'button' ? 'button' : undefined"
   >
     <span v-if="dot" class="chip__dot" aria-hidden="true"></span>
@@ -27,18 +27,21 @@ withDefaults(
      * bordered — `bg` z ramką;
      * outline — sama ramka;
      * tint — akcent (poziom, wyróżnienia);
+     * primary — pełne wypełnienie kolorem marki (najwyższy poziom);
      * muted — ramka i przygaszony tekst (status nieaktywny).
      */
-    variant?: "surface" | "bg" | "bordered" | "outline" | "tint" | "muted";
+    variant?: "surface" | "bg" | "bordered" | "outline" | "tint" | "primary" | "muted";
     size?: "sm" | "md";
     uppercase?: boolean;
     /** Ikona przed etykietą. */
     icon?: IconName;
     /** Kropka statusu przed etykietą. */
     dot?: boolean;
+    /** Ramka w kolorze marki po najechaniu — dla list, po których wodzi się kursorem. */
+    hoverable?: boolean;
     as?: "span" | "li" | "button";
   }>(),
-  { variant: "surface", size: "sm", uppercase: false, dot: false, as: "span" }
+  { variant: "surface", size: "sm", uppercase: false, dot: false, hoverable: false, as: "span" }
 );
 </script>
 
@@ -93,10 +96,32 @@ withDefaults(
     background: var(--color-primary-tint);
   }
 
+  &--primary {
+    color: var(--color-on-primary);
+    background: var(--color-primary);
+  }
+
   &--muted {
     color: var(--color-text-muted);
     background: transparent;
     border-color: var(--color-border);
+  }
+}
+
+.chip--hoverable {
+  transition: border-color 0.2s, transform 0.2s;
+
+  &:hover {
+    border-color: var(--color-primary);
+    transform: translateY(-1px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    &:hover {
+      transform: none;
+    }
   }
 }
 

@@ -10,9 +10,6 @@
           <AppChip v-if="project.project_type" as="li" variant="outline" size="md" uppercase>
             {{ t(`projects.type.${project.project_type}`) }}
           </AppChip>
-          <AppChip v-if="project.level" as="li" variant="tint" size="md">
-            {{ t(`projects.level.${project.level}`) }}
-          </AppChip>
           <AppChip v-if="project.is_support" as="li" variant="tint" size="md" icon="check-small">
             {{ t("project.support") }}
           </AppChip>

@@ -47,21 +47,19 @@
       },
       "count": "Number of tools: {count}",
       "more": "More on the official website",
-      "legendLabel": "Level legend",
-      "levelOf": "Level {level} of 5",
-      "legend": {
-        "1": "basic",
-        "2": "intermediate",
-        "3": "advanced",
-        "4": "very good",
-        "5": "expert"
-      },
       "category": {
         "backend": "Backend",
         "database": "Databases and queues",
         "devops": "Infrastructure and DevOps",
         "frontend": "Frontend",
         "other": "Other"
+      },
+      "legendLabel": "What the levels mean",
+      "criteria": {
+        "junior": "I have used it in a project and know the basics; I work with the documentation at hand.",
+        "mid": "I deliver features on my own in a running project; for harder topics I reach for the documentation.",
+        "senior": "I design solutions and take them from scratch to production on my own.",
+        "expert": "I know the technology inside out: I solve unusual problems and teach others."
       }
     },
     "about": {
@@ -137,20 +135,13 @@
   },
   "tools": {
     "skillLevel": {
-      "beginner": "Beginner",
-      "intermediate": "Intermediate",
-      "advanced": "Advanced",
-      "veryGood": "Very good",
+      "junior": "Junior",
+      "mid": "Mid",
+      "senior": "Senior",
       "expert": "Expert"
     }
   },
   "projects": {
-    "level": {
-      "beginner": "Beginner",
-      "intermediate": "Intermediate",
-      "advanced": "Advanced",
-      "expert": "Expert"
-    },
     "type": {
       "commercial": "Commercial project",
       "personal": "Personal project",
@@ -313,7 +304,7 @@
         "noCategory": "No category",
         "order": "Display order",
         "link": "Link",
-        "level": "Skill level (0–100)",
+        "level": "Skill level",
         "logo": "Tool logo",
         "save": "Save changes",
         "create": "Add tool",
@@ -367,7 +358,6 @@
         "editTitle": "Edit project",
         "name": "Name",
         "type": "Project type",
-        "level": "Level",
         "none": "Not selected",
         "shortDescription": "Short description",
         "description": "Description (markdown)",
@@ -395,7 +385,6 @@
       "columns": {
         "project": "Project",
         "type": "Type",
-        "level": "Level",
         "period": "Period",
         "support": "Support",
         "order": "Order",

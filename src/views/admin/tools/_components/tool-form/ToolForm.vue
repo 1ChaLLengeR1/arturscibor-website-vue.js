@@ -69,7 +69,6 @@
         </div>
 
         <SkillLevelField
-          id="tool-progress"
           :label="t('admin.tools.form.level')"
           :model-value="draft.progress"
           @update:model-value="draft.progress = $event"

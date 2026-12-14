@@ -22,12 +22,8 @@
         <AppChip variant="outline">{{ t(`home.tools.category.${tool.category}`) }}</AppChip>
       </span>
       <span v-else role="cell" data-empty>—</span>
-      <span v-if="skillLevel(tool.progress) !== null" class="tools-table__level" role="cell">
-        <LevelDots
-          :level="skillLevel(tool.progress)!"
-          :label="t('home.tools.levelOf', { level: skillLevel(tool.progress) })"
-        />
-        <span class="tools-table__progress">{{ tool.progress }}</span>
+      <span v-if="tool.progress !== null && tool.progress !== undefined" role="cell">
+        <SkillLevelBadge :progress="tool.progress" />
       </span>
       <span v-else role="cell" data-empty>—</span>
       <span role="cell" :data-label="t('admin.tools.columns.order')">{{ tool.numeric ?? "—" }}</span>
@@ -63,14 +59,13 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 import type { ToolResponseData } from "@/api/tools/types";
+import SkillLevelBadge from "@/components/shared/skill-level-badge/SkillLevelBadge.vue";
 import AppChip from "@/components/ui/app-chip/AppChip.vue";
 import DataRow from "@/components/ui/data-table/DataRow.vue";
 import DataTable from "@/components/ui/data-table/DataTable.vue";
 import IconButton from "@/components/ui/icon-button/IconButton.vue";
-import LevelDots from "@/components/ui/level-dots/LevelDots.vue";
 import LogoTile from "@/components/ui/logo-tile/LogoTile.vue";
 import TextButton from "@/components/ui/text-button/TextButton.vue";
-import { skillLevel } from "@/utils/skillLevel";
 import { resolveFileUrl } from "@/utils/url";
 import { linkLabel } from "../../_lib/tool-options";
 
@@ -103,17 +98,5 @@ const { t } = useI18n();
 
 .tools-table__link {
   font-size: 0.875rem;
-}
-
-.tools-table__level {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.tools-table__progress {
-  color: var(--color-text-muted);
-  font-size: 0.875rem;
-  font-weight: 500;
 }
 </style>

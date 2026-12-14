@@ -1,5 +1,5 @@
 import type { ToolCategory, ToolResponseData } from "@/api/tools/types";
-import { skillLevel } from "@/utils/skillLevel";
+import { getSkillLevelBand, SKILL_LEVEL_BANDS, type SkillLevelKey } from "@/utils/skillLevel";
 
 /** Klucz karty: kategoria z backendu albo „other" dla narzędzi bez kategorii. */
 export type ToolGroupKey = ToolCategory | "other";
@@ -33,12 +33,10 @@ export function toolColumns(tools: ToolResponseData[]): ToolGroup[][] {
   ).filter((column) => column.length > 0);
 }
 
-/** Poziom 1–5 (liczba wypełnionych kropek) z postępu 0–100; `null` bez postępu. */
-
-/** Poziomy występujące na liście, od najwyższego — do legendy. */
-export function usedLevels(tools: ToolResponseData[]): number[] {
-  const levels = new Set(
-    tools.map((tool) => skillLevel(tool.progress)).filter((level) => level !== null)
-  );
-  return [...levels].sort((a, b) => b - a);
+/** Poziomy występujące na liście, od najwyższego — do legendy z kryteriami. */
+export function usedLevels(tools: ToolResponseData[]): SkillLevelKey[] {
+  const used = new Set(tools.map((tool) => getSkillLevelBand(tool.progress)?.key));
+  return SKILL_LEVEL_BANDS.map((band) => band.key)
+    .filter((key) => used.has(key))
+    .reverse();
 }

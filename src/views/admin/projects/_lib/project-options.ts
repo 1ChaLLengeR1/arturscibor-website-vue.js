@@ -1,16 +1,11 @@
-import type { ProjectLevel, ProjectResponseData, ProjectType } from "@/api/projects/types";
+import type { ProjectResponseData, ProjectType } from "@/api/projects/types";
 import { emptyTranslated, type Translated } from "@/utils/content-language";
 
-// Odwzorowują enumy backendu (`project_type`, `project_level`), w kolejności list wyboru.
+// Odwzorowuje enum backendu (`project_type`), w kolejności listy wyboru.
 export const PROJECT_TYPES: ProjectType[] = ["commercial", "personal", "open_source"];
-export const PROJECT_LEVELS: ProjectLevel[] = ["beginner", "intermediate", "advanced", "expert"];
 
 export function isProjectType(value: string): value is ProjectType {
   return (PROJECT_TYPES as string[]).includes(value);
-}
-
-export function isProjectLevel(value: string): value is ProjectLevel {
-  return (PROJECT_LEVELS as string[]).includes(value);
 }
 
 /**
@@ -20,7 +15,6 @@ export function isProjectLevel(value: string): value is ProjectLevel {
 export interface ProjectDraft {
   name: string;
   type: ProjectType | "";
-  level: ProjectLevel | "";
   shortDescriptions: Translated;
   descriptions: Translated;
   roles: Translated;
@@ -39,7 +33,6 @@ export function emptyDraft(): ProjectDraft {
   return {
     name: "",
     type: "",
-    level: "",
     shortDescriptions: emptyTranslated(),
     descriptions: emptyTranslated(),
     roles: emptyTranslated(),

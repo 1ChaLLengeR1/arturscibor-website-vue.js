@@ -1,15 +1,13 @@
 <template>
   <section id="tools" class="tools">
-    <div class="tools__header">
-      <SectionHeading :eyebrow="t('home.tools.eyebrow')" :title="t('home.tools.title')" :lead="lead" />
+    <SectionHeading :eyebrow="t('home.tools.eyebrow')" :title="t('home.tools.title')" :lead="lead" />
 
-      <ul v-if="levels.length" class="tools__legend" :aria-label="t('home.tools.legendLabel')">
-        <li v-for="level in levels" :key="level" class="tools__legend-item">
-          <LevelDots :level="level" :label="t('home.tools.levelOf', { level })" />
-          {{ t(`home.tools.legend.${level}`) }}
-        </li>
-      </ul>
-    </div>
+    <dl v-if="levels.length" class="tools__legend" :aria-label="t('home.tools.legendLabel')">
+      <div v-for="level in levels" :key="level" class="tools__legend-item">
+        <dt><SkillLevelBadge :level="level" /></dt>
+        <dd>{{ t(`home.tools.criteria.${level}`) }}</dd>
+      </div>
+    </dl>
 
     <div v-if="columns.length" class="tools__columns">
       <div v-for="(column, index) in columns" :key="index" class="tools__column">
@@ -29,8 +27,8 @@
 import { computed, ref } from "vue";
 import { useI18n } from "vue-i18n";
 import type { ToolResponseData } from "@/api/tools/types";
+import SkillLevelBadge from "@/components/shared/skill-level-badge/SkillLevelBadge.vue";
 import SectionHeading from "@/components/shared/section-heading/SectionHeading.vue";
-import LevelDots from "@/components/ui/level-dots/LevelDots.vue";
 import { pluralForm } from "@/utils/plural";
 import type { SupportedLocale } from "@/utils/workDuration";
 import { toolColumns, usedLevels } from "../../_lib/tools";
@@ -76,28 +74,21 @@ function toggle(id: string): void {
   scroll-margin-top: var(--header-height);
 }
 
-.tools__header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1.5rem 2rem;
-}
-
+// Kryteria poziomów: pigułka i jedno zdanie, co dany poziom znaczy.
 .tools__legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem 1.75rem;
-  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1.25rem 2rem;
 }
 
 .tools__legend-item {
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  align-items: flex-start;
   gap: 0.625rem;
   color: var(--color-text-muted);
-  font-size: 0.875rem;
-  white-space: nowrap;
+  font-size: 0.9375rem;
+  line-height: 1.5;
 }
 
 .tools__columns {

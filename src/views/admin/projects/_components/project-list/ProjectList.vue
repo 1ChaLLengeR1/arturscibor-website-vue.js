@@ -12,7 +12,6 @@
       <template #head>
         <span role="columnheader">{{ t("admin.projects.columns.project") }}</span>
         <span role="columnheader">{{ t("admin.projects.columns.type") }}</span>
-        <span role="columnheader">{{ t("admin.projects.columns.level") }}</span>
         <span role="columnheader">{{ t("admin.projects.columns.period") }}</span>
         <span role="columnheader">{{ t("admin.projects.columns.support") }}</span>
         <span role="columnheader">{{ t("admin.projects.columns.order") }}</span>
@@ -26,10 +25,6 @@
         </div>
         <span v-if="project.project_type" role="cell">
           {{ t(`admin.projects.types.${project.project_type}`) }}
-        </span>
-        <span v-else role="cell" data-empty>—</span>
-        <span v-if="project.level" role="cell">
-          <AppChip variant="tint">{{ t(`projects.level.${project.level}`) }}</AppChip>
         </span>
         <span v-else role="cell" data-empty>—</span>
         <span v-if="project.started_at" role="cell">{{ periodLabel(project, present) }}</span>
@@ -79,8 +74,8 @@ import ImageThumb from "@/components/ui/image-thumb/ImageThumb.vue";
 import { resolveFileUrl } from "@/utils/url";
 import { periodLabel } from "../../_lib/project-options";
 
-// Proporcje kolumn z makiety (reszta / 200 / 180 / 240 / 140 / 130 / 96 px przy pełnej szerokości).
-const COLUMNS = "minmax(11rem, 1.9fr) 1fr 1.1fr 1.2fr 0.7fr 0.65fr 5.5rem";
+// Proporcje kolumn z makiety (reszta / 200 / 240 / 140 / 130 / 96 px przy pełnej szerokości), bez kolumny poziomu.
+const COLUMNS = "minmax(11rem, 1.9fr) 1fr 1.2fr 0.7fr 0.65fr 5.5rem";
 
 /**
  * Figma: „Lista projektów" — tabela z miniaturą okładki. `locked` (konto demo) blokuje usuwanie.

@@ -47,21 +47,19 @@
       },
       "count": "Liczba narzędzi: {count}",
       "more": "Więcej na oficjalnej stronie",
-      "legendLabel": "Legenda poziomów",
-      "levelOf": "Poziom {level} z 5",
-      "legend": {
-        "1": "podstawowa",
-        "2": "średniozaawansowana",
-        "3": "zaawansowana",
-        "4": "bardzo dobra",
-        "5": "ekspercka"
-      },
       "category": {
         "backend": "Backend",
         "database": "Bazy danych i kolejki",
         "devops": "Infrastruktura i DevOps",
         "frontend": "Frontend",
         "other": "Pozostałe"
+      },
+      "legendLabel": "Co oznaczają poziomy",
+      "criteria": {
+        "junior": "Używałem w projekcie i znam podstawy; pracuję z dokumentacją pod ręką.",
+        "mid": "Samodzielnie dowożę funkcje w działającym projekcie; przy trudniejszych tematach sięgam do dokumentacji.",
+        "senior": "Projektuję rozwiązania i prowadzę je samodzielnie od zera do produkcji.",
+        "expert": "Znam technologię od podszewki: rozwiązuję nietypowe problemy i uczę innych."
       }
     },
     "about": {
@@ -137,20 +135,13 @@
   },
   "tools": {
     "skillLevel": {
-      "beginner": "Podstawowa znajomość",
-      "intermediate": "Średniozaawansowana znajomość",
-      "advanced": "Zaawansowana znajomość",
-      "veryGood": "Bardzo dobra znajomość",
-      "expert": "Znajomość ekspercka"
+      "junior": "Junior",
+      "mid": "Mid",
+      "senior": "Senior",
+      "expert": "Expert"
     }
   },
   "projects": {
-    "level": {
-      "beginner": "Początkujący",
-      "intermediate": "Średniozaawansowany",
-      "advanced": "Zaawansowany",
-      "expert": "Ekspercki"
-    },
     "type": {
       "commercial": "Projekt komercyjny",
       "personal": "Projekt własny",
@@ -313,7 +304,7 @@
         "noCategory": "Bez kategorii",
         "order": "Kolejność wyświetlania",
         "link": "Link",
-        "level": "Poziom umiejętności (0–100)",
+        "level": "Poziom umiejętności",
         "logo": "Logo narzędzia",
         "save": "Zapisz zmiany",
         "create": "Dodaj narzędzie",
@@ -367,7 +358,6 @@
         "editTitle": "Edytuj projekt",
         "name": "Nazwa",
         "type": "Typ projektu",
-        "level": "Poziom",
         "none": "Nie wybrano",
         "shortDescription": "Krótki opis",
         "description": "Opis (markdown)",
@@ -395,7 +385,6 @@
       "columns": {
         "project": "Projekt",
         "type": "Typ",
-        "level": "Poziom",
         "period": "Okres",
         "support": "Wsparcie",
         "order": "Kolejność",

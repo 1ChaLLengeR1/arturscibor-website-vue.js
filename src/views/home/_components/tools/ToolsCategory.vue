@@ -20,15 +20,10 @@
             <img v-if="logoUrl(tool)" :src="logoUrl(tool)!" alt="" loading="lazy" />
           </span>
           <span class="category__name">{{ tool.name }}</span>
-          <LevelDots
-            v-if="skillLevel(tool.progress) !== null"
-            :level="skillLevel(tool.progress)!"
-            :label="levelLabel(tool)"
-          />
+          <SkillLevelBadge :progress="tool.progress" />
         </button>
 
         <div v-if="tool.id === openId" :id="`tool-${tool.id}`" class="category__details">
-          <p v-if="skillLevel(tool.progress) !== null" class="category__level">{{ levelLabel(tool) }}</p>
           <MarkdownContent v-if="tool.information" size="sm" :html="renderMarkdown(tool.information)" />
           <TextButton v-if="tool.link" class="category__link" icon="external" icon-end :href="tool.link">
             {{ t("home.tools.more") }}
@@ -42,13 +37,11 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 import type { ToolResponseData } from "@/api/tools/types";
-import LevelDots from "@/components/ui/level-dots/LevelDots.vue";
+import SkillLevelBadge from "@/components/shared/skill-level-badge/SkillLevelBadge.vue";
 import MarkdownContent from "@/components/ui/markdown-content/MarkdownContent.vue";
 import TextButton from "@/components/ui/text-button/TextButton.vue";
 import { renderMarkdown } from "@/utils/markdown";
-import { getSkillLevelBand } from "@/utils/skillLevel";
 import { resolveFileUrl } from "@/utils/url";
-import { skillLevel } from "@/utils/skillLevel";
 import type { ToolGroup } from "../../_lib/tools";
 
 defineProps<{
@@ -62,12 +55,6 @@ const { t } = useI18n();
 
 function logoUrl(tool: ToolResponseData): string | null {
   return resolveFileUrl(tool.images[0]?.url);
-}
-
-/** Np. „Bardzo dobra znajomość". */
-function levelLabel(tool: ToolResponseData): string {
-  const band = getSkillLevelBand(tool.progress);
-  return band ? t(band.labelKey) : "";
 }
 </script>
 
@@ -170,14 +157,6 @@ function levelLabel(tool: ToolResponseData): string {
   gap: 0.625rem;
   // Wcięcie do początku nazwy: logo 40 px + odstęp 14 px.
   padding: 0.5rem 0 0.875rem 3.375rem;
-}
-
-.category__level {
-  color: var(--color-accent-text);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .category__link {

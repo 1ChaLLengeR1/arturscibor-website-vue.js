@@ -32,15 +32,6 @@
             :model-value="draft.type"
             @update:model-value="onType"
           />
-          <FormField
-            id="project-level"
-            class="form__select"
-            dense
-            :label="t('admin.projects.form.level')"
-            :options="levelOptions"
-            :model-value="draft.level"
-            @update:model-value="onLevel"
-          />
         </div>
 
         <FormField
@@ -194,9 +185,7 @@ import TagInput from "@/components/ui/tag-input/TagInput.vue";
 import ToggleSwitch from "@/components/ui/toggle-switch/ToggleSwitch.vue";
 import type { ContentLanguage } from "@/utils/content-language";
 import {
-  isProjectLevel,
   isProjectType,
-  PROJECT_LEVELS,
   PROJECT_TYPES,
   type ProjectDraft,
 } from "../../_lib/project-options";
@@ -239,11 +228,6 @@ const typeOptions = computed<FieldOption[]>(() => [
   ...PROJECT_TYPES.map((value) => ({ value, label: t(`admin.projects.types.${value}`) })),
 ]);
 
-const levelOptions = computed<FieldOption[]>(() => [
-  { value: "", label: t("admin.projects.form.none") },
-  ...PROJECT_LEVELS.map((value) => ({ value, label: t(`projects.level.${value}`) })),
-]);
-
 const submitLabel = computed(() => {
   if (props.busy) return "admin.projects.form.saving";
   return props.mode === "edit" ? "admin.projects.form.save" : "admin.projects.form.create";
@@ -251,10 +235,6 @@ const submitLabel = computed(() => {
 
 function onType(value: string): void {
   props.draft.type = isProjectType(value) ? value : "";
-}
-
-function onLevel(value: string): void {
-  props.draft.level = isProjectLevel(value) ? value : "";
 }
 </script>
 

@@ -13,9 +13,6 @@
     <div class="card__body">
       <header class="card__header">
         <h3 class="card__title">{{ project.name }}</h3>
-        <AppChip v-if="project.level" variant="tint">
-          {{ t(`projects.level.${project.level}`) }}
-        </AppChip>
       </header>
 
       <!-- Bez najechania (telefon) opis jest zwykłym tekstem; czytniki ekranu też czytają ten. -->

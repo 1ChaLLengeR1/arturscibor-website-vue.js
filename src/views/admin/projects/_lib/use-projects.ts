@@ -75,7 +75,6 @@ export function useProjects() {
     resetForm();
     draft.name = project.name;
     draft.type = project.project_type ?? "";
-    draft.level = project.level ?? "";
     draft.startedAt = project.started_at ?? "";
     draft.completedAt = project.completed_at ?? "";
     draft.order = project.numeric === null ? "" : String(project.numeric);
@@ -115,7 +114,6 @@ export function useProjects() {
   function sharedFields() {
     return {
       name: draft.name.trim(),
-      level: draft.level || null,
       project_type: draft.type || null,
       technologies: draft.technologies.length ? [...draft.technologies] : null,
       github_url: draft.githubUrl.trim() || null,

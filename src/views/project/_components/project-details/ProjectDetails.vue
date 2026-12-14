@@ -8,7 +8,7 @@
     <aside v-if="project.role || project.technologies.length" class="details__side">
       <div v-if="project.role" class="details__role">
         <h2 class="details__label">{{ t("project.role") }}</h2>
-        <p class="details__role-text">{{ project.role }}</p>
+        <MarkdownContent :html="roleHtml" />
       </div>
 
       <div v-if="project.technologies.length" class="details__technologies">
@@ -19,6 +19,7 @@
             :key="technology"
             as="li"
             variant="bordered"
+            hoverable
             size="md"
           >
             {{ technology }}
@@ -42,6 +43,8 @@ const props = defineProps<{ project: ProjectResponseData }>();
 const { t } = useI18n();
 
 const descriptionHtml = computed(() => renderMarkdown(props.project.description));
+// Rola też jest markdownem — bywa w niej link (np. do współautora projektu).
+const roleHtml = computed(() => renderMarkdown(props.project.role));
 </script>
 
 <style lang="scss" scoped>
@@ -114,7 +117,9 @@ $desktop: 1400px;
   border-radius: 16px;
 }
 
-.details__role-text {
+
+// Tekst roli jest większy i mocniejszy niż zwykła treść z markdownu.
+.details__role :deep(.markdown p) {
   font-size: clamp(1.0625rem, 0.95rem + 0.4vw, 1.25rem);
   font-weight: 500;
   line-height: 1.5;
