@@ -6,7 +6,8 @@
   "home": {
     "downloadCv": "Pobierz CV",
     "hero": {
-      "seeProjects": "Zobacz projekty"
+      "seeProjects": "Zobacz projekty",
+      "experience": "{duration} doświadczenia"
     },
     "experience": {
       "eyebrow": "Doświadczenie",

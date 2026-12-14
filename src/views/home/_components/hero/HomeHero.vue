@@ -3,7 +3,10 @@
     <HeroPhoto class="hero__photo" :src="photoUrl" :alt="aboutMe?.name ?? ''" />
 
     <div class="hero__content">
-      <p v-if="aboutMe?.job_title" class="hero__eyebrow">{{ aboutMe.job_title }}</p>
+      <p v-if="aboutMe?.job_title" class="hero__eyebrow">
+        {{ aboutMe.job_title }}
+        <span v-if="experience" class="hero__experience">{{ experience }}</span>
+      </p>
 
       <h1 v-if="headline.length" class="hero__title">
         <span v-for="(line, lineIndex) in headline" :key="lineIndex" class="hero__title-line">
@@ -40,16 +43,29 @@ import { useI18n } from "vue-i18n";
 import type { AboutMeResponseData } from "@/api/aboutme/types";
 import AppButton from "@/components/ui/app-button/AppButton.vue";
 import { resolveFileUrl } from "@/utils/url";
+import { formatDuration, type SupportedLocale } from "@/utils/workDuration";
 import { parseHeadline } from "../../_lib/parse-headline";
 import HeroPhoto from "./HeroPhoto.vue";
 import HeroSocials from "./HeroSocials.vue";
 
-const props = defineProps<{ aboutMe: AboutMeResponseData | null }>();
+const props = defineProps<{
+  aboutMe: AboutMeResponseData | null;
+  /** Łączny staż w miesiącach; 0 = nie pokazuj. */
+  experienceMonths: number;
+}>();
 const emit = defineEmits<{ (e: "download-cv"): void }>();
 
-const { t } = useI18n();
+const { t, locale } = useI18n();
 
 const headline = computed(() => parseHeadline(props.aboutMe?.headline));
+/** Np. „2 lata 10 mies. doświadczenia" — rośnie samo z każdym kolejnym miesiącem. */
+const experience = computed(() =>
+  props.experienceMonths > 0
+    ? t("home.hero.experience", {
+        duration: formatDuration(props.experienceMonths, locale.value as SupportedLocale),
+      })
+    : ""
+);
 // Pierwsze zdjęcie z „O mnie" to zdjęcie profilowe.
 const photoUrl = computed(() => resolveFileUrl(props.aboutMe?.images[0]?.url));
 </script>
@@ -122,6 +138,17 @@ $stack: 1099px;
   font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
+}
+
+// Staż po stanowisku, oddzielony kropką; na wąskim ekranie schodzi do nowej linii w całości.
+.hero__experience {
+  display: inline-block;
+  color: var(--color-text-muted);
+
+  &::before {
+    content: "·";
+    margin-inline: 0.5em;
+  }
 }
 
 .hero__title {

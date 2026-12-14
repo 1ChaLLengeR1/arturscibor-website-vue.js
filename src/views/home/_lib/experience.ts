@@ -1,4 +1,4 @@
-import type { WorkItemResponseData } from "@/api/work/types";
+import type { WorkItemResponseData, WorkResponseData } from "@/api/work/types";
 import {
   formatDateRange,
   formatDuration,
@@ -34,4 +34,28 @@ export function spanDuration(span: CompanySpan, locale: SupportedLocale): string
 /** Np. „wrz 2024 – sie 2026". */
 export function spanRange(span: CompanySpan, locale: SupportedLocale, presentLabel: string): string {
   return formatDateRange(span.dateFrom, span.dateTo, locale, presentLabel);
+}
+
+/** Numer miesiąca na osi czasu (rok × 12 + miesiąc) z daty „RRRR-MM-DD". */
+function monthIndex(date: string): number {
+  const [year, month] = date.split("-").map(Number);
+  return year * 12 + (month - 1);
+}
+
+/**
+ * Łączny staż w miesiącach ze wszystkich stanowisk, liczony do dziś dla trwających.
+ * Każdy miesiąc kalendarzowy liczy się raz — przerwy między firmami nie wchodzą do sumy,
+ * a nakładające się stanowiska (także w różnych firmach) nie dublują miesięcy.
+ */
+export function totalExperienceMonths(companies: WorkResponseData[], today: Date = new Date()): number {
+  const current = today.getFullYear() * 12 + today.getMonth();
+  const months = new Set<number>();
+  for (const company of companies) {
+    for (const item of company.items) {
+      if (!item.date_from) continue;
+      const end = item.date_to ? monthIndex(item.date_to) : current;
+      for (let month = monthIndex(item.date_from); month <= end; month++) months.add(month);
+    }
+  }
+  return months.size;
 }

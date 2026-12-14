@@ -1,6 +1,6 @@
 <template>
   <!-- Sekcje strony głównej, w kolejności z makiety. -->
-  <HomeHero :about-me="aboutMe" @download-cv="downloadCv" />
+  <HomeHero :about-me="aboutMe" :experience-months="experienceMonths" @download-cv="downloadCv" />
   <HomeExperience :companies="companies" />
   <HomeProjects :projects="projects" />
   <HomeTools :tools="tools" />
@@ -23,6 +23,7 @@ import HomeHero from "./_components/hero/HomeHero.vue";
 import HomeProjects from "./_components/projects/HomeProjects.vue";
 import HomeTools from "./_components/tools/HomeTools.vue";
 import { SITE_NAV_LINKS } from "@/components/shared/site-header/nav-links";
+import { totalExperienceMonths } from "./_lib/experience";
 import { useSectionSpy } from "./_lib/use-section-spy";
 
 const store = useStore();
@@ -38,6 +39,7 @@ store.dispatch("tools/apiGetToolsCollection", locale.value);
 // Jedno zapytanie „O mnie" zasila hero (nagłówek, opis, zdjęcie) i karty sekcji „O mnie".
 const aboutMe = computed<AboutMeResponseData | null>(() => store.getters["aboutme/data"]);
 const companies = computed<WorkResponseData[]>(() => store.getters["work/collection"]);
+const experienceMonths = computed(() => totalExperienceMonths(companies.value));
 const projects = computed<ProjectResponseData[]>(() => store.getters["projects/collection"]);
 const tools = computed<ToolResponseData[]>(() => store.getters["tools/collection"]);
 

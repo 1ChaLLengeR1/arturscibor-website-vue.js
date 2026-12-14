@@ -6,7 +6,8 @@
   "home": {
     "downloadCv": "Download CV",
     "hero": {
-      "seeProjects": "See projects"
+      "seeProjects": "See projects",
+      "experience": "{duration} of experience"
     },
     "experience": {
       "eyebrow": "Experience",
